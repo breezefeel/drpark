@@ -8033,13 +8033,13 @@ body.profile-home-sticky .pl-hero-actions.pl-hero-actions--solo {
   <div class="wrap">
     <div class="q-header">
       <div class="q-step" id="vasStepBadge">3단계</div>
-      <div class="q-title">통증이 어느 정도인가?</div>
+      <div class="q-title">불편함은 어느 정도인가요?</div>
       <div class="q-sub">해당하는 구간을 선택해주세요</div>
     </div>
 
     <div class="vas-container">
-      <div class="vas-title">통증 강도 (VAS 1~10)</div>
-      <div class="vas-sub">1 = 가장 가벼운 통증 &nbsp;·&nbsp; 10 = 살면서 가장 아팠을 때</div>
+      <div class="vas-title">불편함 정도 (VAS 1~10)</div>
+      <div class="vas-sub">1 = 가장 가벼운 불편함 &nbsp;·&nbsp; 10 = 살면서 가장 불편했을 때</div>
       <div class="vas-scale" id="vasScale" onclick="handleVasClick(event)" ontouchend="handleVasTouch(event)">
         <div class="vas-thumb" id="vasThumb" style="left:0%;display:none;">1</div>
       </div>
@@ -8056,7 +8056,7 @@ body.profile-home-sticky .pl-hero-actions.pl-hero-actions--solo {
         <div class="vas-zone low" id="vz-low" onclick="selectVasZone('low')">
           <div class="vz-range" id="vz-low-range">1 ~ 3</div>
           <div class="vz-label">경증</div>
-          <div class="vz-desc">통증은 있지만<br>일상생활 가능</div>
+          <div class="vz-desc">불편함은 있지만<br>일상생활 가능</div>
         </div>
         <div class="vas-zone mid" id="vz-mid" onclick="selectVasZone('mid')">
           <div class="vz-range">4 ~ 6</div>
@@ -8103,9 +8103,9 @@ body.profile-home-sticky .pl-hero-actions.pl-hero-actions--solo {
     <div class="option-list">
       <div class="option" onclick="pickPainQuality_('aching','뻐근·묵직')"><div class="opt-ico">😤</div><div><div class="opt-name">뻐근하고 묵직해요</div><div class="opt-desc">누르면 시원한 느낌 · 근육이 뭉친 느낌</div></div><div class="opt-arr">›</div></div>
       <div class="option" onclick="pickPainQuality_('tight','당김·뻣뻣')"><div class="opt-ico">↔️</div><div><div class="opt-name">당기고 뻣뻣해요</div><div class="opt-desc">늘릴 때 당기는 느낌 · 아침에 특히 심함</div></div><div class="opt-arr">›</div></div>
-      <div class="option" onclick="pickPainQuality_('sharp','찌릿·저림')"><div class="opt-ico">⚡</div><div><div class="opt-name">찌릿하거나 저려요</div><div class="opt-desc">전기 오는 느낌 · 팔다리로 뻗는 통증</div></div><div class="opt-arr">›</div></div>
+      <div class="option" onclick="pickPainQuality_('sharp','찌릿·저림')"><div class="opt-ico">⚡</div><div><div class="opt-name">찌릿하거나 저려요</div><div class="opt-desc">전기 오는 느낌 · 팔다리로 뻗는 불편함</div></div><div class="opt-arr">›</div></div>
       <div class="option" onclick="pickPainQuality_('sharp_local','날카로운')"><div class="opt-ico">📍</div><div><div class="opt-name">날카롭게 한 점이 아파요</div><div class="opt-desc">특정 동작에서 강하게 · 관절 느낌</div></div><div class="opt-arr">›</div></div>
-      <div class="option" onclick="pickPainQuality_('tear','찢어지는')"><div class="opt-ico">💥</div><div><div class="opt-name">찢어지는 느낌이에요</div><div class="opt-desc">갑자기 생긴 강한 통증 · 부종 동반</div></div><div class="opt-arr">›</div></div>
+      <div class="option" onclick="pickPainQuality_('tear','찢어지는')"><div class="opt-ico">💥</div><div><div class="opt-name">찢어지는 느낌이에요</div><div class="opt-desc">갑자기 생긴 강한 불편함 · 부종 동반</div></div><div class="opt-arr">›</div></div>
     </div>
   </div>
 </div>
@@ -8121,7 +8121,7 @@ body.profile-home-sticky .pl-hero-actions.pl-hero-actions--solo {
     <div class="chip-grid" id="diagnosisChips"></div>
     <div style="margin-top:16px;">
       <div class="q-sub" style="margin-bottom:8px;">추가 설명 <span style="opacity:.7">(선택)</span></div>
-      <textarea class="profile-field-textarea" id="diagnosisNoteInput" rows="3" placeholder="예) 2022년 허리디스크 진단, 현재 통증 경미" oninput="pSet('diagnosisNote', this.value)"></textarea>
+      <textarea class="profile-field-textarea" id="diagnosisNoteInput" rows="3" placeholder="예) 2022년 허리디스크 진단, 현재 불편함 경미" oninput="pSet('diagnosisNote', this.value)"></textarea>
     </div>
     <button type="button" class="profile-chip-confirm" id="diagnosisConfirmBtn" onclick="confirmDiagnosis_()" disabled>다음 →</button>
   </div>
@@ -8135,8 +8135,8 @@ body.profile-home-sticky .pl-hero-actions.pl-hero-actions--solo {
       <div class="q-title">어떤 증상이 있으신가요?</div>
       <div class="q-sub">느끼시는 증상을 자유롭게 적어주세요. (선택)</div>
     </div>
-    <textarea class="profile-field-textarea" id="symptomDetailInput" placeholder="예) 허리를 숙일 때 아픔, 오래 앉아 있으면 통증" oninput="pSet('symptomDetail', this.value)"></textarea>
-    <div class="profile-example-box">예시 — 허리를 숙일 때 아픔 · 오래 앉아 있으면 통증 · 어깨가 잘 안 올라감 · 무릎 계단 통증</div>
+    <textarea class="profile-field-textarea" id="symptomDetailInput" placeholder="예) 허리를 숙일 때 불편함, 오래 앉아 있으면 더 불편함" oninput="pSet('symptomDetail', this.value)"></textarea>
+    <div class="profile-example-box">예시 — 허리를 숙일 때 불편함 · 오래 앉아 있으면 더 불편함 · 어깨가 잘 안 올라감 · 무릎 계단 불편함</div>
     <button type="button" class="profile-chip-confirm" onclick="confirmSymptomDetail_()">결과 보기 →</button>
     <button type="button" class="profile-skip-link" onclick="confirmSymptomDetail_()">건너뛰기</button>
   </div>
@@ -8154,7 +8154,7 @@ body.profile-home-sticky .pl-hero-actions.pl-hero-actions--solo {
     </div>
     <div class="option-list">
       <div class="option" style="border-color:var(--green-border);" onclick="pickWellnessGoal_('prevention')">
-        <div class="opt-ico">🌿</div><div><div class="opt-name">통증 치료·예방·유지 관리</div><div class="opt-desc">또 아플까 봐 걱정되고, 스스로 관리하고 싶어요.</div></div><div class="opt-arr">›</div>
+        <div class="opt-ico">🌿</div><div><div class="opt-name">불편함 예방·유지 관리</div><div class="opt-desc">또 아플까 봐 걱정되고, 스스로 관리하고 싶어요.</div></div><div class="opt-arr">›</div>
       </div>
       <div class="option" style="border-color:var(--green-border);" onclick="pickWellnessGoal_('stretch')">
         <div class="opt-ico">🤸</div><div><div class="opt-name">유연성 향상</div><div class="opt-desc">몸이 너무 뻣뻣하고 무거워요.</div></div><div class="opt-arr">›</div>
@@ -8181,10 +8181,10 @@ body.profile-home-sticky .pl-hero-actions.pl-hero-actions--solo {
       <div class="q-sub">가장 가까운 상태를 선택해주세요</div>
     </div>
     <div class="option-list">
-      <div class="option" style="border-color:var(--green-border);" onclick="pickWellnessComfort_('none','불편 없음')"><div class="opt-ico">🟢</div><div><div class="opt-name">없어요</div><div class="opt-desc">통증 없이 움직임·자세 관리가 목표예요</div></div><div class="opt-arr">›</div></div>
+      <div class="option" style="border-color:var(--green-border);" onclick="pickWellnessComfort_('none','불편 없음')"><div class="opt-ico">🟢</div><div><div class="opt-name">없어요</div><div class="opt-desc">불편함 없이 움직임·자세 관리가 목표예요</div></div><div class="opt-arr">›</div></div>
       <div class="option" style="border-color:var(--green-border);" onclick="pickWellnessComfort_('mild','가벼운 불편')"><div class="opt-ico">🙂</div><div><div class="opt-name">가볍게 불편해요</div><div class="opt-desc">뻐근·뻣뻣한 정도예요</div></div><div class="opt-arr">›</div></div>
       <div class="option" style="border-color:var(--amber-border);background:var(--amber-bg);" onclick="pickWellnessComfort_('exercise','운동 시 불편')"><div class="opt-ico">⚠️</div><div><div class="opt-name">운동·스트레칭할 때 아파요</div><div class="opt-desc">움직일 때 아파요</div></div><div class="opt-arr">›</div></div>
-      <div class="option" style="border-color:var(--red-border);background:var(--red-bg);" onclick="pickWellnessComfort_('daily','일상 어려움')"><div class="opt-ico">🔴</div><div><div class="opt-name">일상생활이 힘들어요</div><div class="opt-desc">통증·불편이 일상에 영향을 줘요</div></div><div class="opt-arr">›</div></div>
+      <div class="option" style="border-color:var(--red-border);background:var(--red-bg);" onclick="pickWellnessComfort_('daily','일상 어려움')"><div class="opt-ico">🔴</div><div><div class="opt-name">일상생활이 힘들어요</div><div class="opt-desc">불편함이 일상에 영향을 줘요</div></div><div class="opt-arr">›</div></div>
     </div>
   </div>
 </div>
@@ -8654,9 +8654,9 @@ const PROFILE_SCREEN_LABELS = {
   's-psp3': 'PSP 전체 구조',
   's-p-intro': '맞춤 안내 시작',
   's-p1': '몸 상태 선택',
-  's-p-vas': '통증 평가',
-  's-p2': '통증 부위',
-  's-p3': '통증 양상',
+  's-p-vas': '불편함 정도',
+  's-p2': '불편함 부위',
+  's-p3': '불편함 종류',
   's-p-diagnosis': '진단 이력',
   's-p-symptom': '증상 상세',
   's-p-wellness': '웰니스 목표',
@@ -10115,7 +10115,7 @@ function renderProfileIntro_(){
   if(title) title.innerHTML = isWellness ? '목표에 맞는 프로그램을<br />함께 찾아볼게요' : '증상을 알려주시면<br />병원 연계와 프로그램 방향을 안내해 드려요';
   if(desc) desc.innerHTML = isWellness
     ? '짧은 질문에 답해 주시면, 목표·불편함에 맞는 웰니스 프로그램과 로드맵을 바로 확인하실 수 있습니다.'
-    : '짧은 질문에 답해 주시면, 통증 부위·정도·진단 이력을 바탕으로 <strong>병원 진료 연계가 필요한지</strong>와 맞춤 운동·재활 프로그램 방향을 안내해 드립니다.';
+    : '짧은 질문에 답해 주시면, 불편함 부위·정도·진단 이력을 바탕으로 <strong>병원 진료 연계가 필요한지</strong>와 맞춤 운동·재활 프로그램 방향을 안내해 드립니다.';
   if(countEl) countEl.textContent = '3단계 · 약 2~3분';
   if(stepsEl){
     const steps = isWellness ? [
@@ -10123,7 +10123,7 @@ function renderProfileIntro_(){
       ['맞춤 질문', '선택에 맞는 추가 질문을 진행합니다'],
       ['프로그램 추천', '로드맵과 상담 안내를 제공합니다'],
     ] : [
-      ['증상 파악', '부위·정도·통증 종류를 확인합니다'],
+      ['증상 파악', '부위·정도·불편함 종류를 확인합니다'],
       ['진단·증상', '병원 진단 이력과 증상을 정리합니다'],
       ['맞춤 결과', '병원 연계·운동·재활 프로그램 로드맵을 안내합니다'],
     ];
@@ -10190,11 +10190,20 @@ function getPainAreasDisplay_(){
   return areaKo[P.area] || '-';
 }
 
+function isTreatmentAreaBc_(label){
+  const s = String(label || '');
+  return s.indexOf('통증부위:') === 0 || s.indexOf('불편함 부위:') === 0;
+}
+
+function isAreaBcLabel_(label){
+  return isTreatmentAreaBc_(label) || String(label || '').indexOf('불편부위:') === 0;
+}
+
 function confirmPainAreas_(){
   if(!P.painAreas || !P.painAreas.length) return;
   P.area = deriveAreaFromPainAreas_(P.painAreas);
-  bcPath = bcPath.filter(function (x) { return x.indexOf('통증부위:') !== 0; });
-  bc('통증부위: ' + P.painAreas.join(', '));
+  bcPath = bcPath.filter(function (x) { return !isTreatmentAreaBc_(x); });
+  bc('불편함 부위: ' + P.painAreas.join(', '));
   goS('s-p-vas');
 }
 
@@ -10256,12 +10265,11 @@ function getTreatmentSummaryRows_(){
   const sevKo = { mild:'경증 (VAS 1~3)', moderate:'중등도 (VAS 4~6)', severe:'중증 (VAS 7~10)' };
   const qualKo = { aching:'뻐근·묵직', tight:'당김·뻣뻣', sharp:'찌릿·저림', sharp_local:'날카로운(한 점)', tear:'찢어지는 느낌' };
   const discomfortMild = isDiscomfortMildPath_();
-  const painWord = discomfortMild ? '불편함' : '통증';
   const rows = [];
-  rows.push({ dt: painWord + ' 부위', dd: getPainAreasDisplay_() });
-  if(P.vasScore != null && P.vasScore !== '') rows.push({ dt: painWord + ' 점수', dd: String(P.vasScore) + ' / 10' });
-  if(P.severity) rows.push({ dt: painWord + ' 정도', dd: sevKo[P.severity] || P.severity });
-  if(P.quality) rows.push({ dt: painWord + ' 종류', dd: qualKo[P.quality] || P.quality });
+  rows.push({ dt: '불편함 부위', dd: getPainAreasDisplay_() });
+  if(P.vasScore != null && P.vasScore !== '') rows.push({ dt: '불편함 점수', dd: String(P.vasScore) + ' / 10' });
+  if(P.severity) rows.push({ dt: '불편함 정도', dd: sevKo[P.severity] || P.severity });
+  if(P.quality) rows.push({ dt: '불편함 종류', dd: qualKo[P.quality] || P.quality });
   if(P.diagnosis && P.diagnosis.length) rows.push({ dt: discomfortMild ? '과거 진단 이력' : '진단 이력', dd: P.diagnosis.join(', ') });
   if(P.diagnosisNote) rows.push({ dt: '진단 추가', dd: P.diagnosisNote });
   if(P.symptomDetail) rows.push({ dt: '증상 상세', dd: P.symptomDetail });
@@ -10269,7 +10277,7 @@ function getTreatmentSummaryRows_(){
 }
 
 function getWellnessSummaryRows_(){
-  const goalKo = { stretch:'유연성 향상', posture:'자세·체형 교정', fitness:'기능·체력 향상', face:'얼굴 교정·관리', prevention:'통증 치료·예방·유지 관리' };
+  const goalKo = { stretch:'유연성 향상', posture:'자세·체형 교정', fitness:'기능·체력 향상', face:'얼굴 교정·관리', prevention:'불편함 예방·유지 관리' };
   const comfortKo = { none:'불편 없음', mild:'가벼운 불편', exercise:'운동·스트레칭 시 불편', daily:'일상생활 어려움' };
   const rows = [];
   if(P.goal) rows.push({ dt: '프로그램', dd: goalKo[P.goal] || P.goal });
@@ -10430,7 +10438,7 @@ function resolveScreenForBcPrefix_(prefix){
     if(['뻐근·묵직', '당김·뻣뻣', '찌릿·저림', '날카로운', '찢어지는'].indexOf(last) >= 0){
       return { screen: 's-p-diagnosis', flow: 'treatment' };
     }
-    if(last.indexOf('통증부위:') === 0 || last.indexOf('불편부위:') === 0){
+    if(isAreaBcLabel_(last)){
       return { screen: 's-p2', flow: 'treatment' };
     }
     if(/^VAS\s/.test(last) || last === '경증 (1~3)' || last === '중등도 (4~6)' || last === '중증 (7~10)'){
@@ -10670,7 +10678,7 @@ function buildConsultSelectionRows(opts){
   const sevKo = { mild:'경증 (VAS 1~3)', moderate:'중등도 (VAS 4~6)', severe:'중증 (VAS 7~10)' };
   const areaKo = { neck:'목 어깨 등', back:'허리 골반', arm:'팔꿈치 상지', leg:'무릎 하지', full:'여러 곳이 불편해요' };
   const qualKo = { aching:'뻐근·묵직', tight:'당김·뻣뻣', sharp:'찌릿·저림', sharp_local:'날카로운(한 점)', tear:'찢어지는 느낌' };
-  const goalKo = { stretch:'유연성 향상', posture:'자세·체형 교정', fitness:'기능·체력 향상', face:'얼굴 교정·관리', prevention:'통증 치료·예방·유지 관리' };
+  const goalKo = { stretch:'유연성 향상', posture:'자세·체형 교정', fitness:'기능·체력 향상', face:'얼굴 교정·관리', prevention:'불편함 예방·유지 관리' };
   const wantKo = { cmt:'CMT · 도수치료', ifc:'IFC 얼굴 교정', pstr:'Re:Al 움직임' };
   const typeKo = { medical:'의료인', wellness:'웰니스 전문가', beginner:'입문/공부 중', other:'기타', doctor:'의사·한의사', pt:'물리치료사', pt_student:'물리치료 학생' };
   const levelKo = { none:'처음', basic:'기초 있음', advanced:'실무 중' };
@@ -10723,12 +10731,11 @@ function buildConsultSelectionRows(opts){
 
   rows.push({ dt: '구분', dd: '통증·재활' });
   const discomfortMild = isDiscomfortMildPath_();
-  const painWord = discomfortMild ? '불편함' : '통증';
-  if(P.painAreas && P.painAreas.length) rows.push({ dt: painWord + ' 부위', dd: P.painAreas.join(', ') });
+  if(P.painAreas && P.painAreas.length) rows.push({ dt: '불편함 부위', dd: P.painAreas.join(', ') });
   else if(P.area) rows.push({ dt: '부위', dd: areaKo[P.area] || P.area });
   if(P.vasScore != null && P.vasScore !== '') rows.push({ dt: 'VAS', dd: String(P.vasScore) });
-  if(P.severity) rows.push({ dt: painWord + ' 정도', dd: sevKo[P.severity] || P.severity });
-  if(P.quality) rows.push({ dt: painWord + ' 질', dd: qualKo[P.quality] || P.quality });
+  if(P.severity) rows.push({ dt: '불편함 정도', dd: sevKo[P.severity] || P.severity });
+  if(P.quality) rows.push({ dt: '불편함 종류', dd: qualKo[P.quality] || P.quality });
   if(P.diagnosis && P.diagnosis.length) rows.push({ dt: discomfortMild ? '과거 진단 이력' : '진단 이력', dd: P.diagnosis.join(', ') });
   if(P.diagnosisNote) rows.push({ dt: '진단 추가', dd: P.diagnosisNote });
   if(P.symptomDetail) rows.push({ dt: '증상 상세', dd: P.symptomDetail });
@@ -11067,7 +11074,7 @@ function openProfileIntakeModal(kind){
   profileIntakeKind_ = kind === 'treatment' ? 'treatment' : 'wellness';
   const titleEl = document.getElementById('wellnessIntakeModalTitle');
   const subEl = document.querySelector('#wellnessIntakeModal .consult-modal-sub');
-  if(titleEl) titleEl.textContent = profileIntakeKind_ === 'treatment' ? '통증 문진 제출' : '사전 문진 제출';
+  if(titleEl) titleEl.textContent = profileIntakeKind_ === 'treatment' ? '불편함 문진 제출' : '사전 문진 제출';
   if(subEl) subEl.textContent = '작성하신 내용을 센터로 전달합니다. 초회 평가 시 참고 자료로 활용됩니다.';
   const summaryEl = document.getElementById('wellnessIntakeSummaryBody');
   if(summaryEl) {
@@ -11846,7 +11853,7 @@ function updateQuestionStepBadges_(screenId){
 function syncPainAreasFromBc_(prefix){
   let item = null;
   prefix.forEach(function (x) {
-    if(x.indexOf('통증부위:') === 0 || x.indexOf('불편부위:') === 0) item = x;
+    if(isAreaBcLabel_(x)) item = x;
   });
   if(!item) return;
   P.painAreas = item.split(':').slice(1).join(':').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
@@ -12005,7 +12012,7 @@ function getVasCaption_(v){
   }
   const n = Number(v);
   if(n <= 3) return { text: '경미한 불편감이 있으신 상태입니다.', bg: '#f0f7f0', color: '#3d6b4f' };
-  if(n <= 6) return { text: '일상에 영향을 줄 수 있는 통증입니다.', bg: '#fff8eb', color: '#8a6d1f' };
+  if(n <= 6) return { text: '일상에 영향을 줄 수 있는 불편함입니다.', bg: '#fff8eb', color: '#8a6d1f' };
   return { text: '전문가의 면밀한 확인이 필요한 정도입니다.', bg: '#fdeeed', color: '#b4533a' };
 }
 
@@ -12030,8 +12037,8 @@ function syncVasLowDesc_(){
   const desc = document.querySelector('#vz-low .vz-desc');
   if(!desc) return;
   desc.innerHTML = isDiscomfortVasPath_()
-    ? '<span class="vz-desc-line">통증은 없지만</span><span class="vz-desc-line">불편함과 불안함</span>'
-    : '통증은 있지만<br>일상생활 가능';
+    ? '<span class="vz-desc-line">가벼운 불편함과</span><span class="vz-desc-line">불안함이 있어요</span>'
+    : '불편함은 있지만<br>일상생활 가능';
 }
 
 function initVasScreen_(){
@@ -12242,21 +12249,21 @@ function renderPatientResult(){
   const recs = {
     invasive: {
       name:'전문 의료 상담 권장',
-      desc:'현재 통증 수준에서는, 먼저 <strong>병원에서 정확한 검사와 치료</strong>를 받으시는 것을 권합니다. 통증이 안정되면 <strong>비침습 치료</strong>와 <strong>Passive Stretching</strong>을 병행하며, 이후 단계적으로 운동으로 확장해 나가시면 좋습니다.',
-      next:'통증이 줄어들면 비침습 치료와 Passive Stretching을 함께 진행하며, Assisted Active → Active 운동으로 이어갑니다.',
-      alt:'통증이 지속되거나 악화되면 병원 재평가·영상 검사를 통해 원인을 다시 확인하시는 것이 좋습니다.'
+      desc:'현재 불편함 정도에서는, 먼저 <strong>병원에서 정확한 검사와 치료</strong>를 받으시는 것을 권합니다. 불편함이 줄어들면 <strong>비침습 치료</strong>와 <strong>Passive Stretching</strong>을 병행하며, 이후 단계적으로 운동으로 확장해 나가시면 좋습니다.',
+      next:'불편함이 줄어들면 비침습 치료와 Passive Stretching을 함께 진행하며, Assisted Active → Active 운동으로 이어갑니다.',
+      alt:'불편함이 지속되거나 악화되면 병원 재평가·영상 검사를 통해 원인을 다시 확인하시는 것이 좋습니다.'
     },
     manual: {
       name:'병원 치료 + 운동 프로그램 병행',
-      desc:`예상 원인은 <strong>${tissue}</strong> 쪽으로 보입니다. 이 단계에서는 먼저 <strong>병원에서 비침습 치료</strong>(도수·충격파 등)를 진행하시는 것을 권합니다. 통증이 안정되면 <strong>Passive Stretching</strong>과 Real Movement <strong>운동·재활 프로그램</strong>을 병행하시면 좋습니다.`,
+      desc:`예상 원인은 <strong>${tissue}</strong> 쪽으로 보입니다. 이 단계에서는 먼저 <strong>병원에서 비침습 치료</strong>(도수·충격파 등)를 진행하시는 것을 권합니다. 불편함이 줄어들면 <strong>Passive Stretching</strong>과 Real Movement <strong>운동·재활 프로그램</strong>을 병행하시면 좋습니다.`,
       next:'병원 치료 반응 확인 → Passive Stretching → Assisted Active → Active 운동 순으로 진행합니다.',
       alt:'개선이 더뎌지면 병원에서 재평가 후 치료·프로그램 방향을 조정하시면 됩니다.'
     },
     pstr: {
       name:'Passive Stretching + 운동 프로그램',
-      desc:'통증은 경미한 편(VAS 1~3)입니다. <strong>Passive Stretching</strong>으로 유연성을 회복하고, Real Movement <strong>운동·재활 프로그램</strong>과 셀프 관리를 병행하시면 좋습니다. 통증이 심해지면 병원 재평가를 권합니다.',
+      desc:'불편함은 경미한 편(VAS 1~3)입니다. <strong>Passive Stretching</strong>으로 유연성을 회복하고, Real Movement <strong>운동·재활 프로그램</strong>과 셀프 관리를 병행하시면 좋습니다. 불편함이 심해지면 병원 재평가를 권합니다.',
       next:'유연성 회복 → 생활습관·자세 교정 → 기능 운동 순으로 진행합니다.',
-      alt:'관리 중 통증이 심해지거나 범위가 넓어지면, 병원·전문가 평가를 받아 치료 단계를 조정하시면 됩니다.'
+      alt:'관리 중 불편함이 심해지거나 범위가 넓어지면, 병원·전문가 평가를 받아 치료 단계를 조정하시면 됩니다.'
     },
   };
   let rec = recs[activeStep] || recs['manual'];
@@ -12272,7 +12279,7 @@ function renderPatientResult(){
   if(useShockManual){
     rec = {
       name:'충격파 + 도수치료 + P-스트레칭',
-      desc:`예상 원인은 <strong>${tissue}</strong> 쪽으로 보입니다. <strong>병원 비침습 치료</strong>(충격파·도수 등)와 <strong>Passive Stretching</strong>을 병행하며, 통증이 줄어들면 단계적으로 운동으로 확장해 나가시는 것을 권합니다.`,
+      desc:`예상 원인은 <strong>${tissue}</strong> 쪽으로 보입니다. <strong>병원 비침습 치료</strong>(충격파·도수 등)와 <strong>Passive Stretching</strong>을 병행하며, 불편함이 줄어들면 단계적으로 운동으로 확장해 나가시는 것을 권합니다.`,
       next:'충격파·도수 반응을 확인하며 Passive Stretching → Assisted Active → Active로 진행합니다.',
       alt:'반응이 부족하면 병원에서 세부 평가·영상 검사 후 치료 계획을 조정하시면 됩니다.'
     };
@@ -12303,7 +12310,7 @@ function renderPatientResult(){
   if(needsMedicalFirst){
     let imagingExtra = '';
     if(midOrSevere && quality === 'sharp'){
-      imagingExtra = '<p style="margin:10px 0 0;font-size:14px;line-height:1.65;color:var(--light);">중등도 이상에서 <strong>찌릿하거나 저리는</strong> 통증(신경·방사 의심)이 있으면, 본격적인 치료에 앞서 <strong>MRI 촬영</strong>으로 구조적 원인을 확인하는 것을 권장합니다.</p>';
+      imagingExtra = '<p style="margin:10px 0 0;font-size:14px;line-height:1.65;color:var(--light);">중등도 이상에서 <strong>찌릿하거나 저리는</strong> 불편함(신경·방사 의심)이 있으면, 본격적인 치료에 앞서 <strong>MRI 촬영</strong>으로 구조적 원인을 확인하는 것을 권장합니다.</p>';
     } else if(midOrSevere && (quality === 'sharp_local' || quality === 'tear')){
       imagingExtra = '<p style="margin:10px 0 0;font-size:14px;line-height:1.65;color:var(--light);">중등도 이상에서 <strong>날카롭게 한 점이 아프거나</strong>, <strong>찢어지는 느낌</strong>이 있으면, 본격적인 치료에 앞서 근·힘줄·연부조직을 <strong>초음파 검사</strong>로 확인하는 것을 권장합니다.</p>';
     }
@@ -12315,14 +12322,14 @@ function renderPatientResult(){
     imagingPriorHtml = `
     <div class="info-card" style="border:1px solid rgba(155,111,232,0.38);background:rgba(155,111,232,0.07);margin-bottom:14px;">
       <h4 style="color:#5c4b8a;margin-top:0;">${imagingTitle}</h4>
-      <p style="margin:0;font-size:14px;line-height:1.65;color:var(--light);">Real Movement는 <strong>운동·재활·웰니스 프로그램</strong>을 제공합니다. 미카닥 박준규는 <strong>현재 병원에서 근무하지 않으며</strong>, 결과상 <strong>침습적 치료</strong> 또는 <strong>비침습 치료</strong> 단계에 해당하시면 우선 <strong>병원에서 진료 및 치료</strong>를 진행하시는 것을 권장드립니다. 통증이 안정되면 프로그램을 병행하시면 됩니다.</p>
+      <p style="margin:0;font-size:14px;line-height:1.65;color:var(--light);">Real Movement는 <strong>운동·재활·웰니스 프로그램</strong>을 제공합니다. 미카닥 박준규는 <strong>현재 병원에서 근무하지 않으며</strong>, 결과상 <strong>침습적 치료</strong> 또는 <strong>비침습 치료</strong> 단계에 해당하시면 우선 <strong>병원에서 진료 및 치료</strong>를 진행하시는 것을 권장드립니다. 불편함이 줄어들면 프로그램을 병행하시면 됩니다.</p>
       ${imagingExtra}
     </div>`;
   } else if(midOrSevere && quality === 'sharp'){
     imagingPriorHtml = `
     <div class="info-card" style="border:1px solid rgba(155,111,232,0.38);background:rgba(155,111,232,0.07);margin-bottom:14px;">
       <h4 style="color:#5c4b8a;margin-top:0;">📷 치료 전 검사 권장 · MRI</h4>
-      <p style="margin:0;font-size:14px;line-height:1.65;color:var(--light);">중등도 이상에서 <strong>찌릿하거나 저리는</strong> 통증(신경·방사 의심)이 있으면, 본격적인 치료에 앞서 <strong>MRI 촬영</strong>으로 구조적 원인을 확인하는 것을 권장합니다.</p>
+      <p style="margin:0;font-size:14px;line-height:1.65;color:var(--light);">중등도 이상에서 <strong>찌릿하거나 저리는</strong> 불편함(신경·방사 의심)이 있으면, 본격적인 치료에 앞서 <strong>MRI 촬영</strong>으로 구조적 원인을 확인하는 것을 권장합니다.</p>
     </div>`;
   } else if(midOrSevere && (quality === 'sharp_local' || quality === 'tear')){
     imagingPriorHtml = `
@@ -12508,7 +12515,7 @@ const WELLNESS_GOAL_QUESTIONS = {
       title: '관리가 필요한 이유는?',
       sub: '가장 가까운 이유를 선택해주세요',
       options: [
-        { id: 'relapse', bc: '재발 걱정', name: '통증 재발 걱정', desc: '또 아플까 봐 걱정돼요' },
+        { id: 'relapse', bc: '재발 걱정', name: '불편함 재발 걱정', desc: '또 아플까 봐 걱정돼요' },
         { id: 'aftercare', bc: '재활 후 유지', name: '재활 후 유지', desc: '재활·관리 후 상태를 유지하고 싶어요' },
         { id: 'habit', bc: '예방·습관', name: '예방·습관 교정', desc: '미리 관리하고 습관을 바꾸고 싶어요' },
         { id: 'self', bc: '셀프 관리', name: '스스로 관리 배우기', desc: '혼자 관리하는 법을 배우고 싶어요' },
@@ -12805,7 +12812,7 @@ function resolveWellnessFromBc_(prefix){
   const qCount = qs ? qs.length : 0;
   if(!tail.length) return { screen: 's-p-w-comfort', goal: goal, flow: 'wellness' };
   const last = prefix[prefix.length - 1];
-  if(last.indexOf('통증부위:') === 0 || last.indexOf('불편부위:') === 0){
+  if(isAreaBcLabel_(last)){
     return { screen: 's-p2', goal: goal, flow: 'treatment' };
   }
   if(/^VAS\s/.test(last) || last === '경증 (1~3)' || last === '중등도 (4~6)' || last === '중증 (7~10)'){
@@ -12864,7 +12871,7 @@ const wellnessProgs = {
   posture:    { name:'자세·체형 교정 프로그램', desc:'불필요한 긴장을 없애고 편안한 호흡이 기준이 되는 바른 자세를 만들어갑니다. 누운 자세→앉기→서기 순으로 진행합니다.', next:'자세가 안정되면 기능운동·스포츠 활동으로 이어집니다.' },
   fitness:    { name:'기능·체력 향상 프로그램', desc:'PAR 시스템(Passive·Active·Resistive)으로 단계적으로 기능과 체력을 끌어올립니다. 림프 전신 운동과 근막경선 운동이 포함됩니다.', next:'기능이 향상되면 스포츠·고강도 훈련으로 연결할 수 있습니다.' },
   face:       { name:'IFC 얼굴 교정 프로그램',  desc:'두개골·안면 구조와 자세의 연결에서 접근합니다. 비수술 비침습으로 자연스러운 얼굴 균형을 회복합니다.', next:'얼굴 교정 후 자세·체형 관리와 병행하면 더욱 효과적입니다.' },
-  prevention: { name:'통증 치료·예방·유지 관리 프로그램',  desc:'생활습관 코칭 중심으로 스스로 몸을 관리하는 법을 익힙니다. 재발 방지와 장기적인 건강 유지가 목표입니다.', next:'셀프 케어 습득 후 정기적인 체크업으로 유지합니다.' },
+  prevention: { name:'불편함 예방·유지 관리 프로그램',  desc:'생활습관 코칭 중심으로 스스로 몸을 관리하는 법을 익힙니다. 재발 방지와 장기적인 건강 유지가 목표입니다.', next:'셀프 케어 습득 후 정기적인 체크업으로 유지합니다.' },
 };
 
 function renderWellnessResult(){
@@ -12935,12 +12942,12 @@ function renderWellnessResult(){
       <p>${prog.next}</p>
     </div>
     <div class="info-card alt">
-      <h4>⚠️ 프로그램 중 통증이 생기면</h4>
-      <p>웰니스 운동 중 통증이 발생하면 먼저 통증·재활 평가(병원 진료 포함)를 받는 것을 권장합니다. 통증이 안정되면 다시 웰니스로 이어집니다.</p>
+      <h4>⚠️ 프로그램 중 불편함이 생기면</h4>
+      <p>웰니스 운동 중 불편함이 생기면 먼저 통증·재활 평가(병원 진료 포함)를 받는 것을 권장합니다. 불편함이 줄어들면 다시 웰니스로 이어집니다.</p>
     </div>
 
     ${renderResultContactActions_({ variant: 'wellness' })}
-    <div class="note-box">※ 웰니스 프로그램 중 통증이 생기면 먼저 통증·재활 평가(병원 진료 포함)를 받는 것을 권장합니다.</div>
+    <div class="note-box">※ 웰니스 프로그램 중 불편함이 생기면 먼저 통증·재활 평가(병원 진료 포함)를 받는 것을 권장합니다.</div>
   `;
 }
 
