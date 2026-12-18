@@ -8639,9 +8639,16 @@ const SYMPTOM_HUBS = {
   }
 };
 
+const TREATMENT_MENU_BC_ = '통증·재활';
+const TREATMENT_MENU_LABEL_ = '불편함·재활';
+
+function displayFlowLabel_(label){
+  return label === TREATMENT_MENU_BC_ ? TREATMENT_MENU_LABEL_ : label;
+}
+
 const PROFILE_BRANCH_CHIP_LABEL = {
   program: '1분 셀프 체크',
-  treatment: '통증·재활',
+  treatment: TREATMENT_MENU_LABEL_,
   wellness: '움직임·자세',
   expert: '전문가 교육',
   psp: 'PSP 컨셉',
@@ -10035,7 +10042,7 @@ function getTreatmentProgressInfo_(screenId){
   const phase1 = ['s-p-intro', 's-p2', 's-p-vas', 's-p3'];
   const phase2 = ['s-p-diagnosis', 's-p-symptom'];
   if(screenId === 's-result'){
-    return { pct: 100, stepText: formatPhasedProgressText_(3, '완료', true), label: '통증·재활 안내', phase: 3, phaseFill: 1 };
+    return { pct: 100, stepText: formatPhasedProgressText_(3, '완료', true), label: TREATMENT_MENU_LABEL_ + ' 안내', phase: 3, phaseFill: 1 };
   }
   if(phase1.includes(screenId)){
     const idx = phase1.indexOf(screenId) + 1;
@@ -10043,7 +10050,7 @@ function getTreatmentProgressInfo_(screenId){
     return {
       pct: Math.round(phaseFill * 33),
       stepText: formatPhasedProgressText_(1, '증상 파악', false),
-      label: '통증·재활 안내',
+      label: TREATMENT_MENU_LABEL_ + ' 안내',
       phase: 1,
       phaseFill: phaseFill,
     };
@@ -10054,7 +10061,7 @@ function getTreatmentProgressInfo_(screenId){
     return {
       pct: Math.min(33 + Math.round(phaseFill * 34), 99),
       stepText: formatPhasedProgressText_(2, '진단·증상', false),
-      label: '통증·재활 안내',
+      label: TREATMENT_MENU_LABEL_ + ' 안내',
       phase: 2,
       phaseFill: phaseFill,
     };
@@ -10098,7 +10105,7 @@ function getProgressInfo_(screenId){
     if(info) return info;
   }
   if(screenId === 's-result'){
-    const label = (P.mode === 'wellness' || consultFlowKind === 'wellness') ? '움직임·자세 안내' : '통증·재활 안내';
+    const label = (P.mode === 'wellness' || consultFlowKind === 'wellness') ? '움직임·자세 안내' : TREATMENT_MENU_LABEL_ + ' 안내';
     return { pct: 100, stepText: formatPhasedProgressText_(3, '완료', true), label: label, phase: 3, phaseFill: 1 };
   }
   return { pct: 0, stepText: '', label: '맞춤 안내' };
@@ -10111,7 +10118,7 @@ function renderProfileIntro_(){
   const desc = document.getElementById('profileIntroDesc');
   const stepsEl = document.getElementById('profileIntroSteps');
   const countEl = document.getElementById('profileIntroStepCount');
-  if(eyebrow) eyebrow.textContent = isWellness ? '움직임·자세 안내' : '통증·재활 안내';
+  if(eyebrow) eyebrow.textContent = isWellness ? '움직임·자세 안내' : TREATMENT_MENU_LABEL_ + ' 안내';
   if(title) title.innerHTML = isWellness ? '목표에 맞는 프로그램을<br />함께 찾아볼게요' : '증상을 알려주시면<br />병원 연계와 프로그램 방향을 안내해 드려요';
   if(desc) desc.innerHTML = isWellness
     ? '짧은 질문에 답해 주시면, 목표·불편함에 맞는 웰니스 프로그램과 로드맵을 바로 확인하실 수 있습니다.'
@@ -10572,10 +10579,10 @@ function updateBc(){
     const canLink = !isLast || ((activeId === 's-p-w-follow' || activeId === 's-result') && isAnswerLabel);
     const cls = 'bc-item' + ((isLast && !canLink) ? ' active' : ' bc-item--link');
     if(isLast && !canLink){
-      return '<span class="' + cls + '">' + escapeHtml(label) + '</span>';
+      return '<span class="' + cls + '">' + escapeHtml(displayFlowLabel_(label)) + '</span>';
     }
     return '<button type="button" class="' + cls + '" onclick="navigateToBcIndex(' + i + ')">' +
-      escapeHtml(label) + '</button><span class="bc-sep">›</span>';
+      escapeHtml(displayFlowLabel_(label)) + '</button><span class="bc-sep">›</span>';
   }).join('') + '</span>';
   scheduleFlowChromeLayout_();
 }
@@ -10701,7 +10708,7 @@ function buildConsultSelectionRows(opts){
       });
     }
     if(bcPath && bcPath.length){
-      rows.push({ dt: '선택 경로', dd: ['홈'].concat(bcPath).join(' → ') });
+      rows.push({ dt: '선택 경로', dd: ['홈'].concat(bcPath).map(displayFlowLabel_).join(' → ') });
     }
     const schedQuick = formatConsultScheduleDisplay_();
     if(schedQuick) rows.push({ dt: '희망 일정', dd: schedQuick });
@@ -10709,7 +10716,7 @@ function buildConsultSelectionRows(opts){
   }
 
   if(bcPath && bcPath.length){
-    rows.push({ dt: '선택 경로', dd: bcPath.join(' → ') });
+    rows.push({ dt: '선택 경로', dd: bcPath.map(displayFlowLabel_).join(' → ') });
   }
 
   if(consultFlowKind === 'expert'){
@@ -10729,7 +10736,7 @@ function buildConsultSelectionRows(opts){
     return rows;
   }
 
-  rows.push({ dt: '구분', dd: '통증·재활' });
+  rows.push({ dt: '구분', dd: TREATMENT_MENU_LABEL_ });
   const discomfortMild = isDiscomfortMildPath_();
   if(P.painAreas && P.painAreas.length) rows.push({ dt: '불편함 부위', dd: P.painAreas.join(', ') });
   else if(P.area) rows.push({ dt: '부위', dd: areaKo[P.area] || P.area });
@@ -12943,11 +12950,11 @@ function renderWellnessResult(){
     </div>
     <div class="info-card alt">
       <h4>⚠️ 프로그램 중 불편함이 생기면</h4>
-      <p>웰니스 운동 중 불편함이 생기면 먼저 통증·재활 평가(병원 진료 포함)를 받는 것을 권장합니다. 불편함이 줄어들면 다시 웰니스로 이어집니다.</p>
+      <p>웰니스 운동 중 불편함이 생기면 먼저 불편함·재활 평가(병원 진료 포함)를 받는 것을 권장합니다. 불편함이 줄어들면 다시 웰니스로 이어집니다.</p>
     </div>
 
     ${renderResultContactActions_({ variant: 'wellness' })}
-    <div class="note-box">※ 웰니스 프로그램 중 불편함이 생기면 먼저 통증·재활 평가(병원 진료 포함)를 받는 것을 권장합니다.</div>
+    <div class="note-box">※ 웰니스 프로그램 중 불편함이 생기면 먼저 불편함·재활 평가(병원 진료 포함)를 받는 것을 권장합니다.</div>
   `;
 }
 
