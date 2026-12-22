@@ -274,7 +274,7 @@ h1 {
   gap: 8px;
   margin-top: 12px;
 }
-.btn-primary, .btn-ghost, .btn-copy, .btn-copy-only {
+.btn-primary, .btn-ghost, .btn-copy, .btn-rephrase {
   appearance: none;
   border: 0;
   font: inherit;
@@ -372,20 +372,50 @@ h1 {
   gap: 8px;
   margin-top: 8px;
 }
+.channel-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(112px, 0.85fr);
+  gap: 8px;
+  align-items: stretch;
+}
+.btn-rephrase {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 8px;
+  background: #fff;
+  color: var(--brand-deep);
+  border: 1.5px solid var(--brand-border);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.style-select {
+  width: 100%;
+  min-height: 44px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 0 28px 0 10px;
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%236b7484' d='M1.2 1.2 6 6l4.8-4.8'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.style-select:focus {
+  outline: none;
+  border-color: var(--brand);
+}
 .btn-copy {
   width: 100%;
   background: var(--brand);
   color: #fff;
   font-size: 15px;
   padding: 12px 10px;
-}
-.btn-copy-only {
-  width: 100%;
-  background: #fff;
-  color: var(--light);
-  border: 1.5px solid var(--border);
-  font-size: 13px;
-  font-weight: 700;
 }
 .note {
   margin-top: 16px;
@@ -479,7 +509,6 @@ h1 {
 
       <div class="helper-actions">
         <button type="button" class="btn-primary" id="generateBtn">후기 문장 다듬기</button>
-        <button type="button" class="btn-ghost" id="shuffleBtn" hidden>다른 표현으로 바꾸기</button>
       </div>
       <p class="helper-status" id="helperStatus" aria-live="polite"></p>
 
@@ -495,8 +524,16 @@ h1 {
           <p class="channel-tip">네이버 예약이나 종이 영수증이 없어도 <strong>카드·네이버페이 결제내역 연동(최근 31일)</strong> 또는 <strong>카드 앱 전자영수증 캡처</strong>로 바로 방문 인증 후 남기실 수 있어요.</p>
           <textarea id="draftNaver" rows="4" aria-label="네이버 플레이스용 후기 초안" placeholder="문장을 만들면 여기에 채워져요"></textarea>
           <div class="channel-actions">
+            <div class="channel-tools">
+              <button type="button" class="btn-rephrase" data-rephrase="naver">다른 표현으로 바꾸기</button>
+              <select class="style-select" data-style="naver" aria-label="네이버 플레이스 문장 스타일">
+                <option value="plain">담백하게</option>
+                <option value="detail">자세하게</option>
+                <option value="friendly">친근하게</option>
+                <option value="short">짧게 요약</option>
+              </select>
+            </div>
             <button type="button" class="btn-copy" data-copy-open="naver">복사하고 후기 화면 열기</button>
-            <button type="button" class="btn-copy-only" data-copy-only="naver">문구만 복사</button>
           </div>
         </article>
 
@@ -513,8 +550,16 @@ h1 {
           </div>
           <textarea id="draftDaangn" rows="3" aria-label="당근용 후기 초안" placeholder="문장을 만들면 여기에 채워져요"></textarea>
           <div class="channel-actions">
+            <div class="channel-tools">
+              <button type="button" class="btn-rephrase" data-rephrase="daangn">다른 표현으로 바꾸기</button>
+              <select class="style-select" data-style="daangn" aria-label="당근 문장 스타일">
+                <option value="plain">담백하게</option>
+                <option value="detail">자세하게</option>
+                <option value="friendly">친근하게</option>
+                <option value="short">짧게 요약</option>
+              </select>
+            </div>
             <button type="button" class="btn-copy" data-copy-open="daangn">복사하고 후기 화면 열기</button>
-            <button type="button" class="btn-copy-only" data-copy-only="daangn">문구만 복사</button>
           </div>
         </article>
 
@@ -530,8 +575,16 @@ h1 {
           </div>
           <textarea id="draftKakao" rows="3" aria-label="카카오맵용 후기 초안" placeholder="문장을 만들면 여기에 채워져요"></textarea>
           <div class="channel-actions">
+            <div class="channel-tools">
+              <button type="button" class="btn-rephrase" data-rephrase="kakao">다른 표현으로 바꾸기</button>
+              <select class="style-select" data-style="kakao" aria-label="카카오맵 문장 스타일">
+                <option value="plain">담백하게</option>
+                <option value="detail">자세하게</option>
+                <option value="friendly">친근하게</option>
+                <option value="short">짧게 요약</option>
+              </select>
+            </div>
             <button type="button" class="btn-copy" data-copy-open="kakao">복사하고 후기 화면 열기</button>
-            <button type="button" class="btn-copy-only" data-copy-only="kakao">문구만 복사</button>
           </div>
         </article>
 
@@ -544,8 +597,16 @@ h1 {
           </div>
           <textarea id="draftGoogle" rows="3" aria-label="구글 지도용 후기 초안" placeholder="문장을 만들면 여기에 채워져요"></textarea>
           <div class="channel-actions">
+            <div class="channel-tools">
+              <button type="button" class="btn-rephrase" data-rephrase="google">다른 표현으로 바꾸기</button>
+              <select class="style-select" data-style="google" aria-label="구글 지도 문장 스타일">
+                <option value="plain">담백하게</option>
+                <option value="detail">자세하게</option>
+                <option value="friendly">친근하게</option>
+                <option value="short">짧게 요약</option>
+              </select>
+            </div>
             <button type="button" class="btn-copy" data-copy-open="google">복사하고 후기 화면 열기</button>
-            <button type="button" class="btn-copy-only" data-copy-only="google">문구만 복사</button>
           </div>
         </article>
       </div>
@@ -582,7 +643,6 @@ var BRANCH_CONFIG = {
   var switchBranch = document.getElementById("switchBranch");
   var memoInput = document.getElementById("memoInput");
   var generateBtn = document.getElementById("generateBtn");
-  var shuffleBtn = document.getElementById("shuffleBtn");
   var helperStatus = document.getElementById("helperStatus");
   var draftNaver = document.getElementById("draftNaver");
   var draftDaangn = document.getElementById("draftDaangn");
@@ -593,6 +653,14 @@ var BRANCH_CONFIG = {
   var toastEl = document.getElementById("toast");
   var currentBranchKey = "";
   var lastDrafts = { naver: "", daangn: "", kakao: "", google: "" };
+  var variantIndex = { naver: 0, daangn: 0, kakao: 0, google: 0 };
+  var CHANNELS = ["naver", "daangn", "kakao", "google"];
+  var DRAFT_ELS = {
+    naver: draftNaver,
+    daangn: draftDaangn,
+    kakao: draftKakao,
+    google: draftGoogle
+  };
   var toastTimer = 0;
   var recognition = null;
   var listening = false;
@@ -719,127 +787,172 @@ var BRANCH_CONFIG = {
     };
   }
 
-  function generateNaver(ctx) {
-    var name = ctx.branch.name;
-    var shortName = ctx.branch.shortName;
-    var openers = [
-      name + "에 다녀왔어요.",
-      "오늘은 " + shortName + "에서 수업을 들었어요.",
-      name + " 방문 후기를 짧게 남겨 봐요.",
-      shortName + "에서 몸을 살펴보고 운동하고 왔어요.",
-      "이번에 " + name + "에 들러 봤어요."
-    ];
-    var closers = [
-      "다음에 또 편하게 들르고 싶은 곳이었어요.",
-      "필요한 분께 담백하게 남겨 봅니다.",
-      "전체적으로 부담 없이 운동할 수 있었어요.",
-      "오늘 수업 흐름이 차분해서 좋았어요."
-    ];
-    var sentences = [pick(openers)];
-    if (ctx.memo) {
-      sentences.push(asSentence(pick([
-        ctx.memo,
-        "기억에 남는 건 " + stripEnd(ctx.memo),
-        "직접 느껴 보니 " + stripEnd(ctx.memo)
-      ])));
-    }
-    if (ctx.phrases.length) {
-      sentences.push(asSentence(ctx.phrases[0]));
-      if (ctx.phrases[1] && sentences.length < 3 && Math.random() < 0.55) {
-        sentences.push(asSentence(ctx.phrases[1]));
-      }
-    }
-    if (sentences.length < 2) sentences.push(pick(closers));
-    if (sentences.length < 3 && Math.random() < 0.7) sentences.push(pick(closers));
-    return sanitizeText(sentences.slice(0, 3).join(" "));
+  function pointList(ctx) {
+    var list = [];
+    if (ctx.memo) list.push(stripEnd(ctx.memo));
+    ctx.phrases.forEach(function (phrase) { list.push(stripEnd(phrase)); });
+    if (!list.length) list.push("수업이 차분하게 진행됐어요");
+    return list;
   }
 
-  function generateDaangn(ctx) {
+  function cycleItem(list, index) {
+    return list[index % list.length];
+  }
+
+  function channelStyle(channel) {
+    var select = document.querySelector('.style-select[data-style="' + channel + '"]');
+    return select ? select.value : "plain";
+  }
+
+  function generateStyled(channel, ctx, style, variant) {
+    var name = ctx.branch.name;
     var shortName = ctx.branch.shortName;
-    var openers = [
-      shortName + " 다녀왔어요.",
-      "근처에서 " + shortName + "에 가 봤는데,",
-      "요즘 " + shortName + " 다니고 있어요.",
-      shortName + " 수업 듣고 짧게 남겨요.",
-      "이웃분들께 " + shortName + " 이야기 조금 해볼게요."
-    ];
-    var bits = [];
-    if (ctx.memo) bits.push(stripEnd(ctx.memo));
-    if (ctx.phrases.length) bits.push(stripEnd(ctx.phrases[0]));
-    bits = shuffle(bits);
-    var body = bits.length > 1
-      ? stripEnd(bits[0]) + pick([". ", " 그리고 ", " 또 "]) + stripEnd(bits[1])
-      : (bits[0] || "편하게 수업 들었어요");
-    var closers = ["괜찮았어요.", "편하게 다닐 만했어요.", "저는 만족했어요."];
-    var text = pick(openers) + " " + asSentence(body);
-    if (Math.random() < 0.45) text += " " + pick(closers);
+    var points = pointList(ctx);
+    var first = cycleItem(points, variant);
+    var second = points.length > 1 ? cycleItem(points, variant + 1) : "";
+    var third = points.length > 2 ? cycleItem(points, variant + 2) : "";
+    var text = "";
+
+    if (style === "short") {
+      var shortPatterns = {
+        naver: [
+          shortName + "에서 " + first + ".",
+          name + " 수업 후 " + first + ".",
+          first + ". " + shortName + " 방문 후기입니다."
+        ],
+        daangn: [
+          shortName + " " + first + ".",
+          "근처 " + shortName + ", " + first + ".",
+          first + ". 저는 만족했어요."
+        ],
+        kakao: [
+          name + " " + first + ".",
+          shortName + "에서 " + first + ".",
+          first + "."
+        ],
+        google: [
+          name + ": " + first + ".",
+          shortName + " 이용 후 " + first + ".",
+          first + "."
+        ]
+      };
+      text = cycleItem(shortPatterns[channel], variant);
+    } else if (style === "detail") {
+      var detailBits = [asSentence(first)];
+      if (second) detailBits.push(asSentence(second));
+      if (third) detailBits.push(asSentence(third));
+      var detailOpeners = {
+        naver: [
+          name + "에 다녀왔어요.",
+          "오늘은 " + shortName + "에서 수업을 들었어요.",
+          name + " 방문 내용을 조금 적어 볼게요."
+        ],
+        daangn: [
+          "이웃분들께 " + shortName + " 이야기를 조금 남겨요.",
+          shortName + " 수업 흐름을 적어 볼게요.",
+          "요즘 " + shortName + " 다니면서 느낀 점이에요."
+        ],
+        kakao: [
+          name + " 이용 후기를 남겨 봐요.",
+          shortName + "에서 받은 수업을 적어 볼게요.",
+          name + "에 다녀온 내용입니다."
+        ],
+        google: [
+          name + " 이용 후기입니다.",
+          shortName + " 수업 내용을 정리해 봅니다.",
+          name + "에서 받은 안내를 적어 둡니다."
+        ]
+      };
+      text = cycleItem(detailOpeners[channel], variant) + " " + detailBits.join(" ");
+    } else if (style === "friendly") {
+      var friendlyPatterns = {
+        naver: [
+          "오늘 " + shortName + " 다녀왔는데 " + asSentence(first) + " 부담 없이 운동하기 좋더라고요.",
+          shortName + " 다녀왔어요. " + asSentence(first) + " 다음에 또 편하게 들르고 싶네요.",
+          name + " 다녀왔는데, " + asSentence(first) + (second ? " " + asSentence(second) : " 분위기도 편했어요.")
+        ],
+        daangn: [
+          "근처에서 " + shortName + " 가 봤는데 " + asSentence(first) + " 괜찮더라고요.",
+          shortName + " 다녀왔어요. " + asSentence(first) + " 이웃분들께 편하게 남겨 봐요.",
+          "요즘 " + shortName + " 다니는데 " + asSentence(first) + (second ? " 그리고 " + asSentence(second) : " 저는 만족했어요.")
+        ],
+        kakao: [
+          name + " 다녀왔는데 " + asSentence(first) + " 편하게 다니기 좋더라고요.",
+          shortName + " 들렀어요. " + asSentence(first) + " 다음에 또 가고 싶네요.",
+          name + "에서 " + asSentence(first) + (second ? " " + asSentence(second) : " 친절하게 알려 주셨어요.")
+        ],
+        google: [
+          name + " 다녀왔는데 " + asSentence(first) + " 전체적으로 편안했어요.",
+          shortName + " 이용해 보니 " + asSentence(first) + " 다시 찾고 싶은 곳이었어요.",
+          name + "에서 " + asSentence(first) + (second ? " " + asSentence(second) : " 수업 흐름이 차분했어요.")
+        ]
+      };
+      text = cycleItem(friendlyPatterns[channel], variant);
+    } else {
+      var plainPatterns = {
+        naver: [
+          name + "에 다녀왔어요. " + asSentence(first),
+          shortName + "에서 수업을 들었어요. " + asSentence(first),
+          name + " 방문 후기입니다. " + asSentence(first)
+        ],
+        daangn: [
+          shortName + " 다녀왔어요. " + asSentence(first),
+          shortName + " 수업 듣고 짧게 남겨요. " + asSentence(first),
+          "근처 " + shortName + "에 가 봤어요. " + asSentence(first)
+        ],
+        kakao: [
+          name + " 다녀왔어요. " + asSentence(first),
+          shortName + "에서 " + first + ".",
+          name + " 이용했습니다. " + asSentence(first)
+        ],
+        google: [
+          name + "에서 " + first + ".",
+          name + " 이용 후기입니다. " + asSentence(first),
+          shortName + " 수업 후 " + first + "."
+        ]
+      };
+      text = cycleItem(plainPatterns[channel], variant);
+    }
+
     return sanitizeText(text.replace(/\.\s*\./g, ". "));
   }
 
-  function generateKakao(ctx) {
-    var name = ctx.branch.name;
-    var shortName = ctx.branch.shortName;
-    var points = [];
-    if (ctx.memo) points.push(stripEnd(ctx.memo));
-    if (ctx.phrases.length) points.push(stripEnd(ctx.phrases[0]));
-    if (ctx.phrases[1] && Math.random() < 0.5) points.push(stripEnd(ctx.phrases[1]));
-    points = shuffle(points).slice(0, 2);
-    var first = points[0] || "수업이 차분하게 진행됐어요";
-    var second = points[1] || "";
-    var patterns = [
-      name + " 다녀왔어요. " + asSentence(first),
-      shortName + "에서 " + first + ".",
-      asSentence(first) + (second ? " " + asSentence(second) : " " + name + " 수업이 편안했어요."),
-      name + "은 " + first + (second ? ". " + asSentence(second) : ".")
-    ];
-    return sanitizeText(pick(patterns).replace(/\.\s*\./g, ". "));
-  }
-
-  function generateGoogle(ctx) {
-    var name = ctx.branch.name;
-    var points = [];
-    if (ctx.memo) points.push(stripEnd(ctx.memo));
-    ctx.phrases.slice(0, 2).forEach(function (p) { points.push(stripEnd(p)); });
-    points = shuffle(points).slice(0, 2);
-    var first = points[0] || "수업이 차분하게 진행됐어요";
-    var second = points[1] || "";
-    var patterns = [
-      name + "에서 " + first + ".",
-      name + " 이용 후기입니다. " + asSentence(first) + (second ? " " + asSentence(second) : ""),
-      asSentence(first) + " " + name + "에서 받은 수업이 전체적으로 만족스러웠어요.",
-      name + "은 " + first + (second ? ". " + asSentence(second) : ".")
-    ];
-    return sanitizeText(pick(patterns).replace(/\.\s*\./g, ". "));
-  }
-
-  function generateAll(forceDifferent) {
+  function ensureContext() {
     var ctx = buildContext();
     if (!ctx.chips.length && !ctx.memo) {
       helperStatus.textContent = "칩을 고르거나 짧은 메모를 적어 주세요.";
-      return false;
+      return null;
     }
-    var next = { naver: "", daangn: "", kakao: "", google: "" };
+    return ctx;
+  }
+
+  function updateChannel(channel, cycle) {
+    var ctx = ensureContext();
+    if (!ctx) return false;
+    if (cycle) variantIndex[channel] += 1;
+    var style = channelStyle(channel);
+    var next = generateStyled(channel, ctx, style, variantIndex[channel]);
     var tries = 0;
-    do {
-      next.naver = generateNaver(ctx);
-      next.daangn = generateDaangn(ctx);
-      next.kakao = generateKakao(ctx);
-      next.google = generateGoogle(ctx);
+    while (cycle && next === lastDrafts[channel] && tries < 6) {
+      variantIndex[channel] += 1;
+      next = generateStyled(channel, ctx, style, variantIndex[channel]);
       tries += 1;
-    } while (
-      forceDifferent &&
-      tries < 8 &&
-      next.naver === lastDrafts.naver &&
-      next.daangn === lastDrafts.daangn &&
-      next.kakao === lastDrafts.kakao &&
-      next.google === lastDrafts.google
-    );
-    draftNaver.value = next.naver;
-    draftDaangn.value = next.daangn;
-    draftKakao.value = next.kakao;
-    draftGoogle.value = next.google;
-    lastDrafts = next;
-    shuffleBtn.hidden = false;
+    }
+    DRAFT_ELS[channel].value = next;
+    lastDrafts[channel] = next;
+    helperStatus.textContent = "마음에 들면 복사해서 붙여넣어 주세요. 문장은 바로 고쳐도 됩니다.";
+    return true;
+  }
+
+  function generateAll() {
+    var ctx = ensureContext();
+    if (!ctx) return false;
+    CHANNELS.forEach(function (channel) {
+      variantIndex[channel] += 1;
+      var next = generateStyled(channel, ctx, channelStyle(channel), variantIndex[channel]);
+      DRAFT_ELS[channel].value = next;
+      lastDrafts[channel] = next;
+    });
     helperStatus.textContent = "마음에 들면 복사해서 붙여넣어 주세요. 문장은 바로 고쳐도 됩니다.";
     document.getElementById("channelCards").scrollIntoView({ behavior: "smooth", block: "start" });
     return true;
@@ -1005,15 +1118,17 @@ var BRANCH_CONFIG = {
     });
   });
 
-  generateBtn.addEventListener("click", function () { generateAll(false); });
-  shuffleBtn.addEventListener("click", function () { generateAll(true); });
+  generateBtn.addEventListener("click", function () { generateAll(); });
 
-  document.querySelectorAll("[data-copy-only]").forEach(function (btn) {
+  document.querySelectorAll("[data-rephrase]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var channel = btn.getAttribute("data-copy-only");
-      copyText(draftValue(channel)).then(function (ok) {
-        showToast(ok ? "문구를 복사했어요." : "복사가 어려우면 문장을 길게 눌러 복사해 주세요.");
-      });
+      updateChannel(btn.getAttribute("data-rephrase"), true);
+    });
+  });
+
+  document.querySelectorAll("[data-style]").forEach(function (select) {
+    select.addEventListener("change", function () {
+      updateChannel(select.getAttribute("data-style"), true);
     });
   });
 
