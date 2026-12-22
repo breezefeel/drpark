@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#129F74">
-<title>리얼무브먼트 후기 남기기</title>
-<meta name="description" content="리얼무브먼트 약수점·인천점 후기를 편하신 곳에 짧게 남겨 주세요.">
+<title>리얼무브먼트 후기 작성하기</title>
+<meta name="description" content="리얼무브먼트 약수점·인천점 후기를 짧은 메모로 다듬어 남겨 주세요.">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css">
 <style>
 :root {
@@ -21,9 +21,9 @@
   --brand-soft: #ECFDF5;
   --brand-border: #a7f3d0;
   --naver: #03C75A;
-  --naver-deep: #02b351;
   --daangn: #FF6F0F;
-  --daangn-deep: #e5620c;
+  --kakao: #FEE500;
+  --kakao-blue: #1E88E5;
   --google: #5f6b7a;
   --shadow-sm: 0 1px 4px rgba(0,0,0,0.06);
   --shadow-md: 0 4px 18px rgba(0,0,0,0.08);
@@ -44,7 +44,7 @@ body {
 .page {
   width: min(100%, 430px);
   margin: 0 auto;
-  padding: 28px 20px calc(32px + env(safe-area-inset-bottom));
+  padding: 22px 16px calc(32px + env(safe-area-inset-bottom));
 }
 .brand-mark {
   display: inline-flex;
@@ -67,8 +67,8 @@ body {
   box-shadow: 0 0 0 4px rgba(18, 159, 116, 0.16);
 }
 h1 {
-  margin-top: 16px;
-  font-size: 26px;
+  margin-top: 14px;
+  font-size: 24px;
   line-height: 1.3;
   letter-spacing: -0.03em;
   font-weight: 800;
@@ -80,12 +80,12 @@ h1 {
   word-break: keep-all;
 }
 .card {
-  margin-top: 22px;
+  margin-top: 16px;
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 22px;
   box-shadow: var(--shadow-md);
-  padding: 20px 16px 18px;
+  padding: 18px 14px 16px;
 }
 .section-label {
   font-size: 13px;
@@ -94,15 +94,24 @@ h1 {
   letter-spacing: -0.01em;
   margin-bottom: 12px;
 }
-.branch-name {
+.branch-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 14px;
+  margin-top: 14px;
 }
-.branch-name strong {
-  font-size: 17px;
+.branch-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1.5px solid var(--brand-border);
+  color: var(--brand-deep);
+  font-size: 14px;
+  font-weight: 800;
   letter-spacing: -0.02em;
 }
 .switch-branch {
@@ -133,7 +142,6 @@ h1 {
   border: 1.5px solid var(--brand-border);
   background: var(--brand-soft);
   color: var(--text);
-  text-decoration: none;
   font: inherit;
   font-size: 16px;
   font-weight: 700;
@@ -151,61 +159,9 @@ h1 {
 .branch-btn .chev { color: var(--brand); font-size: 20px; line-height: 1; }
 .branch-btn:hover,
 .branch-btn:focus-visible { border-color: var(--brand); outline: none; }
-.review-list { display: flex; flex-direction: column; gap: 10px; }
-.review-btn {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  min-height: 68px;
-  padding: 14px 16px;
-  border-radius: var(--radius);
-  text-decoration: none;
-  color: #fff;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  box-shadow: var(--shadow-sm);
-}
-.review-btn .icon {
-  flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(255,255,255,0.18);
-}
-.review-btn .icon svg { width: 22px; height: 22px; display: block; }
-.review-btn .copy { display: flex; flex-direction: column; gap: 2px; }
-.review-btn .copy small { font-size: 12px; font-weight: 600; opacity: 0.9; }
-.review-btn--naver { background: var(--naver); }
-.review-btn--naver:hover,
-.review-btn--naver:focus-visible { background: var(--naver-deep); }
-.review-btn--daangn { background: var(--daangn); }
-.review-btn--daangn:hover,
-.review-btn--daangn:focus-visible { background: var(--daangn-deep); }
-.review-btn--google {
-  min-height: 56px;
-  background: #fff;
-  color: #334155;
-  border: 1.5px solid #e2e8f0;
-  font-weight: 700;
-  font-size: 15px;
-  box-shadow: none;
-}
-.review-btn--google .icon {
-  background: #f8fafc;
-  color: var(--google);
-  width: 36px;
-  height: 36px;
-}
-.review-btn--google .copy small { color: var(--dim); opacity: 1; }
-.review-btn--google:hover,
-.review-btn--google:focus-visible { border-color: #cbd5e1; background: #f8fafc; }
 .guide {
-  margin-top: 18px;
-  padding: 16px 14px 14px;
+  margin-top: 16px;
+  padding: 14px 14px 12px;
   border-radius: 16px;
   background: var(--brand-soft);
   border: 1px solid var(--brand-border);
@@ -215,7 +171,7 @@ h1 {
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--brand-deep);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 .guide ol {
   padding-left: 20px;
@@ -224,52 +180,32 @@ h1 {
   word-break: keep-all;
 }
 .guide li + li { margin-top: 6px; }
-.helper {
-  margin-top: 16px;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background: #fbfdff;
-  overflow: hidden;
-}
-.helper summary {
-  list-style: none;
-  cursor: pointer;
-  padding: 14px 14px;
-  min-height: 52px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--brand-deep);
-}
-.helper summary::-webkit-details-marker { display: none; }
-.helper summary .hint {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--dim);
-}
-.helper-body { padding: 0 14px 16px; }
-.chip-label, .memo-label {
+.chip-label, .memo-label, .channels-label {
   font-size: 13px;
   font-weight: 700;
   color: var(--light);
-  margin: 4px 0 8px;
+  margin: 16px 0 8px;
 }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
 .chip {
   appearance: none;
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 8px;
   border: 1.5px solid var(--border);
   background: #fff;
   color: var(--text);
-  border-radius: 999px;
-  padding: 9px 12px;
-  min-height: 40px;
+  border-radius: 14px;
   font: inherit;
   font-size: 13px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+  text-align: center;
   cursor: pointer;
   word-break: keep-all;
 }
@@ -283,7 +219,7 @@ h1 {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-top: 14px;
+  margin-top: 16px;
 }
 .voice-btn {
   appearance: none;
@@ -320,11 +256,11 @@ h1 {
 }
 .memo {
   width: 100%;
-  min-height: 76px;
+  min-height: 84px;
   margin-top: 8px;
   border: 1.5px solid var(--border);
   border-radius: 14px;
-  padding: 12px 12px;
+  padding: 12px;
   font: inherit;
   font-size: 15px;
   line-height: 1.5;
@@ -366,23 +302,59 @@ h1 {
   color: var(--dim);
   min-height: 1.2em;
 }
-.drafts { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
-.draft {
+.channels {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+.channel {
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 16px;
   background: #fff;
   padding: 12px;
+  box-shadow: var(--shadow-sm);
 }
-.draft h3 {
-  font-size: 14px;
+.channel-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.channel-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.channel-icon svg { width: 22px; height: 22px; display: block; }
+.channel-icon--naver { background: var(--naver); }
+.channel-icon--daangn { background: var(--daangn); }
+.channel-icon--kakao { background: var(--kakao); }
+.channel-icon--google { background: #f8fafc; border: 1px solid #e2e8f0; }
+.channel h3 {
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: -0.02em;
-  margin-bottom: 8px;
 }
-.draft--naver h3 { color: #028a3d; }
-.draft--daangn h3 { color: #d85d0c; }
-.draft--google h3 { color: #3b4a5a; }
-.draft textarea {
+.channel--naver h3 { color: #028a3d; }
+.channel--daangn h3 { color: #d85d0c; }
+.channel--kakao h3 { color: #3c1e1e; }
+.channel--google h3 { color: #3b4a5a; }
+.channel-tip {
+  margin: 0 0 10px;
+  padding: 10px 10px;
+  border-radius: 12px;
+  background: #f3fbf6;
+  color: var(--light);
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.channel textarea {
   width: 100%;
   min-height: 92px;
   border: 1.5px solid var(--border);
@@ -393,20 +365,22 @@ h1 {
   line-height: 1.55;
   resize: vertical;
 }
-.draft textarea:focus { outline: none; border-color: var(--brand); }
-.draft-actions {
-  display: grid;
-  grid-template-columns: 1.4fr 0.8fr;
+.channel textarea:focus { outline: none; border-color: var(--brand); }
+.channel-actions {
+  display: flex;
+  flex-direction: column;
   gap: 8px;
   margin-top: 8px;
 }
 .btn-copy {
+  width: 100%;
   background: var(--brand);
   color: #fff;
-  font-size: 13px;
-  padding: 10px 8px;
+  font-size: 15px;
+  padding: 12px 10px;
 }
 .btn-copy-only {
+  width: 100%;
   background: #fff;
   color: var(--light);
   border: 1.5px solid var(--border);
@@ -445,15 +419,13 @@ h1 {
 }
 [hidden] { display: none !important; }
 @media (min-width: 431px) {
-  .page { padding-top: 48px; }
+  .page { padding-top: 40px; }
 }
 </style>
 </head>
 <body>
   <main class="page">
     <div class="brand-mark"><span class="brand-dot" aria-hidden="true"></span>리얼무브먼트</div>
-    <h1>후기를 남겨 주세요</h1>
-    <p class="lead">편하신 곳 한 군데만 짧게 남겨주셔도 큰 힘이 됩니다.</p>
 
     <section class="card" id="selectorView" hidden>
       <p class="section-label">어느 지점을 이용하셨나요?</p>
@@ -469,91 +441,13 @@ h1 {
       </div>
     </section>
 
-    <section class="card" id="reviewView" hidden>
-      <div class="branch-name">
-        <strong id="branchTitle">리얼무브먼트</strong>
+    <section id="reviewView" hidden>
+      <div class="branch-bar">
+        <span class="branch-badge" id="branchTitle">약수점</span>
         <button type="button" class="switch-branch" id="switchBranch">다른 지점 선택</button>
       </div>
-      <div class="review-list">
-        <a class="review-btn review-btn--naver" id="naverLink" href="#" target="_blank" rel="noopener noreferrer">
-          <span class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none"><path fill="#fff" d="M16.273 12.845 7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727z"/></svg>
-          </span>
-          <span class="copy">네이버 플레이스 후기<small>방문 후기를 남겨 주세요</small></span>
-        </a>
-        <a class="review-btn review-btn--daangn" id="daangnLink" href="#" target="_blank" rel="noopener noreferrer">
-          <span class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none"><path fill="#fff" d="M12 3.2c-3.7 0-6.8 2.4-6.8 5.5 0 1.9 1.2 3.6 3.1 4.6l-.7 2.7c-.1.3.2.5.5.3l3.2-2.1c.2 0 .5.1.7.1 3.7 0 6.8-2.4 6.8-5.6S15.7 3.2 12 3.2zm7.3 9.3c.4.8.6 1.6.6 2.5 0 3.4-3.5 6.1-7.8 6.1-.4 0-.8 0-1.2-.1l-2.7 1.8c-.3.2-.7-.1-.6-.4l.5-2c-2.5-.9-4.3-2.8-4.8-5 .9.4 1.9.6 3 .6 4.6 0 8.3-3 8.3-6.7 0-.3 0-.6-.1-.9 2.5.8 4.3 2.6 4.8 4.1z"/></svg>
-          </span>
-          <span class="copy">당근 후기<small>이웃에게 경험을 나눠 주세요</small></span>
-        </a>
-        <a class="review-btn review-btn--google" id="googleLink" href="#" target="_blank" rel="noopener noreferrer">
-          <span class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none"><path fill="#4285F4" d="M12 11.2v2.9h4.1c-.2 1.2-1.5 3.5-4.1 3.5-2.5 0-4.5-2.1-4.5-4.6S9.5 8.4 12 8.4c1.4 0 2.4.6 2.9 1.1l2-1.9C15.7 6.5 14 5.7 12 5.7 8.5 5.7 5.7 8.5 5.7 12S8.5 18.3 12 18.3c3.5 0 5.8-2.4 5.8-5.9 0-.4 0-.7-.1-1.2H12z"/><path fill="#34A853" d="M6.6 14.3 6 14.8l-2.1 1.6C5.2 19.1 8.3 21 12 21c2.4 0 4.4-.8 5.9-2.1l-2.8-2.2c-.8.5-1.8.9-3.1.9-2.4 0-4.4-1.6-5.1-3.8z"/><path fill="#FBBC05" d="M3.9 7.6C3.3 8.8 3 10.1 3 11.5s.3 2.7.9 3.9l2.7-2.1c-.2-.6-.3-1.2-.3-1.8s.1-1.2.3-1.8L3.9 7.6z"/><path fill="#EA4335" d="M12 5.4c1.3 0 2.5.5 3.4 1.3l2.5-2.5C16.4 2.8 14.4 2 12 2 8.3 2 5.2 3.9 3.9 7.6l2.7 2.1C7.6 7 9.6 5.4 12 5.4z"/></svg>
-          </span>
-          <span class="copy">구글 지도 후기<small>지도에서 짧게 남겨 주세요</small></span>
-        </a>
-      </div>
-
-      <details class="helper" id="helperCard">
-        <summary>
-          <span>짧은 메모로 후기 다듬기</span>
-          <span class="hint">선택 사항</span>
-        </summary>
-        <div class="helper-body">
-          <p class="chip-label">마음에 남는 점을 골라 주세요</p>
-          <div class="chips" id="chipGroup">
-            <button type="button" class="chip" data-chip="assess" aria-pressed="false">1:1 자세·움직임 평가가 꼼꼼해요</button>
-            <button type="button" class="chip" data-chip="explain" aria-pressed="false">설명이 이해하기 쉬웠어요</button>
-            <button type="button" class="chip" data-chip="feel" aria-pressed="false">운동 후 몸이 한결 편해졌어요</button>
-            <button type="button" class="chip" data-chip="custom" aria-pressed="false">내 몸에 맞게 맞춤으로 진행해요</button>
-            <button type="button" class="chip" data-chip="mood" aria-pressed="false">센터 분위기가 쾌적하고 편해요</button>
-            <button type="button" class="chip" data-chip="talk" aria-pressed="false">강사님이 친절하게 소통해 주세요</button>
-          </div>
-
-          <div class="memo-head">
-            <label class="memo-label" for="memoInput">짧은 메모</label>
-            <button type="button" class="voice-btn" id="voiceBtn" hidden>
-              <span class="mic" aria-hidden="true"></span>
-              <span id="voiceBtnLabel">음성으로 말하기</span>
-            </button>
-          </div>
-          <textarea class="memo" id="memoInput" maxlength="220" rows="2" placeholder="예: 허리가 뻐근해서 갔는데 평가 설명이 쉬웠고 스트레칭 후 한결 가벼워졌어요"></textarea>
-
-          <div class="helper-actions">
-            <button type="button" class="btn-primary" id="generateBtn">후기 문장 다듬기</button>
-            <button type="button" class="btn-ghost" id="shuffleBtn" hidden>다른 표현으로 바꾸기</button>
-          </div>
-          <p class="helper-status" id="helperStatus" aria-live="polite"></p>
-
-          <div class="drafts" id="drafts" hidden>
-            <article class="draft draft--naver">
-              <h3>네이버 플레이스용</h3>
-              <textarea id="draftNaver" rows="4" aria-label="네이버 플레이스용 후기 초안"></textarea>
-              <div class="draft-actions">
-                <button type="button" class="btn-copy" data-copy-open="naver">복사하고 후기 화면 열기</button>
-                <button type="button" class="btn-copy-only" data-copy-only="naver">문구만 복사</button>
-              </div>
-            </article>
-            <article class="draft draft--daangn">
-              <h3>당근용</h3>
-              <textarea id="draftDaangn" rows="3" aria-label="당근용 후기 초안"></textarea>
-              <div class="draft-actions">
-                <button type="button" class="btn-copy" data-copy-open="daangn">복사하고 후기 화면 열기</button>
-                <button type="button" class="btn-copy-only" data-copy-only="daangn">문구만 복사</button>
-              </div>
-            </article>
-            <article class="draft draft--google">
-              <h3>구글 지도용</h3>
-              <textarea id="draftGoogle" rows="3" aria-label="구글 지도용 후기 초안"></textarea>
-              <div class="draft-actions">
-                <button type="button" class="btn-copy" data-copy-open="google">복사하고 후기 화면 열기</button>
-                <button type="button" class="btn-copy-only" data-copy-only="google">문구만 복사</button>
-              </div>
-            </article>
-          </div>
-        </div>
-      </details>
+      <h1>짧은 메모로 후기 작성하기</h1>
+      <p class="lead">마음에 든 항목을 고르고 짧은 메모만 적으시면, 각 채널에 맞는 후기 문장을 자동으로 만들어 드려요.</p>
 
       <div class="guide">
         <h2>이런 점을 편하게 적어주시면 좋아요</h2>
@@ -562,6 +456,98 @@ h1 {
           <li>수업·운동 후 몸의 느낌이나 변화</li>
           <li>센터 분위기나 강사님과의 소통</li>
         </ol>
+      </div>
+
+      <p class="chip-label">마음에 남는 점을 골라 주세요</p>
+      <div class="chips" id="chipGroup">
+        <button type="button" class="chip" data-chip="assess" aria-pressed="false">1:1 평가가 꼼꼼해요</button>
+        <button type="button" class="chip" data-chip="explain" aria-pressed="false">설명이 쉬웠어요</button>
+        <button type="button" class="chip" data-chip="feel" aria-pressed="false">몸이 편해졌어요</button>
+        <button type="button" class="chip" data-chip="custom" aria-pressed="false">맞춤으로 진행해요</button>
+        <button type="button" class="chip" data-chip="mood" aria-pressed="false">분위기가 편해요</button>
+        <button type="button" class="chip" data-chip="talk" aria-pressed="false">소통이 친절해요</button>
+      </div>
+
+      <div class="memo-head">
+        <label class="memo-label" for="memoInput">짧은 메모 작성</label>
+        <button type="button" class="voice-btn" id="voiceBtn" hidden>
+          <span class="mic" aria-hidden="true"></span>
+          <span id="voiceBtnLabel">음성으로 말하기</span>
+        </button>
+      </div>
+      <textarea class="memo" id="memoInput" maxlength="220" rows="3" placeholder="예: 허리가 뻐근해서 갔는데 평가 설명이 쉬웠고 스트레칭 후 한결 가벼워졌어요"></textarea>
+
+      <div class="helper-actions">
+        <button type="button" class="btn-primary" id="generateBtn">후기 문장 다듬기</button>
+        <button type="button" class="btn-ghost" id="shuffleBtn" hidden>다른 표현으로 바꾸기</button>
+      </div>
+      <p class="helper-status" id="helperStatus" aria-live="polite"></p>
+
+      <p class="channels-label">채널별 후기 문장</p>
+      <div class="channels" id="channelCards">
+        <article class="channel channel--naver">
+          <div class="channel-head">
+            <span class="channel-icon channel-icon--naver" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path fill="#fff" d="M16.273 12.845 7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727z"/></svg>
+            </span>
+            <h3>네이버 플레이스</h3>
+          </div>
+          <p class="channel-tip">네이버 예약이나 종이 영수증이 없어도 <strong>카드·네이버페이 결제내역 연동(최근 31일)</strong> 또는 <strong>카드 앱 전자영수증 캡처</strong>로 바로 방문 인증 후 남기실 수 있어요.</p>
+          <textarea id="draftNaver" rows="4" aria-label="네이버 플레이스용 후기 초안" placeholder="문장을 만들면 여기에 채워져요"></textarea>
+          <div class="channel-actions">
+            <button type="button" class="btn-copy" data-copy-open="naver">복사하고 후기 화면 열기</button>
+            <button type="button" class="btn-copy-only" data-copy-only="naver">문구만 복사</button>
+          </div>
+        </article>
+
+        <article class="channel channel--daangn">
+          <div class="channel-head">
+            <span class="channel-icon channel-icon--daangn" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path fill="#fff" d="M14.8 3.2c.7.2 1.3.7 1.6 1.4-.8.2-1.5.1-2.1-.3.2-.5.3-.8.5-1.1z"/>
+                <path fill="#fff" d="M10.4 5.1c1.8-.3 3.5.4 4.5 1.8.3.4.4.9.3 1.4l-1.7 8.3c-.3 1.4-1.5 2.4-2.9 2.4h-.3c-1.5 0-2.7-1.1-2.9-2.6L6.2 8.6c-.2-1.3.6-2.6 1.9-3l2.3-.5z"/>
+                <path fill="#FFD7B8" d="M9.1 8.2h5.1M8.7 10.6h5.6M8.9 13h5.1" stroke="#FFD7B8" stroke-width="1.1" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <h3>당근</h3>
+          </div>
+          <textarea id="draftDaangn" rows="3" aria-label="당근용 후기 초안" placeholder="문장을 만들면 여기에 채워져요"></textarea>
+          <div class="channel-actions">
+            <button type="button" class="btn-copy" data-copy-open="daangn">복사하고 후기 화면 열기</button>
+            <button type="button" class="btn-copy-only" data-copy-only="daangn">문구만 복사</button>
+          </div>
+        </article>
+
+        <article class="channel channel--kakao">
+          <div class="channel-head">
+            <span class="channel-icon channel-icon--kakao" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path fill="#1E88E5" d="M12 21s6.4-5.5 6.4-10.1A6.4 6.4 0 0 0 5.6 10.9C5.6 15.5 12 21 12 21z"/>
+                <circle cx="12" cy="10.6" r="2.3" fill="#FEE500"/>
+              </svg>
+            </span>
+            <h3>카카오맵</h3>
+          </div>
+          <textarea id="draftKakao" rows="3" aria-label="카카오맵용 후기 초안" placeholder="문장을 만들면 여기에 채워져요"></textarea>
+          <div class="channel-actions">
+            <button type="button" class="btn-copy" data-copy-open="kakao">복사하고 후기 화면 열기</button>
+            <button type="button" class="btn-copy-only" data-copy-only="kakao">문구만 복사</button>
+          </div>
+        </article>
+
+        <article class="channel channel--google">
+          <div class="channel-head">
+            <span class="channel-icon channel-icon--google" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path fill="#4285F4" d="M12 11.2v2.9h4.1c-.2 1.2-1.5 3.5-4.1 3.5-2.5 0-4.5-2.1-4.5-4.6S9.5 8.4 12 8.4c1.4 0 2.4.6 2.9 1.1l2-1.9C15.7 6.5 14 5.7 12 5.7 8.5 5.7 5.7 8.5 5.7 12S8.5 18.3 12 18.3c3.5 0 5.8-2.4 5.8-5.9 0-.4 0-.7-.1-1.2H12z"/><path fill="#34A853" d="M6.6 14.3 6 14.8l-2.1 1.6C5.2 19.1 8.3 21 12 21c2.4 0 4.4-.8 5.9-2.1l-2.8-2.2c-.8.5-1.8.9-3.1.9-2.4 0-4.4-1.6-5.1-3.8z"/><path fill="#FBBC05" d="M3.9 7.6C3.3 8.8 3 10.1 3 11.5s.3 2.7.9 3.9l2.7-2.1c-.2-.6-.3-1.2-.3-1.8s.1-1.2.3-1.8L3.9 7.6z"/><path fill="#EA4335" d="M12 5.4c1.3 0 2.5.5 3.4 1.3l2.5-2.5C16.4 2.8 14.4 2 12 2 8.3 2 5.2 3.9 3.9 7.6l2.7 2.1C7.6 7 9.6 5.4 12 5.4z"/></svg>
+            </span>
+            <h3>구글 지도</h3>
+          </div>
+          <textarea id="draftGoogle" rows="3" aria-label="구글 지도용 후기 초안" placeholder="문장을 만들면 여기에 채워져요"></textarea>
+          <div class="channel-actions">
+            <button type="button" class="btn-copy" data-copy-open="google">복사하고 후기 화면 열기</button>
+            <button type="button" class="btn-copy-only" data-copy-only="google">문구만 복사</button>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -576,6 +562,7 @@ var BRANCH_CONFIG = {
     shortName: "약수점",
     naver: "https://m.place.naver.com/place/2018185163/review/visitor",
     daangn: "https://www.daangn.com/kr/local-profile/%EB%A6%AC%EC%96%BC%EB%AC%B4%EB%B8%8C%EB%A8%BC%ED%8A%B8-%EC%95%BD%EC%88%98%EC%A0%90-mun1jrp9hjt4/",
+    kakao: "https://place.map.kakao.com/897942207#comment",
     google: "https://www.google.com/maps/search/?api=1&query=%EB%A6%AC%EC%96%BC%EB%AC%B4%EB%B8%8C%EB%A8%BC%ED%8A%B8+%EA%B8%B0%EB%8A%A5%EC%84%B1%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%8B%9D+%EC%95%BD%EC%88%98+%ED%94%BC%ED%8B%B0%28PT%29%EC%A0%90"
   },
   incheon: {
@@ -583,6 +570,7 @@ var BRANCH_CONFIG = {
     shortName: "인천점",
     naver: "https://m.place.naver.com/place/2044467520/review/visitor",
     daangn: "https://www.daangn.com/kr/local-profile/9v37eoudnjkh/",
+    kakao: "https://place.map.kakao.com/715179953#comment",
     google: "https://www.google.com/maps/search/?api=1&query=%EB%A6%AC%EC%96%BC%EB%AC%B4%EB%B8%8C%EB%A8%BC%ED%8A%B8+%EA%B8%B0%EB%8A%A5%EC%84%B1%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%8B%9D+%EC%9D%B8%EC%B2%9C+%EA%B3%84%EC%96%91+%ED%94%BC%ED%8B%B0%28PT%29%EC%A0%90"
   }
 };
@@ -591,24 +579,20 @@ var BRANCH_CONFIG = {
   var selectorView = document.getElementById("selectorView");
   var reviewView = document.getElementById("reviewView");
   var branchTitle = document.getElementById("branchTitle");
-  var naverLink = document.getElementById("naverLink");
-  var daangnLink = document.getElementById("daangnLink");
-  var googleLink = document.getElementById("googleLink");
   var switchBranch = document.getElementById("switchBranch");
-  var helperCard = document.getElementById("helperCard");
   var memoInput = document.getElementById("memoInput");
   var generateBtn = document.getElementById("generateBtn");
   var shuffleBtn = document.getElementById("shuffleBtn");
   var helperStatus = document.getElementById("helperStatus");
-  var drafts = document.getElementById("drafts");
   var draftNaver = document.getElementById("draftNaver");
   var draftDaangn = document.getElementById("draftDaangn");
+  var draftKakao = document.getElementById("draftKakao");
   var draftGoogle = document.getElementById("draftGoogle");
   var voiceBtn = document.getElementById("voiceBtn");
   var voiceBtnLabel = document.getElementById("voiceBtnLabel");
   var toastEl = document.getElementById("toast");
   var currentBranchKey = "";
-  var lastDrafts = { naver: "", daangn: "", google: "" };
+  var lastDrafts = { naver: "", daangn: "", kakao: "", google: "" };
   var toastTimer = 0;
   var recognition = null;
   var listening = false;
@@ -792,6 +776,25 @@ var BRANCH_CONFIG = {
     return sanitizeText(text.replace(/\.\s*\./g, ". "));
   }
 
+  function generateKakao(ctx) {
+    var name = ctx.branch.name;
+    var shortName = ctx.branch.shortName;
+    var points = [];
+    if (ctx.memo) points.push(stripEnd(ctx.memo));
+    if (ctx.phrases.length) points.push(stripEnd(ctx.phrases[0]));
+    if (ctx.phrases[1] && Math.random() < 0.5) points.push(stripEnd(ctx.phrases[1]));
+    points = shuffle(points).slice(0, 2);
+    var first = points[0] || "수업이 차분하게 진행됐어요";
+    var second = points[1] || "";
+    var patterns = [
+      name + " 다녀왔어요. " + asSentence(first),
+      shortName + "에서 " + first + ".",
+      asSentence(first) + (second ? " " + asSentence(second) : " " + name + " 수업이 편안했어요."),
+      name + "은 " + first + (second ? ". " + asSentence(second) : ".")
+    ];
+    return sanitizeText(pick(patterns).replace(/\.\s*\./g, ". "));
+  }
+
   function generateGoogle(ctx) {
     var name = ctx.branch.name;
     var points = [];
@@ -815,11 +818,12 @@ var BRANCH_CONFIG = {
       helperStatus.textContent = "칩을 고르거나 짧은 메모를 적어 주세요.";
       return false;
     }
-    var next = { naver: "", daangn: "", google: "" };
+    var next = { naver: "", daangn: "", kakao: "", google: "" };
     var tries = 0;
     do {
       next.naver = generateNaver(ctx);
       next.daangn = generateDaangn(ctx);
+      next.kakao = generateKakao(ctx);
       next.google = generateGoogle(ctx);
       tries += 1;
     } while (
@@ -827,16 +831,17 @@ var BRANCH_CONFIG = {
       tries < 8 &&
       next.naver === lastDrafts.naver &&
       next.daangn === lastDrafts.daangn &&
+      next.kakao === lastDrafts.kakao &&
       next.google === lastDrafts.google
     );
     draftNaver.value = next.naver;
     draftDaangn.value = next.daangn;
+    draftKakao.value = next.kakao;
     draftGoogle.value = next.google;
     lastDrafts = next;
-    drafts.hidden = false;
     shuffleBtn.hidden = false;
     helperStatus.textContent = "마음에 들면 복사해서 붙여넣어 주세요. 문장은 바로 고쳐도 됩니다.";
-    helperCard.open = true;
+    document.getElementById("channelCards").scrollIntoView({ behavior: "smooth", block: "start" });
     return true;
   }
 
@@ -879,6 +884,7 @@ var BRANCH_CONFIG = {
   function draftValue(channel) {
     if (channel === "naver") return draftNaver.value;
     if (channel === "daangn") return draftDaangn.value;
+    if (channel === "kakao") return draftKakao.value;
     return draftGoogle.value;
   }
 
@@ -904,7 +910,7 @@ var BRANCH_CONFIG = {
     currentBranchKey = "";
     selectorView.hidden = false;
     reviewView.hidden = true;
-    document.title = "리얼무브먼트 후기 남기기";
+    document.title = "리얼무브먼트 후기 작성하기";
   }
 
   function showBranch(branchKey) {
@@ -914,13 +920,10 @@ var BRANCH_CONFIG = {
       return;
     }
     currentBranchKey = branchKey;
-    branchTitle.textContent = branch.name;
-    naverLink.href = branch.naver;
-    daangnLink.href = branch.daangn;
-    googleLink.href = branch.google;
+    branchTitle.textContent = branch.shortName;
     selectorView.hidden = true;
     reviewView.hidden = false;
-    document.title = branch.name + " 후기 남기기";
+    document.title = branch.name + " 후기 작성하기";
   }
 
   function render() {
@@ -1018,14 +1021,19 @@ var BRANCH_CONFIG = {
     btn.addEventListener("click", function () {
       var channel = btn.getAttribute("data-copy-open");
       var url = channelUrl(channel);
-      copyText(draftValue(channel)).then(function () {
+      var text = draftValue(channel);
+      if (!text) {
+        helperStatus.textContent = "먼저 후기 문장 다듬기를 눌러 주세요.";
+        return;
+      }
+      copyText(text).then(function () {
         showToast("복사되었어요! 열린 화면에 붙여넣기만 해주세요");
         if (url) window.open(url, "_blank", "noopener,noreferrer");
       });
     });
   });
 
-  ["draftNaver", "draftDaangn", "draftGoogle"].forEach(function (id) {
+  ["draftNaver", "draftDaangn", "draftKakao", "draftGoogle"].forEach(function (id) {
     document.getElementById(id).addEventListener("blur", function (event) {
       event.target.value = sanitizeText(event.target.value);
     });
