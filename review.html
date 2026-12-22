@@ -416,7 +416,7 @@ h1 {
   transition: max-height .28s ease, opacity .2s ease;
 }
 .channel.is-open .channel-body {
-  max-height: 980px;
+  max-height: 1800px;
   opacity: 1;
 }
 .social-card {
@@ -495,7 +495,45 @@ h1 {
   padding-left: 18px;
 }
 .channel-tip-list li + li {
-  margin-top: 8px;
+  margin-top: 6px;
+}
+.channel-tip-lead {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+.channel-tip-alt {
+  margin: 8px 0 0;
+  color: var(--dim);
+  font-size: 12px;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+.btn-naver-book {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--naver);
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-align: center;
+  word-break: keep-all;
+}
+.btn-naver-book:hover,
+.btn-naver-book:focus-visible {
+  background: #02b351;
+  outline: none;
 }
 .memo-foot {
   display: flex;
@@ -699,10 +737,14 @@ h1 {
           </div>
           <div class="channel-body" id="body-naver">
             <div class="channel-tip">
-              <ul class="channel-tip-list">
-                <li>네이버 예약이나 종이 영수증이 없어도 <strong>카드·네이버페이 결제내역 연동(최근 31일)</strong> 또는 <strong>카드 앱 전자영수증 캡처</strong>로 바로 방문 인증 후 남기실 수 있어요.</li>
-                <li>예약·영수증이 없는 기존 회원님은 네이버 예약에서 <strong>‘기존 회원 1:1 수업 예약’</strong>을 오늘 날짜로 예약해 주시면, 확인 후 바로 이용완료 처리해 드려 리뷰를 남기실 수 있어요.</li>
-              </ul>
+              <p class="channel-tip-lead">영수증이 없어도 네이버 예약(약 30초)으로 바로 리뷰를 남길 수 있어요.</p>
+              <ol class="channel-tip-list">
+                <li>아래 버튼으로 <strong>[VIP 멤버] 1:1 리얼 움직임 수업</strong>을 예약해 주세요.</li>
+                <li>날짜는 <strong>내일 이후 아무 시간</strong>이나 고르면 <strong>즉시 확정</strong>됩니다. 무료이며 결제는 없어요.</li>
+                <li>잠시 후 자동으로 <strong>방문 확인</strong>되면, 오늘 바로 네이버 리뷰를 작성할 수 있어요.</li>
+              </ol>
+              <a class="btn-naver-book" id="naverBookingLink" href="https://booking.naver.com/booking/13/bizes/1704376/items/8355082" target="_blank" rel="noopener noreferrer">VIP 멤버 수업 예약하기</a>
+              <p class="channel-tip-alt">영수증이 있으면 기존처럼 영수증 인증으로도 작성할 수 있어요.</p>
             </div>
             <textarea id="draftNaver" rows="4" aria-label="네이버 플레이스용 후기 초안" placeholder="문장을 만들면 여기에 채워져요"></textarea>
             <div class="channel-actions">
@@ -845,6 +887,7 @@ var BRANCH_CONFIG = {
     shortName: "약수점",
     area: "약수",
     naver: "https://m.place.naver.com/place/2018185163/review/visitor",
+    naverBooking: "https://booking.naver.com/booking/13/bizes/1704376/items/8355082",
     daangn: "https://www.daangn.com/kr/local-profile/%EB%A6%AC%EC%96%BC%EB%AC%B4%EB%B8%8C%EB%A8%BC%ED%8A%B8-%EC%95%BD%EC%88%98%EC%A0%90-mun1jrp9hjt4/",
     kakao: "https://place.map.kakao.com/897942207#comment",
     google: "https://www.google.com/maps/search/?api=1&query=%EB%A6%AC%EC%96%BC%EB%AC%B4%EB%B8%8C%EB%A8%BC%ED%8A%B8+%EA%B8%B0%EB%8A%A5%EC%84%B1%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%8B%9D+%EC%95%BD%EC%88%98+%ED%94%BC%ED%8B%B0%28PT%29%EC%A0%90",
@@ -856,6 +899,7 @@ var BRANCH_CONFIG = {
     shortName: "인천점",
     area: "계양",
     naver: "https://m.place.naver.com/place/2044467520/review/visitor",
+    naverBooking: "https://booking.naver.com/booking/13/bizes/1668922/items/8355092",
     daangn: "https://www.daangn.com/kr/local-profile/9v37eoudnjkh/",
     kakao: "https://place.map.kakao.com/715179953#comment",
     google: "https://www.google.com/maps/search/?api=1&query=%EB%A6%AC%EC%96%BC%EB%AC%B4%EB%B8%8C%EB%A8%BC%ED%8A%B8+%EA%B8%B0%EB%8A%A5%EC%84%B1%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%8B%9D+%EC%9D%B8%EC%B2%9C+%EA%B3%84%EC%96%91+%ED%94%BC%ED%8B%B0%28PT%29%EC%A0%90",
@@ -897,6 +941,7 @@ var BRANCH_CONFIG = {
   var progressText = document.getElementById("progressText");
   var progressBadge = document.getElementById("progressBadge");
   var kakaoTalkLink = document.getElementById("kakaoTalkLink");
+  var naverBookingLink = document.getElementById("naverBookingLink");
   var resetDraftBtn = document.getElementById("resetDraftBtn");
   var STORAGE_KEYS = {
     yaksu: "drpark_review_state_yaksu",
@@ -1816,6 +1861,9 @@ var BRANCH_CONFIG = {
     branchTitle.textContent = branch.shortName;
     kakaoTalkLink.href = branch.kakaoTalk;
     kakaoTalkLink.textContent = branch.kakaoTalkLabel;
+    if (naverBookingLink && branch.naverBooking) {
+      naverBookingLink.href = branch.naverBooking;
+    }
     selectorView.hidden = true;
     reviewView.hidden = false;
     document.title = branch.name + " 후기 작성하기";
