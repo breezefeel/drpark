@@ -416,7 +416,7 @@ h1 {
   transition: max-height .28s ease, opacity .2s ease;
 }
 .channel.is-open .channel-body {
-  max-height: 720px;
+  max-height: 980px;
   opacity: 1;
 }
 .social-card {
@@ -490,6 +490,34 @@ h1 {
   line-height: 1.5;
   word-break: keep-all;
 }
+.channel-tip-list {
+  margin: 0;
+  padding-left: 18px;
+}
+.channel-tip-list li + li {
+  margin-top: 8px;
+}
+.memo-foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+.reset-draft {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--dim);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  padding: 6px 0 6px 8px;
+  min-height: 32px;
+}
+.reset-draft:hover,
+.reset-draft:focus-visible { color: var(--brand-deep); }
 .channel textarea {
   width: 100%;
   min-height: 92px;
@@ -642,6 +670,9 @@ h1 {
         </button>
       </div>
       <textarea class="memo" id="memoInput" maxlength="220" rows="3" placeholder="예: 허리가 뻐근해서 갔는데 평가 설명이 쉬웠고 스트레칭 후 한결 가벼워졌어요"></textarea>
+      <div class="memo-foot">
+        <button type="button" class="reset-draft" id="resetDraftBtn">작성 내용 초기화</button>
+      </div>
 
       <div class="helper-actions">
         <button type="button" class="btn-primary" id="generateBtn">후기 문장 다듬기</button>
@@ -667,7 +698,12 @@ h1 {
             </button>
           </div>
           <div class="channel-body" id="body-naver">
-            <p class="channel-tip">네이버 예약이나 종이 영수증이 없어도 <strong>카드·네이버페이 결제내역 연동(최근 31일)</strong> 또는 <strong>카드 앱 전자영수증 캡처</strong>로 바로 방문 인증 후 남기실 수 있어요.</p>
+            <div class="channel-tip">
+              <ul class="channel-tip-list">
+                <li>네이버 예약이나 종이 영수증이 없어도 <strong>카드·네이버페이 결제내역 연동(최근 31일)</strong> 또는 <strong>카드 앱 전자영수증 캡처</strong>로 바로 방문 인증 후 남기실 수 있어요.</li>
+                <li>예약·영수증이 없는 기존 회원님은 네이버 예약에서 <strong>‘기존 회원 1:1 수업 예약’</strong>을 오늘 날짜로 예약해 주시면, 확인 후 바로 이용완료 처리해 드려 리뷰를 남기실 수 있어요.</li>
+              </ul>
+            </div>
             <textarea id="draftNaver" rows="4" aria-label="네이버 플레이스용 후기 초안" placeholder="문장을 만들면 여기에 채워져요"></textarea>
             <div class="channel-actions">
               <div class="channel-tools">
@@ -859,6 +895,14 @@ var BRANCH_CONFIG = {
   var progressText = document.getElementById("progressText");
   var progressBadge = document.getElementById("progressBadge");
   var kakaoTalkLink = document.getElementById("kakaoTalkLink");
+  var resetDraftBtn = document.getElementById("resetDraftBtn");
+  var STORAGE_KEYS = {
+    yaksu: "drpark_review_state_yaksu",
+    incheon: "drpark_review_state_incheon"
+  };
+  var CHIP_KEYS = ["assess", "explain", "feel", "custom", "mood", "talk"];
+  var STYLE_KEYS = ["plain", "detail", "friendly", "short"];
+  var restoringState = false;
 
   var FORBIDDEN = [
     { re: new RegExp("\uc644\uce58\ub41c", "g"), to: "\ud55c\uacb0 \ud3b8\ud574\uc9c4" },
@@ -966,6 +1010,114 @@ var BRANCH_CONFIG = {
       document.querySelectorAll('.chip[aria-pressed="true"]'),
       function (el) { return el.getAttribute("data-chip"); }
     );
+  }
+
+  function storageKey(branchKey) {
+    return STORAGE_KEYS[branchKey] || "";
+  }
+
+  function readStoredState(branchKey) {
+    var key = storageKey(branchKey);
+    if (!key) return null;
+    try {
+      var raw = window.localStorage.getItem(key);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      return parsed && typeof parsed === "object" ? parsed : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writeStoredState(branchKey, state) {
+    var key = storageKey(branchKey);
+    if (!key) return;
+    try {
+      window.localStorage.setItem(key, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function clearStoredState(branchKey) {
+    var key = storageKey(branchKey);
+    if (!key) return;
+    try {
+      window.localStorage.removeItem(key);
+    } catch (e) {}
+  }
+
+  function collectState() {
+    var styles = {};
+    var drafts = {};
+    var checked = {};
+    CHANNELS.forEach(function (channel) {
+      styles[channel] = channelStyle(channel);
+      drafts[channel] = DRAFT_ELS[channel].value;
+      checked[channel] = !!checkedChannels[channel];
+    });
+    return {
+      chips: selectedChips(),
+      memo: memoInput.value,
+      drafts: drafts,
+      styles: styles,
+      checked: checked
+    };
+  }
+
+  function saveCurrentState() {
+    if (restoringState || !currentBranchKey) return;
+    writeStoredState(currentBranchKey, collectState());
+  }
+
+  function setChipPressed(chipKey, pressed) {
+    var chip = document.querySelector('.chip[data-chip="' + chipKey + '"]');
+    if (chip) chip.setAttribute("aria-pressed", pressed ? "true" : "false");
+  }
+
+  function applyDefaultState() {
+    restoringState = true;
+    CHIP_KEYS.forEach(function (chipKey) { setChipPressed(chipKey, false); });
+    memoInput.value = "";
+    CHANNELS.forEach(function (channel) {
+      DRAFT_ELS[channel].value = "";
+      lastDrafts[channel] = "";
+      variantIndex[channel] = 0;
+      var select = document.querySelector('.style-select[data-style="' + channel + '"]');
+      if (select) select.value = "plain";
+      setChannelChecked(channel, false);
+    });
+    helperStatus.textContent = "";
+    resetAccordion();
+    restoringState = false;
+  }
+
+  function applyStoredState(state) {
+    restoringState = true;
+    var chips = Array.isArray(state.chips) ? state.chips : [];
+    CHIP_KEYS.forEach(function (chipKey) {
+      setChipPressed(chipKey, chips.indexOf(chipKey) !== -1);
+    });
+    memoInput.value = typeof state.memo === "string" ? state.memo : "";
+    var drafts = state.drafts && typeof state.drafts === "object" ? state.drafts : {};
+    var styles = state.styles && typeof state.styles === "object" ? state.styles : {};
+    var checked = state.checked && typeof state.checked === "object" ? state.checked : {};
+    CHANNELS.forEach(function (channel) {
+      var draft = typeof drafts[channel] === "string" ? drafts[channel] : "";
+      DRAFT_ELS[channel].value = draft;
+      lastDrafts[channel] = draft;
+      var style = STYLE_KEYS.indexOf(styles[channel]) !== -1 ? styles[channel] : "plain";
+      var select = document.querySelector('.style-select[data-style="' + channel + '"]');
+      if (select) select.value = style;
+      setChannelChecked(channel, !!checked[channel]);
+    });
+    helperStatus.textContent = "";
+    resetAccordion();
+    restoringState = false;
+  }
+
+  function restoreBranchState(branchKey) {
+    var state = readStoredState(branchKey);
+    if (state) applyStoredState(state);
+    else applyDefaultState();
   }
 
   function chipPhrase(key) {
@@ -1138,6 +1290,7 @@ var BRANCH_CONFIG = {
     DRAFT_ELS[channel].value = next;
     lastDrafts[channel] = next;
     helperStatus.textContent = "마음에 들면 복사해서 붙여넣어 주세요. 문장은 바로 고쳐도 됩니다.";
+    saveCurrentState();
     return true;
   }
 
@@ -1152,6 +1305,7 @@ var BRANCH_CONFIG = {
     });
     helperStatus.textContent = "마음에 들면 복사해서 붙여넣어 주세요. 문장은 바로 고쳐도 됩니다.";
     resetAccordion();
+    saveCurrentState();
     document.getElementById("channelCards").scrollIntoView({ behavior: "smooth", block: "start" });
     return true;
   }
@@ -1260,6 +1414,7 @@ var BRANCH_CONFIG = {
   }
 
   function showSelector() {
+    saveCurrentState();
     currentBranchKey = "";
     selectorView.hidden = false;
     reviewView.hidden = true;
@@ -1272,6 +1427,7 @@ var BRANCH_CONFIG = {
       showSelector();
       return;
     }
+    if (currentBranchKey && currentBranchKey !== branchKey) saveCurrentState();
     currentBranchKey = branchKey;
     branchTitle.textContent = branch.shortName;
     kakaoTalkLink.href = branch.kakaoTalk;
@@ -1279,8 +1435,7 @@ var BRANCH_CONFIG = {
     selectorView.hidden = true;
     reviewView.hidden = false;
     document.title = branch.name + " 후기 작성하기";
-    resetAccordion();
-    resetChecks();
+    restoreBranchState(branchKey);
   }
 
   function render() {
@@ -1294,6 +1449,7 @@ var BRANCH_CONFIG = {
     if (!incoming) return;
     var current = memoInput.value.trim();
     memoInput.value = current ? current + " " + incoming : incoming;
+    saveCurrentState();
   }
 
   function setListening(on) {
@@ -1359,7 +1515,19 @@ var BRANCH_CONFIG = {
     chip.addEventListener("click", function () {
       var on = chip.getAttribute("aria-pressed") === "true";
       chip.setAttribute("aria-pressed", on ? "false" : "true");
+      saveCurrentState();
     });
+  });
+
+  memoInput.addEventListener("input", function () {
+    saveCurrentState();
+  });
+
+  resetDraftBtn.addEventListener("click", function () {
+    if (!currentBranchKey) return;
+    if (!window.confirm("작성 내용을 초기화할까요?")) return;
+    clearStoredState(currentBranchKey);
+    applyDefaultState();
   });
 
   generateBtn.addEventListener("click", function () { generateAll(); });
@@ -1373,6 +1541,7 @@ var BRANCH_CONFIG = {
   document.querySelectorAll("[data-style]").forEach(function (select) {
     select.addEventListener("change", function () {
       updateChannel(select.getAttribute("data-style"), true);
+      saveCurrentState();
     });
   });
 
@@ -1388,14 +1557,20 @@ var BRANCH_CONFIG = {
       copyText(text).then(function () {
         showToast("복사되었어요! 열린 화면에 붙여넣기만 해주세요");
         setChannelChecked(channel, true);
+        saveCurrentState();
         if (url) window.open(url, "_blank", "noopener,noreferrer");
       });
     });
   });
 
   ["draftNaver", "draftDaangn", "draftKakao", "draftGoogle"].forEach(function (id) {
-    document.getElementById(id).addEventListener("blur", function (event) {
+    var draftEl = document.getElementById(id);
+    draftEl.addEventListener("input", function () {
+      saveCurrentState();
+    });
+    draftEl.addEventListener("blur", function (event) {
       event.target.value = sanitizeText(event.target.value);
+      saveCurrentState();
     });
   });
 
@@ -1412,10 +1587,12 @@ var BRANCH_CONFIG = {
       event.stopPropagation();
       var channel = btn.getAttribute("data-check");
       setChannelChecked(channel, !checkedChannels[channel]);
+      saveCurrentState();
     });
   });
 
   window.addEventListener("popstate", render);
+  window.addEventListener("pagehide", saveCurrentState);
   setupVoice();
   resetAccordion();
   resetChecks();
