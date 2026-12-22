@@ -843,6 +843,7 @@ var BRANCH_CONFIG = {
   yaksu: {
     name: "리얼무브먼트 약수점",
     shortName: "약수점",
+    area: "약수",
     naver: "https://m.place.naver.com/place/2018185163/review/visitor",
     daangn: "https://www.daangn.com/kr/local-profile/%EB%A6%AC%EC%96%BC%EB%AC%B4%EB%B8%8C%EB%A8%BC%ED%8A%B8-%EC%95%BD%EC%88%98%EC%A0%90-mun1jrp9hjt4/",
     kakao: "https://place.map.kakao.com/897942207#comment",
@@ -853,6 +854,7 @@ var BRANCH_CONFIG = {
   incheon: {
     name: "리얼무브먼트 인천점",
     shortName: "인천점",
+    area: "계양",
     naver: "https://m.place.naver.com/place/2044467520/review/visitor",
     daangn: "https://www.daangn.com/kr/local-profile/9v37eoudnjkh/",
     kakao: "https://place.map.kakao.com/715179953#comment",
@@ -906,7 +908,10 @@ var BRANCH_CONFIG = {
 
   var FORBIDDEN = [
     { re: new RegExp("\uc644\uce58\ub41c", "g"), to: "\ud55c\uacb0 \ud3b8\ud574\uc9c4" },
-    { re: new RegExp("\uc644\uce58", "g"), to: "\ud3b8\uc548\ud55c \ucee8\ub514\uc158" },
+    { re: new RegExp("\uc644\uce58\ub428", "g"), to: "\ud55c\uacb0 \ud3b8\ud574\uc84c\uc5b4\uc694" },
+    { re: new RegExp("\uc644\uce58\ub410", "g"), to: "\ud55c\uacb0 \ud3b8\ud574\uc84c" },
+    { re: new RegExp("\uc644\uce58", "g"), to: "\ud3b8\uc548\ud55c \uc0c1\ud0dc" },
+    { re: new RegExp("\uad50\uc815\\s*\ubc1b", "g"), to: "\ucf00\uc5b4\ub97c \ubc1b" },
     { re: new RegExp("\uad50\uc815", "g"), to: "\uac1c\uc120" },
     { re: new RegExp("\ud55c\\s*\ubc88\uc5d0", "g"), to: "\ucc28\uadfc\ucc28\uadfc" },
     { re: new RegExp("[\uc744\ub97c]\\s*\ub05d\ub0b4\uae30\\s*\uc88b\uc544\uc694", "g"), to: "\uac00 \ub3c4\uc6c0\uc774 \ub410\uc5b4\uc694" },
@@ -915,7 +920,7 @@ var BRANCH_CONFIG = {
     { re: new RegExp("\uc9c4\ub8cc", "g"), to: "\uc0c1\ub2f4" },
     { re: new RegExp("\ub354\uc6f0\ub2c8\uc2a4", "g"), to: "\ub9ac\uc5bc\ubb34\ube0c\uba3c\ud2b8" },
     { re: new RegExp("\ud398\uc774\uc2a4\ub9ac\ud504\ud2b8", "g"), to: "\uc790\uc138 \uad00\ub9ac" },
-    { re: new RegExp("\ud3b4\ub294", "g"), to: "\ud3b8\ud558\uac8c \ud558\ub294" }
+    { re: new RegExp("\ud3b4\ub294", "g"), to: "\ud3b8\uc548\ud574\uc9c0\ub294" }
   ];
   var INCENTIVE = [
     /\ud560\uc778/g, /\ubb34\ub8cc/g, /\ucfe0\ud3f0/g, /\uc774\ubca4\ud2b8/g,
@@ -923,6 +928,22 @@ var BRANCH_CONFIG = {
     /\ub9ac\uc6cc\ub4dc/g, /\ud61c\ud0dd/g, /\uacf5\uc9dc/g, /\uc0ac\uc740\ud488/g
   ];
 
+  var CHIP_HINTS = {
+    assess: ["1:1", "평가", "꼼꼼", "자세", "움직임"],
+    explain: ["설명", "쉽게", "쉬웠", "이해", "풀어"],
+    feel: ["편해", "편했", "가벼", "풀린", "개운", "편안"],
+    custom: ["맞춤", "맞춰", "맞게"],
+    mood: ["분위기", "공간", "쾌적", "깔끔"],
+    talk: ["소통", "친절", "물어", "들어 주"]
+  };
+  var CHIP_LABELS = {
+    assess: "꼼꼼한 1:1 평가",
+    explain: "쉬운 설명",
+    feel: "몸이 편해진 느낌",
+    custom: "맞춤 진행",
+    mood: "편한 분위기",
+    talk: "친절한 소통"
+  };
   var CHIP_LINES = {
     assess: [
       "1:1로 자세와 움직임을 꼼꼼히 봐 주셨어요",
@@ -961,20 +982,20 @@ var BRANCH_CONFIG = {
       "강사님이 제 이야기를 잘 들어 주셨어요"
     ]
   };
+  var CHIP_SHORT = {
+    assess: ["1:1 평가가 꼼꼼했어요", "자세 평가가 세심했어요", "1:1로 꼼꼼히 봐 주셨어요"],
+    explain: ["설명이 쉬웠어요", "설명이 이해하기 쉬웠어요", "설명이 쉽게 와닿았어요"],
+    feel: ["몸이 편해졌어요", "수업 후 몸이 편안해졌어요", "몸이 한결 가벼워졌어요"],
+    custom: ["맞춤으로 진행해 주셨어요", "몸 상태에 맞춰 주셨어요", "무리하지 않게 맞춰 주셨어요"],
+    mood: ["분위기가 편했어요", "공간이 쾌적했어요", "센터 분위기가 차분했어요"],
+    talk: ["소통이 친절했어요", "편하게 이야기할 수 있었어요", "강사님이 친절했어요"]
+  };
 
-  function pick(list) {
-    return list[Math.floor(Math.random() * list.length)];
-  }
-
-  function shuffle(list) {
-    var arr = list.slice();
-    for (var i = arr.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var tmp = arr[i];
-      arr[i] = arr[j];
-      arr[j] = tmp;
-    }
-    return arr;
+  function cycleItem(list, index) {
+    if (!list || !list.length) return "";
+    var i = index % list.length;
+    if (i < 0) i += list.length;
+    return list[i];
   }
 
   function sanitizeText(text) {
@@ -998,11 +1019,164 @@ var BRANCH_CONFIG = {
     return s + ".";
   }
 
+  function hasBatchim(word) {
+    var ch = String(word || "").charAt(String(word || "").length - 1);
+    var code = ch.charCodeAt(0) - 0xAC00;
+    if (code < 0 || code > 11171) return false;
+    return code % 28 !== 0;
+  }
+
+  function withParticle(word, pair) {
+    return word + (hasBatchim(word) ? pair.charAt(0) : pair.charAt(1));
+  }
+
+  function withIeoyo(word) {
+    return word + (hasBatchim(word) ? "이에요" : "예요");
+  }
+
+  function hangulVowel(ch) {
+    var code = ch.charCodeAt(0) - 0xAC00;
+    if (code < 0 || code > 11171) return "";
+    return "ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ".charAt(Math.floor(code / 28) % 21);
+  }
+
+  function pastHaeyoFromStem(stem) {
+    if (!stem) return "";
+    if (/하$/.test(stem)) return stem.slice(0, -1) + "했어요";
+    var last = stem.charAt(stem.length - 1);
+    var vowel = hangulVowel(last);
+    var bright = vowel === "ㅏ" || vowel === "ㅗ";
+    return stem + (bright ? "았어요" : "었어요");
+  }
+
+  function convertNounEnding(word) {
+    if (/했음$/.test(word)) return word.replace(/했음$/, "했어요");
+    if (/됐음$/.test(word)) return word.replace(/됐음$/, "됐어요");
+    if (/였음$/.test(word)) return word.replace(/였음$/, "였어요");
+    if (/았음$/.test(word)) return word.replace(/았음$/, "았어요");
+    if (/었음$/.test(word)) return word.replace(/었음$/, "었어요");
+    if (/웠음$/.test(word)) return word.replace(/웠음$/, "웠어요");
+    if (/함$/.test(word)) return word.replace(/함$/, "했어요");
+    if (/됨$/.test(word)) return word.replace(/됨$/, "됐어요");
+    if (/짐$/.test(word)) return word.replace(/짐$/, "졌어요");
+    if (/움$/.test(word)) return word.replace(/움$/, "웠어요");
+    if (/음$/.test(word)) return pastHaeyoFromStem(word.slice(0, -1));
+    return word;
+  }
+
+  function polishClause(clause, isLast) {
+    var s = String(clause || "").trim().replace(/[.!?]+$/, "");
+    if (!s) return "";
+    s = s.replace(/했음/g, "했어요").replace(/됐음/g, "됐어요").replace(/였음/g, "였어요");
+    s = s.replace(/했어$/g, "했어요").replace(/됐어$/g, "됐어요").replace(/였어$/g, "였어요");
+    s = s.replace(/웠어$/g, "웠어요").replace(/았어$/g, "았어요").replace(/었어$/g, "었어요").replace(/졌어$/g, "졌어요");
+    s = s.replace(/했다$/g, "했어요").replace(/됐다$/g, "됐어요").replace(/였다$/g, "였어요");
+    s = s.replace(/았다$/g, "았어요").replace(/었다$/g, "었어요").replace(/웠다$/g, "웠어요");
+    if (isLast && /고$/.test(s) && !/(요|니다)$/.test(s)) {
+      s = s.replace(/하고$/, "했어요").replace(/되고$/, "됐어요").replace(/고$/, "");
+      if (s && !/(요|니다|다)$/.test(s)) s = convertNounEnding(s);
+    }
+    var parts = s.split(" ");
+    var last = parts[parts.length - 1];
+    var converted = convertNounEnding(last);
+    if (converted !== last) {
+      parts[parts.length - 1] = converted;
+      s = parts.join(" ");
+    }
+    if (isLast && /다$/.test(s) && !/(니다|요)$/.test(s)) {
+      s = pastHaeyoFromStem(s.slice(0, -1));
+    }
+    if (isLast && /느낌$/.test(s)) s += "이었어요";
+    if (isLast && /[가-힣]$/.test(s) && !/(요|니다|죠|다|고|서|며|면)$/.test(s)) {
+      if (/해$/.test(s)) s += "요";
+    }
+    return s;
+  }
+
   function tidyMemo(text) {
     var memo = sanitizeText(text).replace(/\s+/g, " ").trim();
     if (!memo) return "";
-    if (!/[.!?요다]$/.test(memo)) memo += pick(["요", "어요", "네요"]);
-    return memo;
+    var rawClauses = memo.split(/\s*,\s*/);
+    var polished = [];
+    for (var i = 0; i < rawClauses.length; i++) {
+      var piece = polishClause(rawClauses[i], i === rawClauses.length - 1);
+      if (piece) polished.push(piece);
+    }
+    var out = polished.join(", ");
+    if (out && !/[.!?]$/.test(out)) out += ".";
+    return out;
+  }
+
+  function memoCoversChip(memo, chip) {
+    var hints = CHIP_HINTS[chip] || [];
+    var text = String(memo || "");
+    for (var i = 0; i < hints.length; i++) {
+      if (text.indexOf(hints[i]) !== -1) return true;
+    }
+    return false;
+  }
+
+  function chipLine(key, variant, shortMode, channel) {
+    var list = shortMode ? (CHIP_SHORT[key] || CHIP_LINES[key]) : CHIP_LINES[key];
+    var offset = { naver: 0, daangn: 1, kakao: 2, google: 3 }[channel] || 0;
+    return cycleItem(list || ["수업이 차분하게 진행됐어요"], variant + offset);
+  }
+
+  function joinLabels(chips) {
+    var labels = chips.map(function (chip) { return CHIP_LABELS[chip]; }).filter(Boolean);
+    if (!labels.length) return "";
+    if (labels.length === 1) return labels[0];
+    if (labels.length === 2) return withParticle(labels[0], "과와") + " " + labels[1];
+    return labels.slice(0, -1).join(", ") + ", 그리고 " + labels[labels.length - 1];
+  }
+
+  function tagSentences(chips, variant, shortMode, channel) {
+    return chips.map(function (chip, idx) {
+      return chipLine(chip, variant + idx, shortMode, channel);
+    });
+  }
+
+  function ensurePeriod(text) {
+    var s = stripEnd(sanitizeText(text));
+    return s ? s + "." : "";
+  }
+
+  function joinSentences(parts) {
+    return parts.filter(Boolean).map(function (part) {
+      return ensurePeriod(part);
+    }).join(" ").replace(/\.\s*\./g, ". ").trim();
+  }
+
+  function summarizeMemo(memo) {
+    var s = stripEnd(memo);
+    if (!s) return "";
+    if (s.length <= 86) return s;
+    var clauses = s.split(/,\s*/);
+    if (clauses.length >= 2) {
+      var compact = clauses[0] + ", " + clauses[clauses.length - 1];
+      if (compact.length <= 96) return compact;
+    }
+    return s;
+  }
+
+  function toFormal(text) {
+    return String(text || "")
+      .replace(/했어요/g, "했습니다")
+      .replace(/됐어요/g, "됐습니다")
+      .replace(/였어요/g, "였습니다")
+      .replace(/졌어요/g, "졌습니다")
+      .replace(/웠어요/g, "웠습니다")
+      .replace(/았어요/g, "았습니다")
+      .replace(/었어요/g, "었습니다")
+      .replace(/이에요/g, "입니다")
+      .replace(/예요/g, "입니다")
+      .replace(/해요/g, "합니다")
+      .replace(/봐요/g, "봅니다")
+      .replace(/줘요/g, "줍니다")
+      .replace(/워요/g, "습니다")
+      .replace(/아요/g, "습니다")
+      .replace(/어요/g, "습니다")
+      .replace(/네요/g, "습니다");
   }
 
   function selectedChips() {
@@ -1079,6 +1253,7 @@ var BRANCH_CONFIG = {
     memoInput.value = "";
     CHANNELS.forEach(function (channel) {
       DRAFT_ELS[channel].value = "";
+      fitDraft(DRAFT_ELS[channel]);
       lastDrafts[channel] = "";
       variantIndex[channel] = 0;
       var select = document.querySelector('.style-select[data-style="' + channel + '"]');
@@ -1103,6 +1278,7 @@ var BRANCH_CONFIG = {
     CHANNELS.forEach(function (channel) {
       var draft = typeof drafts[channel] === "string" ? drafts[channel] : "";
       DRAFT_ELS[channel].value = draft;
+      fitDraft(DRAFT_ELS[channel]);
       lastDrafts[channel] = draft;
       var style = STYLE_KEYS.indexOf(styles[channel]) !== -1 ? styles[channel] : "plain";
       var select = document.querySelector('.style-select[data-style="' + channel + '"]');
@@ -1120,32 +1296,28 @@ var BRANCH_CONFIG = {
     else applyDefaultState();
   }
 
-  function chipPhrase(key) {
-    return pick(CHIP_LINES[key] || ["수업이 차분하게 진행됐어요"]);
-  }
-
   function buildContext() {
     var branch = BRANCH_CONFIG[currentBranchKey] || BRANCH_CONFIG.yaksu;
-    var chips = shuffle(selectedChips());
-    var phrases = chips.map(chipPhrase);
+    var chips = selectedChips();
+    var memo = tidyMemo(memoInput.value);
     return {
       branch: branch,
       chips: chips,
-      phrases: phrases,
-      memo: tidyMemo(memoInput.value)
+      memo: memo,
+      extraChips: chips.filter(function (chip) { return !memo || !memoCoversChip(memo, chip); }),
+      coveredChips: chips.filter(function (chip) { return memo && memoCoversChip(memo, chip); })
     };
   }
 
-  function pointList(ctx) {
-    var list = [];
-    if (ctx.memo) list.push(stripEnd(ctx.memo));
-    ctx.phrases.forEach(function (phrase) { list.push(stripEnd(phrase)); });
-    if (!list.length) list.push("수업이 차분하게 진행됐어요");
-    return list;
+  function fitDraft(el) {
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = Math.max(el.scrollHeight, 92) + "px";
   }
 
-  function cycleItem(list, index) {
-    return list[index % list.length];
+  function setDraft(channel, text) {
+    DRAFT_ELS[channel].value = text;
+    fitDraft(DRAFT_ELS[channel]);
   }
 
   function channelStyle(channel) {
@@ -1153,120 +1325,332 @@ var BRANCH_CONFIG = {
     return select ? select.value : "plain";
   }
 
-  function generateStyled(channel, ctx, style, variant) {
+  function channelOpeners(channel, style, ctx, variant) {
     var name = ctx.branch.name;
     var shortName = ctx.branch.shortName;
-    var points = pointList(ctx);
-    var first = cycleItem(points, variant);
-    var second = points.length > 1 ? cycleItem(points, variant + 1) : "";
-    var third = points.length > 2 ? cycleItem(points, variant + 2) : "";
-    var text = "";
+    var area = ctx.branch.area || shortName;
+    var openers = {
+      naver: {
+        plain: [
+          name + "에 다녀와서 방문 후기를 남겨 봅니다",
+          shortName + "에서 수업을 받고 느낀 점을 적어 볼게요",
+          name + " 방문 경험을 차분히 정리해 봅니다"
+        ],
+        detail: [
+          name + "에 방문해 1:1 수업을 받아 보고 후기를 남겨 봅니다",
+          "오늘은 " + shortName + "에서 수업을 들었고, 기억에 남은 점을 조금 자세히 적어 볼게요",
+          name + " 방문 경험을 처음부터 떠올리며 적어 봅니다"
+        ],
+        friendly: [
+          "오늘 " + shortName + " 다녀왔는데 만족스러웠던 점을 편하게 남겨 봐요",
+          name + " 다녀왔어요. 방문하면서 좋았던 이야기를 적어 볼게요",
+          shortName + " 수업 듣고 나서 마음이 편해서 후기를 남겨 봅니다"
+        ],
+        short: [
+          shortName + " 방문 후기",
+          name + " 다녀왔어요",
+          shortName + "에서 수업 들었어요"
+        ]
+      },
+      daangn: {
+        plain: [
+          area + " 근처라 " + shortName + " 다녀왔어요",
+          "이웃분들께 " + shortName + " 이야기 편하게 남겨 봐요",
+          "동네에서 " + shortName + " 가 본 느낌이에요"
+        ],
+        detail: [
+          area + " 사는 이웃분들께 " + shortName + " 다녀온 이야기를 조금 적어 볼게요",
+          "요즘 " + area + " 쪽에서 " + shortName + " 다니면서 느낀 점이에요",
+          "근처 " + shortName + " 수업 흐름을 이웃분들 보시라고 남겨 봐요"
+        ],
+        friendly: [
+          area + " 근처 이웃분들, " + shortName + " 다녀왔는데 괜찮더라고요",
+          "동네에서 " + shortName + " 다녀왔어요. 편하게 이야기해 볼게요",
+          "요즘 " + shortName + " 다니는데 이웃분들께도 남겨 봐요"
+        ],
+        short: [
+          area + " " + shortName,
+          "근처 " + shortName + " 다녀왔어요",
+          shortName + " 동네 후기"
+        ]
+      },
+      kakao: {
+        plain: [
+          shortName + " 이용 후기입니다",
+          shortName + "에서 느낀 핵심만 적어 볼게요",
+          name + " 지도 후기입니다"
+        ],
+        detail: [
+          shortName + " 이용 후기를 장점 위주로 정리해 볼게요",
+          name + "에서 받은 수업과 몸 상태 변화를 적어 봅니다",
+          shortName + " 방문 후, 기억에 남은 포인트를 남겨 봐요"
+        ],
+        friendly: [
+          shortName + " 다녀왔는데 핵심만 편하게 남겨 봐요",
+          name + " 이용했어요. 좋았던 점이 분명했어요",
+          shortName + " 들렀는데 다음에 또 가고 싶더라고요"
+        ],
+        short: [
+          shortName,
+          shortName + " 후기",
+          name
+        ]
+      },
+      google: {
+        plain: [
+          name + "을 이용했습니다",
+          name + " 방문 후기입니다",
+          name + "에서 수업을 받았습니다"
+        ],
+        detail: [
+          name + " 이용 후기를 정리합니다",
+          name + "에서 받은 안내와 수업 경험을 적어 둡니다",
+          name + " 방문 내용을 순서대로 남깁니다"
+        ],
+        friendly: [
+          name + "을 이용해 보니 전반적으로 만족스러웠습니다",
+          name + " 다녀왔습니다. 경험이 분명하게 남았습니다",
+          name + "에서 수업을 받아 본 소감을 남깁니다"
+        ],
+        short: [
+          name,
+          name + " 이용 후기",
+          name + " 방문"
+        ]
+      }
+    };
+    return cycleItem(openers[channel][style], variant);
+  }
+
+  function channelClosers(channel, style, ctx, variant) {
+    var name = ctx.branch.name;
+    var shortName = ctx.branch.shortName;
+    var area = ctx.branch.area || shortName;
+    var closers = {
+      naver: {
+        plain: [
+          "방문하면서 만족스러웠던 점을 이렇게 남겨 둡니다",
+          "비슷한 고민이 있으신 분들께 참고가 되면 좋겠어요",
+          "차분히 몸을 살펴보고 움직여 보고 싶은 분들께 도움이 되면 좋겠어요"
+        ],
+        detail: [
+          "처음 방문하시는 분들도 흐름을 떠올리기 쉽게 적어 보았습니다",
+          "수업 전 상태와 수업 후 느낌을 비교해 보니 만족스러운 방문이었어요",
+          "정성스럽게 봐 주신 점이 오래 기억에 남을 것 같아요"
+        ],
+        friendly: [
+          "부담 없이 운동하고 싶은 분들께 편하게 추천하고 싶어요",
+          "다음에 또 들러서 이어서 받아 보고 싶네요",
+          "오늘 방문은 기분 좋게 마무리됐어요"
+        ],
+        short: [
+          "방문 만족도가 높았어요",
+          "다시 찾고 싶은 곳이었어요",
+          ""
+        ]
+      },
+      daangn: {
+        plain: [
+          "근처 사시는 분들 참고하시면 좋겠어요",
+          "저는 편하게 다녀왔어요",
+          area + " 이웃분들께 담백하게 남겨 봐요"
+        ],
+        detail: [
+          "동네에서 몸 관리할 곳 찾는 분들께 참고가 되면 해요",
+          "저는 부담 없이 다닐 수 있어서 이웃분들께도 이야기해 봤어요",
+          "궁금한 점 있으면 편하게 물어보셔도 될 것 같아요"
+        ],
+        friendly: [
+          "근처시면 한번 들러 보셔도 괜찮을 것 같아요",
+          "저는 동네에서 다니기 편해서 만족했어요",
+          "이웃분들께 편하게 추천하는 느낌으로 남겨 봐요"
+        ],
+        short: [
+          "저는 만족했어요",
+          "근처면 참고해 보세요",
+          ""
+        ]
+      },
+      kakao: {
+        plain: [
+          "장점과 수업 후 느낌이 분명한 곳이었어요",
+          "핵심만 보면 수업 흐름과 몸 상태 변화가 잘 남았어요",
+          "이용하면서 느낀 포인트가 분명했어요"
+        ],
+        detail: [
+          "한눈에 남는 장점은 수업 안내와 수업 후 몸 상태 변화였어요",
+          "방문 전에 보면 좋을 포인트를 이렇게 정리해 둡니다",
+          "이용 후 체감이 분명해서 후기로 남겨 봐요"
+        ],
+        friendly: [
+          "편하게 다니기 좋은 곳이었어요",
+          "다음에 또 이용할 생각이에요",
+          "지도 보고 찾아온 보람이 있었어요"
+        ],
+        short: [
+          "핵심 장점이 분명했어요",
+          "이용 후 느낌이 좋았어요",
+          ""
+        ]
+      },
+      google: {
+        plain: [
+          "이용한 지점과 수업 경험이 분명하게 남았습니다",
+          "전반적으로 정돈된 안내와 수업 흐름이 인상적이었습니다",
+          "이용한 지점과 체감 변화를 이렇게 남깁니다"
+        ],
+        detail: [
+          "처음 방문하는 분들도 지점과 수업 내용을 파악하기 쉽게 정리했습니다",
+          "리얼무브먼트 지점 이용 경험으로 만족스러운 편이었습니다",
+          "안내, 수업, 수업 후 느낌이 순서대로 기억에 남았습니다"
+        ],
+        friendly: [
+          "다시 방문하고 싶은 이용 경험이었습니다",
+          "지점 이용 경험으로 추천할 만한 내용이었습니다",
+          "전체적으로 편안하고 분명한 수업이었습니다"
+        ],
+        short: [
+          "이용 경험이 분명했습니다",
+          "재방문 의사가 있습니다",
+          ""
+        ]
+      }
+    };
+    return cycleItem(closers[channel][style], variant);
+  }
+
+  function coveredTagSentence(ctx, channel, style, variant) {
+    if (!ctx.coveredChips.length) return "";
+    var labels = joinLabels(ctx.coveredChips);
+    var name = ctx.branch.shortName;
+    var patterns = {
+      naver: [
+        "특히 " + withParticle(labels, "이가") + " 이번 방문에서 만족스러웠어요",
+        "돌아보니 " + withParticle(labels, "이가") + " 가장 기억에 남아요",
+        name + "에서 " + withParticle(labels, "을를") + " 직접 느낄 수 있었어요"
+      ],
+      daangn: [
+        "이웃분들께 말하라면 " + withParticle(labels, "이가") + " 제일 먼저 떠올라요",
+        "제가 느낀 " + labels + "도 같이 남겨 봐요",
+        withParticle(labels, "이가") + " 동네 후기로 남길 만했어요"
+      ],
+      kakao: [
+        "핵심 장점은 " + withIeoyo(labels),
+        withParticle(labels, "이가") + " 한눈에 들어왔어요",
+        "이용 포인트는 " + labels + "입니다"
+      ],
+      google: [
+        "만족 포인트는 " + labels + "입니다",
+        name + " 이용에서 " + withParticle(labels, "이가") + " 분명했습니다",
+        withParticle(labels, "이가") + " 이번 방문의 핵심이었습니다"
+      ]
+    };
+    if (style === "short") {
+      var shortChips = ctx.coveredChips.slice(0, 2);
+      return tagSentences(shortChips, variant, true, channel).join(". ");
+    }
+    return cycleItem(patterns[channel], variant);
+  }
+
+  function extraTagBlock(ctx, channel, style, variant) {
+    if (!ctx.extraChips.length) return "";
+    var lines = tagSentences(ctx.extraChips, variant, style === "short", channel);
+    if (style === "short") return lines.slice(0, 2).join(". ");
+    if (style === "detail") {
+      var lead = {
+        naver: ["수업 중에 특히 좋았던 점도 적어 볼게요", "방문하면서 추가로 느낀 점도 있습니다", "만족스러웠던 부분을 이어서 남겨 봅니다"],
+        daangn: ["그 밖에 괜찮았던 점도 있어요", "이웃분들 참고하시라고 덧붙이면", "다니면서 느낀 점도 조금 더 있어요"],
+        kakao: ["함께 남은 장점도 있습니다", "추가로 좋았던 점은 이렇습니다", "이용하면서 확인한 포인트입니다"],
+        google: ["추가로 확인한 장점은 다음과 같습니다", "수업에서 함께 느낀 점도 정리합니다", "이용 중 만족스러웠던 부분입니다"]
+      };
+      return cycleItem(lead[channel], variant) + ". " + lines.join(". ");
+    }
+    if (style === "friendly") {
+      var warm = {
+        naver: "그리고 ",
+        daangn: "게다가 ",
+        kakao: "또 ",
+        google: "함께 "
+      };
+      return warm[channel] + lines.join(". ");
+    }
+    return lines.join(". ");
+  }
+
+  function generateStyled(channel, ctx, style, variant) {
+    var memoText = style === "short" ? summarizeMemo(ctx.memo) : stripEnd(ctx.memo);
+    var opener = channelOpeners(channel, style, ctx, variant);
+    var closer = channelClosers(channel, style, ctx, variant);
+    var covered = coveredTagSentence(ctx, channel, style, variant);
+    var extra = extraTagBlock(ctx, channel, style, variant);
+    var connectors = {
+      naver: {
+        detail: ["방문해서 느낀 점을 그대로 적으면", "수업에서 겪은 내용은", "기억에 남은 흐름은"],
+        friendly: ["다녀와 보니", "편하게 적어 보면", "오늘 느낀 그대로는"]
+      },
+      daangn: {
+        detail: ["제가 겪은 이야기는", "동네에서 다녀와 보니", "수업 흐름을 따라가 보면"],
+        friendly: ["솔직히", "다녀와 보니", "이웃분들께 그대로 말하면"]
+      },
+      kakao: {
+        detail: ["핵심 경험은", "이용해 보니", "남는 포인트는"],
+        friendly: ["이용해 보니", "짧게 말하면", "느낀 점은"]
+      },
+      google: {
+        detail: ["이용 내용은", "수업에서 확인한 점은", "방문 경험은"],
+        friendly: ["소감을 적으면", "경험으로는", "느낀 점은"]
+      }
+    };
+    var connector = "";
+    if (style === "detail" || style === "friendly") {
+      connector = cycleItem(connectors[channel][style], variant);
+    }
+    var parts = [];
+    var tagOnlyLines = tagSentences(ctx.chips, variant, style === "short", channel);
 
     if (style === "short") {
-      var shortPatterns = {
-        naver: [
-          shortName + "에서 " + first + ".",
-          name + " 수업 후 " + first + ".",
-          first + ". " + shortName + " 방문 후기입니다."
-        ],
-        daangn: [
-          shortName + " " + first + ".",
-          "근처 " + shortName + ", " + first + ".",
-          first + ". 저는 만족했어요."
-        ],
-        kakao: [
-          name + " " + first + ".",
-          shortName + "에서 " + first + ".",
-          first + "."
-        ],
-        google: [
-          name + ": " + first + ".",
-          shortName + " 이용 후 " + first + ".",
-          first + "."
-        ]
-      };
-      text = cycleItem(shortPatterns[channel], variant);
+      parts.push(opener);
+      if (memoText) parts.push(memoText);
+      else if (ctx.chips.length) parts.push(tagOnlyLines.slice(0, 2).join(". "));
+      if (memoText && ctx.chips.length) {
+        var shortTags = (ctx.extraChips.length ? ctx.extraChips : ctx.chips).slice(0, 2);
+        parts.push(tagSentences(shortTags, variant, true, channel).join(". "));
+      }
+      if (closer && variant % 2 === 1) parts.push(closer);
     } else if (style === "detail") {
-      var detailBits = [asSentence(first)];
-      if (second) detailBits.push(asSentence(second));
-      if (third) detailBits.push(asSentence(third));
-      var detailOpeners = {
-        naver: [
-          name + "에 다녀왔어요.",
-          "오늘은 " + shortName + "에서 수업을 들었어요.",
-          name + " 방문 내용을 조금 적어 볼게요."
-        ],
-        daangn: [
-          "이웃분들께 " + shortName + " 이야기를 조금 남겨요.",
-          shortName + " 수업 흐름을 적어 볼게요.",
-          "요즘 " + shortName + " 다니면서 느낀 점이에요."
-        ],
-        kakao: [
-          name + " 이용 후기를 남겨 봐요.",
-          shortName + "에서 받은 수업을 적어 볼게요.",
-          name + "에 다녀온 내용입니다."
-        ],
-        google: [
-          name + " 이용 후기입니다.",
-          shortName + " 수업 내용을 정리해 봅니다.",
-          name + "에서 받은 안내를 적어 둡니다."
-        ]
-      };
-      text = cycleItem(detailOpeners[channel], variant) + " " + detailBits.join(" ");
+      parts.push(opener);
+      if (memoText) {
+        parts.push(connector + " " + memoText);
+        if (ctx.chips.length) parts.push(tagSentences(ctx.chips, variant, false, channel).join(". "));
+      } else if (ctx.chips.length) {
+        parts.push("이번에 좋았던 점을 하나씩 적어 볼게요");
+        parts.push(tagOnlyLines.join(". "));
+      }
+      parts.push(closer);
     } else if (style === "friendly") {
-      var friendlyPatterns = {
-        naver: [
-          "오늘 " + shortName + " 다녀왔는데 " + asSentence(first) + " 부담 없이 운동하기 좋더라고요.",
-          shortName + " 다녀왔어요. " + asSentence(first) + " 다음에 또 편하게 들르고 싶네요.",
-          name + " 다녀왔는데, " + asSentence(first) + (second ? " " + asSentence(second) : " 분위기도 편했어요.")
-        ],
-        daangn: [
-          "근처에서 " + shortName + " 가 봤는데 " + asSentence(first) + " 괜찮더라고요.",
-          shortName + " 다녀왔어요. " + asSentence(first) + " 이웃분들께 편하게 남겨 봐요.",
-          "요즘 " + shortName + " 다니는데 " + asSentence(first) + (second ? " 그리고 " + asSentence(second) : " 저는 만족했어요.")
-        ],
-        kakao: [
-          name + " 다녀왔는데 " + asSentence(first) + " 편하게 다니기 좋더라고요.",
-          shortName + " 들렀어요. " + asSentence(first) + " 다음에 또 가고 싶네요.",
-          name + "에서 " + asSentence(first) + (second ? " " + asSentence(second) : " 친절하게 알려 주셨어요.")
-        ],
-        google: [
-          name + " 다녀왔는데 " + asSentence(first) + " 전체적으로 편안했어요.",
-          shortName + " 이용해 보니 " + asSentence(first) + " 다시 찾고 싶은 곳이었어요.",
-          name + "에서 " + asSentence(first) + (second ? " " + asSentence(second) : " 수업 흐름이 차분했어요.")
-        ]
-      };
-      text = cycleItem(friendlyPatterns[channel], variant);
+      parts.push(opener);
+      if (memoText) parts.push((connector ? connector + " " : "") + memoText);
+      else if (ctx.chips.length) parts.push(tagOnlyLines.join(". "));
+      if (memoText && extra) parts.push(extra);
+      if (memoText && covered) parts.push(covered);
+      parts.push(closer);
     } else {
-      var plainPatterns = {
-        naver: [
-          name + "에 다녀왔어요. " + asSentence(first),
-          shortName + "에서 수업을 들었어요. " + asSentence(first),
-          name + " 방문 후기입니다. " + asSentence(first)
-        ],
-        daangn: [
-          shortName + " 다녀왔어요. " + asSentence(first),
-          shortName + " 수업 듣고 짧게 남겨요. " + asSentence(first),
-          "근처 " + shortName + "에 가 봤어요. " + asSentence(first)
-        ],
-        kakao: [
-          name + " 다녀왔어요. " + asSentence(first),
-          shortName + "에서 " + first + ".",
-          name + " 이용했습니다. " + asSentence(first)
-        ],
-        google: [
-          name + "에서 " + first + ".",
-          name + " 이용 후기입니다. " + asSentence(first),
-          shortName + " 수업 후 " + first + "."
-        ]
-      };
-      text = cycleItem(plainPatterns[channel], variant);
+      parts.push(opener);
+      if (memoText) parts.push(memoText);
+      else if (ctx.chips.length) parts.push(tagOnlyLines.join(". "));
+      if (memoText && extra) parts.push(extra);
+      if (memoText && covered) parts.push(covered);
+      parts.push(closer);
     }
 
+    var text = joinSentences(parts);
+    if (channel === "google") text = toFormal(text);
     return sanitizeText(text.replace(/\.\s*\./g, ". "));
   }
 
   function ensureContext() {
+    var cleanedMemo = sanitizeText(memoInput.value);
+    if (cleanedMemo !== memoInput.value) memoInput.value = cleanedMemo;
     var ctx = buildContext();
     if (!ctx.chips.length && !ctx.memo) {
       helperStatus.textContent = "칩을 고르거나 짧은 메모를 적어 주세요.";
@@ -1287,7 +1671,7 @@ var BRANCH_CONFIG = {
       next = generateStyled(channel, ctx, style, variantIndex[channel]);
       tries += 1;
     }
-    DRAFT_ELS[channel].value = next;
+    setDraft(channel, next);
     lastDrafts[channel] = next;
     helperStatus.textContent = "마음에 들면 복사해서 붙여넣어 주세요. 문장은 바로 고쳐도 됩니다.";
     saveCurrentState();
@@ -1300,7 +1684,7 @@ var BRANCH_CONFIG = {
     CHANNELS.forEach(function (channel) {
       variantIndex[channel] += 1;
       var next = generateStyled(channel, ctx, channelStyle(channel), variantIndex[channel]);
-      DRAFT_ELS[channel].value = next;
+      setDraft(channel, next);
       lastDrafts[channel] = next;
     });
     helperStatus.textContent = "마음에 들면 복사해서 붙여넣어 주세요. 문장은 바로 고쳐도 됩니다.";
@@ -1523,6 +1907,12 @@ var BRANCH_CONFIG = {
     saveCurrentState();
   });
 
+  memoInput.addEventListener("blur", function () {
+    var cleanedMemo = sanitizeText(memoInput.value);
+    if (cleanedMemo !== memoInput.value) memoInput.value = cleanedMemo;
+    saveCurrentState();
+  });
+
   resetDraftBtn.addEventListener("click", function () {
     if (!currentBranchKey) return;
     if (!window.confirm("작성 내용을 초기화할까요?")) return;
@@ -1566,6 +1956,7 @@ var BRANCH_CONFIG = {
   ["draftNaver", "draftDaangn", "draftKakao", "draftGoogle"].forEach(function (id) {
     var draftEl = document.getElementById(id);
     draftEl.addEventListener("input", function () {
+      fitDraft(draftEl);
       saveCurrentState();
     });
     draftEl.addEventListener("blur", function (event) {
