@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#129F74">
+<title>리얼무브먼트 후기 작성하기</title>
+<meta name="description" content="리얼무브먼트 약수점·인천점 후기를 짧은 메모로 다듬어 남겨 주세요.">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css">
+<style>
+:root {
+  --bg: #f4f7fc;
+  --card: #ffffff;
+  --text: #111827;
+  --dim: #6b7484;
+  --light: #4b5563;
+  --border: #dce4f0;
+  --brand: #129F74;
+  --brand-deep: #0d7d5b;
+  --brand-soft: #ECFDF5;
+  --brand-border: #a7f3d0;
+  --naver: #03C75A;
+  --daangn: #FF6F0F;
+  --kakao: #FEE500;
+  --kakao-blue: #1E88E5;
+  --google: #5f6b7a;
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 18px rgba(0,0,0,0.08);
+  --radius: 18px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { min-height: 100%; }
+body {
+  font-family: 'Pretendard', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background:
+    radial-gradient(1200px 420px at 50% -80px, #d1fae5 0%, transparent 62%),
+    var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.page {
+  width: min(100%, 430px);
+  margin: 0 auto;
+  padding: 22px 16px calc(32px + env(safe-area-inset-bottom));
+}
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 8px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-border);
+  color: var(--brand-deep);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--brand);
+  box-shadow: 0 0 0 4px rgba(18, 159, 116, 0.16);
+}
+h1 {
+  margin-top: 14px;
+  font-size: 24px;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+.lead {
+  margin-top: 10px;
+  color: var(--light);
+  font-size: 15px;
+  word-break: keep-all;
+}
+.card {
+  margin-top: 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow-md);
+  padding: 18px 14px 16px;
+}
+.section-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--brand-deep);
+  letter-spacing: -0.01em;
+  margin-bottom: 12px;
+}
+.branch-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+}
+.branch-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1.5px solid var(--brand-border);
+  color: var(--brand-deep);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.switch-branch {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--dim);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  padding: 8px 0 8px 8px;
+  min-height: 44px;
+}
+.switch-branch:hover,
+.switch-branch:focus-visible { color: var(--brand-deep); }
+.selector { display: flex; flex-direction: column; gap: 10px; }
+.branch-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 64px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--brand-border);
+  background: var(--brand-soft);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+.branch-btn span.sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dim);
+}
+.branch-btn .chev { color: var(--brand); font-size: 20px; line-height: 1; }
+.branch-btn:hover,
+.branch-btn:focus-visible { border-color: var(--brand); outline: none; }
+.guide {
+  margin-top: 16px;
+  padding: 14px 14px 12px;
+  border-radius: 16px;
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-border);
+}
+.guide h2 {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--brand-deep);
+  margin-bottom: 8px;
+}
+.guide ol {
+  padding-left: 20px;
+  color: var(--light);
+  font-size: 14px;
+  word-break: keep-all;
+}
+.guide li + li { margin-top: 6px; }
+.chip-label, .memo-label, .channels-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--light);
+  margin: 16px 0 8px;
+}
+.chips {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.chip {
+  appearance: none;
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 8px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  border-radius: 14px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+  text-align: center;
+  cursor: pointer;
+  word-break: keep-all;
+}
+.chip[aria-pressed="true"] {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+  color: var(--brand-deep);
+}
+.memo-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 16px;
+}
+.voice-btn {
+  appearance: none;
+  border: 1.5px solid var(--brand-border);
+  background: #fff;
+  color: var(--brand-deep);
+  border-radius: 999px;
+  min-height: 40px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.voice-btn[hidden] { display: none !important; }
+.voice-btn.is-listening {
+  background: #fff1f2;
+  border-color: #fb7185;
+  color: #be123c;
+}
+.voice-btn .mic {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.voice-btn.is-listening .mic { animation: pulse 1s ease infinite; }
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.55; }
+}
+.memo {
+  width: 100%;
+  min-height: 84px;
+  margin-top: 8px;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+  resize: vertical;
+  background: #fff;
+}
+.memo:focus { outline: none; border-color: var(--brand); }
+.helper-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+.btn-primary, .btn-ghost, .btn-copy, .btn-rephrase {
+  appearance: none;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  border-radius: 14px;
+  min-height: 48px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.btn-primary {
+  background: var(--brand);
+  color: #fff;
+  font-size: 16px;
+}
+.btn-primary:hover, .btn-primary:focus-visible { background: var(--brand-deep); }
+.btn-ghost {
+  background: #fff;
+  color: var(--brand-deep);
+  border: 1.5px solid var(--brand-border);
+  font-size: 14px;
+}
+.helper-status {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--dim);
+  min-height: 1.2em;
+}
+.channels {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+.channel {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fff;
+  padding: 12px;
+  box-shadow: var(--shadow-sm);
+}
+.progress-banner {
+  margin: 14px 0 10px;
+  padding: 14px 14px 12px;
+  border-radius: 16px;
+  background: #fff8ef;
+  border: 1px solid #f3d7b0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.progress-banner p {
+  color: #7a4b12;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+.progress-badge {
+  flex-shrink: 0;
+  min-height: 28px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #f3d7b0;
+  color: #9a5b12;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.progress-banner.is-complete {
+  background: var(--brand-soft);
+  border-color: var(--brand-border);
+}
+.progress-banner.is-complete p { color: var(--brand-deep); }
+.progress-banner.is-complete .progress-badge {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+.channel-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 0;
+}
+.channel.is-open .channel-head { margin-bottom: 10px; }
+.check-circle {
+  appearance: none;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid #c5d0de;
+  background: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+.check-circle svg {
+  width: 16px;
+  height: 16px;
+  display: none;
+}
+.check-circle.is-checked {
+  background: var(--brand);
+  border-color: var(--brand);
+}
+.check-circle.is-checked svg { display: block; }
+.channel-toggle {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+}
+.channel-chevron {
+  margin-left: auto;
+  width: 18px;
+  height: 18px;
+  color: var(--dim);
+  transition: transform .22s ease;
+  flex-shrink: 0;
+}
+.channel.is-open .channel-chevron { transform: rotate(180deg); }
+.channel-body {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height .28s ease, opacity .2s ease;
+}
+.channel.is-open .channel-body {
+  max-height: 720px;
+  opacity: 1;
+}
+.social-card {
+  margin-top: 12px;
+  border: 1px solid #f3d7b0;
+  border-radius: 16px;
+  background: #fffaf3;
+  padding: 14px 12px 12px;
+  box-shadow: var(--shadow-sm);
+}
+.social-card .channel-head { margin-bottom: 10px; }
+.channel-icon--social {
+  background: linear-gradient(135deg, #f58529, #dd2a7b 55%, #8134af);
+}
+.social-card h3 {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #7a3b12;
+}
+.social-card p {
+  color: var(--light);
+  font-size: 14px;
+  line-height: 1.55;
+  word-break: keep-all;
+  margin-bottom: 12px;
+}
+.btn-kakao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  border-radius: 14px;
+  background: #FEE500;
+  color: #3c1e1e;
+  text-decoration: none;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.channel-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.channel-icon svg { width: 22px; height: 22px; display: block; }
+.channel-icon--naver { background: var(--naver); }
+.channel-icon--daangn { background: var(--daangn); }
+.channel-icon--kakao { background: var(--kakao); }
+.channel-icon--google { background: #f8fafc; border: 1px solid #e2e8f0; }
+.channel h3 {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.channel--naver h3 { color: #028a3d; }
+.channel--daangn h3 { color: #d85d0c; }
+.channel--kakao h3 { color: #3c1e1e; }
+.channel--google h3 { color: #3b4a5a; }
+.channel-tip {
+  margin: 0 0 10px;
+  padding: 10px 10px;
+  border-radius: 12px;
+  background: #f3fbf6;
+  color: var(--light);
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.channel textarea {
+  width: 100%;
+  min-height: 92px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.55;
+  resize: vertical;
+}
+.channel textarea:focus { outline: none; border-color: var(--brand); }
+.channel-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+.channel-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(112px, 0.85fr);
+  gap: 8px;
+  align-items: stretch;
+}
+.btn-rephrase {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 8px;
+  background: #fff;
+  color: var(--brand-deep);
+  border: 1.5px solid var(--brand-border);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.style-select {
+  width: 100%;
+  min-height: 44px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 0 28px 0 10px;
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%236b7484' d='M1.2 1.2 6 6l4.8-4.8'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.style-select:focus {
+  outline: none;
+  border-color: var(--brand);
+}
+.btn-copy {
+  width: 100%;
+  background: var(--brand);
+  color: #fff;
+  font-size: 15px;
+  padding: 12px 10px;
+}
+.note {
+  margin-top: 16px;
+  text-align: center;
+  color: var(--dim);
+  font-size: 13px;
+  word-break: keep-all;
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(12px);
+  width: min(calc(100% - 32px), 398px);
+  background: #12352b;
+  color: #fff;
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+  z-index: 20;
+}
+.toast.is-on {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+[hidden] { display: none !important; }
+@media (min-width: 431px) {
+  .page { padding-top: 40px; }
+}
+</style>
+</head>
+<body>
+  <main class="page">
+    <div class="brand-mark"><span class="brand-dot" aria-hidden="true"></span>리얼무브먼트</div>
+
+    <section class="card" id="selectorView" hidden>
+      <p class="section-label">어느 지점을 이용하셨나요?</p>
+      <div class="selector">
+        <button type="button" class="branch-btn" data-branch="yaksu">
+          <span>리얼무브먼트 약수점<span class="sub">서울 약수</span></span>
+          <span class="chev" aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="branch-btn" data-branch="incheon">
+          <span>리얼무브먼트 인천점<span class="sub">인천 계양</span></span>
+          <span class="chev" aria-hidden="true">›</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="reviewView" hidden>
+      <div class="branch-bar">
+        <span class="branch-badge" id="branchTitle">약수점</span>
+        <button type="button" class="switch-branch" id="switchBranch">다른 지점 선택</button>
+      </div>
+      <h1>짧은 메모로 후기 작성하기</h1>
+      <p class="lead">마음에 든 항목을 고르고 짧은 메모만 적으시면, 각 채널에 맞는 후기 문장을 자동으로 만들어 드려요.</p>
+
+      <div class="guide">
+        <h2>이런 점을 편하게 적어주시면 좋아요</h2>
+        <ol>
+          <li>1:1 자세·움직임 평가 설명이 어땠는지</li>
+          <li>수업·운동 후 몸의 느낌이나 변화</li>
+          <li>센터 분위기나 강사님과의 소통</li>
+        </ol>
+      </div>
+
+      <p class="chip-label">마음에 남는 점을 골라 주세요</p>
+      <div class="chips" id="chipGroup">
+        <button type="button" class="chip" data-chip="assess" aria-pressed="false">1:1 평가가 꼼꼼해요</button>
+        <button type="button" class="chip" data-chip="explain" aria-pressed="false">설명이 쉬웠어요</button>
+        <button type="button" class="chip" data-chip="feel" aria-pressed="false">몸이 편해졌어요</button>
+        <button type="button" class="chip" data-chip="custom" aria-pressed="false">맞춤으로 진행해요</button>
+        <button type="button" class="chip" data-chip="mood" aria-pressed="false">분위기가 편해요</button>
+        <button type="button" class="chip" data-chip="talk" aria-pressed="false">소통이 친절해요</button>
+      </div>
+
+      <div class="memo-head">
+        <label class="memo-label" for="memoInput">짧은 메모 작성</label>
+        <button type="button" class="voice-btn" id="voiceBtn" hidden>
+          <span class="mic" aria-hidden="true"></span>
+          <span id="voiceBtnLabel">음성으로 말하기</span>
+        </button>
+      </div>
+      <textarea class="memo" id="memoInput" maxlength="220" rows="3" placeholder="예: 허리가 뻐근해서 갔는데 평가 설명이 쉬웠고 스트레칭 후 한결 가벼워졌어요"></textarea>
+
+      <div class="helper-actions">
+        <button type="button" class="btn-primary" id="generateBtn">후기 문장 다듬기</button>
+      </div>
+      <p class="helper-status" id="helperStatus" aria-live="polite"></p>
+
+      <div class="progress-banner" id="progressBanner">
+        <p id="progressText">4개 채널 모두 참여(체크)해 주시면 소정의 상품을 드립니다</p>
+        <span class="progress-badge" id="progressBadge">0/4 완료</span>
+      </div>
+      <div class="channels" id="channelCards">
+        <article class="channel channel--naver is-open" data-channel="naver">
+          <div class="channel-head">
+            <button type="button" class="check-circle" data-check="naver" aria-pressed="false" aria-label="네이버 플레이스 참여 체크">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5 9.2 17 19 7" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="channel-toggle" data-toggle="naver" aria-expanded="true" aria-controls="body-naver">
+              <span class="channel-icon channel-icon--naver" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path fill="#fff" d="M16.273 12.845 7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727z"/></svg>
+              </span>
+              <h3>네이버 플레이스</h3>
+              <svg class="channel-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="channel-body" id="body-naver">
+            <p class="channel-tip">네이버 예약이나 종이 영수증이 없어도 <strong>카드·네이버페이 결제내역 연동(최근 31일)</strong> 또는 <strong>카드 앱 전자영수증 캡처</strong>로 바로 방문 인증 후 남기실 수 있어요.</p>
+            <textarea id="draftNaver" rows="4" aria-label="네이버 플레이스용 후기 초안" placeholder="문장을 만들면 여기에 채워져요"></textarea>
+            <div class="channel-actions">
+              <div class="channel-tools">
+                <button type="button" class="btn-rephrase" data-rephrase="naver">다른 표현으로 바꾸기</button>
+                <select class="style-select" data-style="naver" aria-label="네이버 플레이스 문장 스타일">
+                  <option value="plain">담백하게</option>
+                  <option value="detail">자세하게</option>
+                  <option value="friendly">친근하게</option>
+                  <option value="short">짧게 요약</option>
+                </select>
+              </div>
+              <button type="button" class="btn-copy" data-copy-open="naver">복사하고 후기 화면 열기</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="channel channel--daangn" data-channel="daangn">
+          <div class="channel-head">
+            <button type="button" class="check-circle" data-check="daangn" aria-pressed="false" aria-label="당근 참여 체크">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5 9.2 17 19 7" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="channel-toggle" data-toggle="daangn" aria-expanded="false" aria-controls="body-daangn">
+              <span class="channel-icon channel-icon--daangn" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path fill="#fff" d="M14.8 3.2c.7.2 1.3.7 1.6 1.4-.8.2-1.5.1-2.1-.3.2-.5.3-.8.5-1.1z"/>
+                  <path fill="#fff" d="M10.4 5.1c1.8-.3 3.5.4 4.5 1.8.3.4.4.9.3 1.4l-1.7 8.3c-.3 1.4-1.5 2.4-2.9 2.4h-.3c-1.5 0-2.7-1.1-2.9-2.6L6.2 8.6c-.2-1.3.6-2.6 1.9-3l2.3-.5z"/>
+                  <path fill="#FFD7B8" d="M9.1 8.2h5.1M8.7 10.6h5.6M8.9 13h5.1" stroke="#FFD7B8" stroke-width="1.1" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <h3>당근</h3>
+              <svg class="channel-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="channel-body" id="body-daangn">
+            <textarea id="draftDaangn" rows="3" aria-label="당근용 후기 초안" placeholder="문장을 만들면 여기에 채워져요"></textarea>
+            <div class="channel-actions">
+              <div class="channel-tools">
+                <button type="button" class="btn-rephrase" data-rephrase="daangn">다른 표현으로 바꾸기</button>
+                <select class="style-select" data-style="daangn" aria-label="당근 문장 스타일">
+                  <option value="plain">담백하게</option>
+                  <option value="detail">자세하게</option>
+                  <option value="friendly">친근하게</option>
+                  <option value="short">짧게 요약</option>
+                </select>
+              </div>
+              <button type="button" class="btn-copy" data-copy-open="daangn">복사하고 후기 화면 열기</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="channel channel--kakao" data-channel="kakao">
+          <div class="channel-head">
+            <button type="button" class="check-circle" data-check="kakao" aria-pressed="false" aria-label="카카오맵 참여 체크">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5 9.2 17 19 7" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="channel-toggle" data-toggle="kakao" aria-expanded="false" aria-controls="body-kakao">
+              <span class="channel-icon channel-icon--kakao" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path fill="#1E88E5" d="M12 21s6.4-5.5 6.4-10.1A6.4 6.4 0 0 0 5.6 10.9C5.6 15.5 12 21 12 21z"/>
+                  <circle cx="12" cy="10.6" r="2.3" fill="#FEE500"/>
+                </svg>
+              </span>
+              <h3>카카오맵</h3>
+              <svg class="channel-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="channel-body" id="body-kakao">
+            <textarea id="draftKakao" rows="3" aria-label="카카오맵용 후기 초안" placeholder="문장을 만들면 여기에 채워져요"></textarea>
+            <div class="channel-actions">
+              <div class="channel-tools">
+                <button type="button" class="btn-rephrase" data-rephrase="kakao">다른 표현으로 바꾸기</button>
+                <select class="style-select" data-style="kakao" aria-label="카카오맵 문장 스타일">
+                  <option value="plain">담백하게</option>
+                  <option value="detail">자세하게</option>
+                  <option value="friendly">친근하게</option>
+                  <option value="short">짧게 요약</option>
+                </select>
+              </div>
+              <button type="button" class="btn-copy" data-copy-open="kakao">복사하고 후기 화면 열기</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="channel channel--google" data-channel="google">
+          <div class="channel-head">
+            <button type="button" class="check-circle" data-check="google" aria-pressed="false" aria-label="구글 지도 참여 체크">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5 9.2 17 19 7" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="channel-toggle" data-toggle="google" aria-expanded="false" aria-controls="body-google">
+              <span class="channel-icon channel-icon--google" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path fill="#4285F4" d="M12 11.2v2.9h4.1c-.2 1.2-1.5 3.5-4.1 3.5-2.5 0-4.5-2.1-4.5-4.6S9.5 8.4 12 8.4c1.4 0 2.4.6 2.9 1.1l2-1.9C15.7 6.5 14 5.7 12 5.7 8.5 5.7 5.7 8.5 5.7 12S8.5 18.3 12 18.3c3.5 0 5.8-2.4 5.8-5.9 0-.4 0-.7-.1-1.2H12z"/><path fill="#34A853" d="M6.6 14.3 6 14.8l-2.1 1.6C5.2 19.1 8.3 21 12 21c2.4 0 4.4-.8 5.9-2.1l-2.8-2.2c-.8.5-1.8.9-3.1.9-2.4 0-4.4-1.6-5.1-3.8z"/><path fill="#FBBC05" d="M3.9 7.6C3.3 8.8 3 10.1 3 11.5s.3 2.7.9 3.9l2.7-2.1c-.2-.6-.3-1.2-.3-1.8s.1-1.2.3-1.8L3.9 7.6z"/><path fill="#EA4335" d="M12 5.4c1.3 0 2.5.5 3.4 1.3l2.5-2.5C16.4 2.8 14.4 2 12 2 8.3 2 5.2 3.9 3.9 7.6l2.7 2.1C7.6 7 9.6 5.4 12 5.4z"/></svg>
+              </span>
+              <h3>구글 지도</h3>
+              <svg class="channel-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="channel-body" id="body-google">
+            <textarea id="draftGoogle" rows="3" aria-label="구글 지도용 후기 초안" placeholder="문장을 만들면 여기에 채워져요"></textarea>
+            <div class="channel-actions">
+              <div class="channel-tools">
+                <button type="button" class="btn-rephrase" data-rephrase="google">다른 표현으로 바꾸기</button>
+                <select class="style-select" data-style="google" aria-label="구글 지도 문장 스타일">
+                  <option value="plain">담백하게</option>
+                  <option value="detail">자세하게</option>
+                  <option value="friendly">친근하게</option>
+                  <option value="short">짧게 요약</option>
+                </select>
+              </div>
+              <button type="button" class="btn-copy" data-copy-open="google">복사하고 후기 화면 열기</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <article class="social-card" id="socialCard">
+        <div class="channel-head">
+          <span class="channel-icon channel-icon--social" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="4" width="16" height="16" rx="5" stroke="#fff" stroke-width="1.8"/>
+              <circle cx="12" cy="12" r="3.4" stroke="#fff" stroke-width="1.8"/>
+              <circle cx="16.4" cy="7.6" r="1" fill="#fff"/>
+            </svg>
+          </span>
+          <h3>블로그 · 인스타그램 리뷰 안내</h3>
+        </div>
+        <p>블로그나 인스타그램에 예쁜 사진과 정성스러운 후기를 남겨주실 수 있는 분께는 1회 이용권을 추가로 드립니다.</p>
+        <a class="btn-kakao" id="kakaoTalkLink" href="https://pf.kakao.com/_nVSxdn" target="_blank" rel="noopener noreferrer">약수점 카카오톡으로 문의·공유하기</a>
+      </article>
+    </section>
+
+    <p class="note">남겨 주신 이야기는 다음 분들에게도 큰 도움이 됩니다.</p>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+var BRANCH_CONFIG = {
+  yaksu: {
+    name: "리얼무브먼트 약수점",
+    shortName: "약수점",
+    naver: "https://m.place.naver.com/place/2018185163/review/visitor",
+    daangn: "https://www.daangn.com/kr/local-profile/%EB%A6%AC%EC%96%BC%EB%AC%B4%EB%B8%8C%EB%A8%BC%ED%8A%B8-%EC%95%BD%EC%88%98%EC%A0%90-mun1jrp9hjt4/",
+    kakao: "https://place.map.kakao.com/897942207#comment",
+    google: "https://www.google.com/maps/search/?api=1&query=%EB%A6%AC%EC%96%BC%EB%AC%B4%EB%B8%8C%EB%A8%BC%ED%8A%B8+%EA%B8%B0%EB%8A%A5%EC%84%B1%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%8B%9D+%EC%95%BD%EC%88%98+%ED%94%BC%ED%8B%B0%28PT%29%EC%A0%90",
+    kakaoTalk: "https://pf.kakao.com/_nVSxdn",
+    kakaoTalkLabel: "약수점 카카오톡으로 문의·공유하기"
+  },
+  incheon: {
+    name: "리얼무브먼트 인천점",
+    shortName: "인천점",
+    naver: "https://m.place.naver.com/place/2044467520/review/visitor",
+    daangn: "https://www.daangn.com/kr/local-profile/9v37eoudnjkh/",
+    kakao: "https://place.map.kakao.com/715179953#comment",
+    google: "https://www.google.com/maps/search/?api=1&query=%EB%A6%AC%EC%96%BC%EB%AC%B4%EB%B8%8C%EB%A8%BC%ED%8A%B8+%EA%B8%B0%EB%8A%A5%EC%84%B1%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%8B%9D+%EC%9D%B8%EC%B2%9C+%EA%B3%84%EC%96%91+%ED%94%BC%ED%8B%B0%28PT%29%EC%A0%90",
+    kakaoTalk: "https://pf.kakao.com/_unqbX",
+    kakaoTalkLabel: "인천점 카카오톡으로 문의·공유하기"
+  }
+};
+
+(function () {
+  var selectorView = document.getElementById("selectorView");
+  var reviewView = document.getElementById("reviewView");
+  var branchTitle = document.getElementById("branchTitle");
+  var switchBranch = document.getElementById("switchBranch");
+  var memoInput = document.getElementById("memoInput");
+  var generateBtn = document.getElementById("generateBtn");
+  var helperStatus = document.getElementById("helperStatus");
+  var draftNaver = document.getElementById("draftNaver");
+  var draftDaangn = document.getElementById("draftDaangn");
+  var draftKakao = document.getElementById("draftKakao");
+  var draftGoogle = document.getElementById("draftGoogle");
+  var voiceBtn = document.getElementById("voiceBtn");
+  var voiceBtnLabel = document.getElementById("voiceBtnLabel");
+  var toastEl = document.getElementById("toast");
+  var currentBranchKey = "";
+  var lastDrafts = { naver: "", daangn: "", kakao: "", google: "" };
+  var variantIndex = { naver: 0, daangn: 0, kakao: 0, google: 0 };
+  var CHANNELS = ["naver", "daangn", "kakao", "google"];
+  var DRAFT_ELS = {
+    naver: draftNaver,
+    daangn: draftDaangn,
+    kakao: draftKakao,
+    google: draftGoogle
+  };
+  var toastTimer = 0;
+  var recognition = null;
+  var listening = false;
+  var checkedChannels = { naver: false, daangn: false, kakao: false, google: false };
+  var progressBanner = document.getElementById("progressBanner");
+  var progressText = document.getElementById("progressText");
+  var progressBadge = document.getElementById("progressBadge");
+  var kakaoTalkLink = document.getElementById("kakaoTalkLink");
+
+  var FORBIDDEN = [
+    { re: new RegExp("\uc644\uce58\ub41c", "g"), to: "\ud55c\uacb0 \ud3b8\ud574\uc9c4" },
+    { re: new RegExp("\uc644\uce58", "g"), to: "\ud3b8\uc548\ud55c \ucee8\ub514\uc158" },
+    { re: new RegExp("\uad50\uc815", "g"), to: "\uac1c\uc120" },
+    { re: new RegExp("\ud55c\\s*\ubc88\uc5d0", "g"), to: "\ucc28\uadfc\ucc28\uadfc" },
+    { re: new RegExp("[\uc744\ub97c]\\s*\ub05d\ub0b4\uae30\\s*\uc88b\uc544\uc694", "g"), to: "\uac00 \ub3c4\uc6c0\uc774 \ub410\uc5b4\uc694" },
+    { re: new RegExp("\ub05d\ub0b4\uae30\\s*\uc88b\uc544\uc694", "g"), to: "\ub3c4\uc6c0\uc774 \ub410\uc5b4\uc694" },
+    { re: new RegExp("\ub05d\ub0b4\uae30", "g"), to: "\ub9c8\uce58\uae30" },
+    { re: new RegExp("\uc9c4\ub8cc", "g"), to: "\uc0c1\ub2f4" },
+    { re: new RegExp("\ub354\uc6f0\ub2c8\uc2a4", "g"), to: "\ub9ac\uc5bc\ubb34\ube0c\uba3c\ud2b8" },
+    { re: new RegExp("\ud398\uc774\uc2a4\ub9ac\ud504\ud2b8", "g"), to: "\uc790\uc138 \uad00\ub9ac" },
+    { re: new RegExp("\ud3b4\ub294", "g"), to: "\ud3b8\ud558\uac8c \ud558\ub294" }
+  ];
+  var INCENTIVE = [
+    /\ud560\uc778/g, /\ubb34\ub8cc/g, /\ucfe0\ud3f0/g, /\uc774\ubca4\ud2b8/g,
+    /\uccb4\ud5d8\ub2e8/g, /\uc99d\uc815/g, /\uc11c\ube44\uc2a4\s*\uc81c\uacf5/g,
+    /\ub9ac\uc6cc\ub4dc/g, /\ud61c\ud0dd/g, /\uacf5\uc9dc/g, /\uc0ac\uc740\ud488/g
+  ];
+
+  var CHIP_LINES = {
+    assess: [
+      "1:1로 자세와 움직임을 꼼꼼히 봐 주셨어요",
+      "자세랑 움직임을 세심하게 살펴봐 주셨어요",
+      "제 몸 상태를 하나하나 짚어 가며 봐 주셨어요",
+      "평가할 때 자세와 움직임을 차분히 봐 주셨어요"
+    ],
+    explain: [
+      "설명이 이해하기 쉬웠어요",
+      "설명이 쉽게 와닿았어요",
+      "왜 그런지 말로 풀어 주셔서 이해가 빨랐어요",
+      "설명이 부담 없이 귀에 들어왔어요"
+    ],
+    feel: [
+      "운동하고 나니 몸이 한결 편해졌어요",
+      "수업 후에 몸이 가벼워진 느낌이었어요",
+      "움직이고 나니 몸이 한결 편안해졌어요",
+      "끝나고 나서 몸이 부드럽게 풀린 느낌이 들었어요"
+    ],
+    custom: [
+      "제 몸 상태에 맞춰 진행해 주셨어요",
+      "무리하지 않게 맞춰서 이끌어 주셨어요",
+      "오늘 컨디션에 맞게 수업을 맞춰 주셨어요",
+      "제 몸에 맞게 속도와 강도를 조절해 주셨어요"
+    ],
+    mood: [
+      "센터 분위기가 쾌적하고 편했어요",
+      "공간이 깔끔해서 마음이 놓였어요",
+      "분위기가 차분해서 집중하기 좋았어요",
+      "들어가자마자 편안한 느낌이 들었어요"
+    ],
+    talk: [
+      "강사님이 친절하게 소통해 주셨어요",
+      "궁금한 점을 편하게 물어볼 수 있었어요",
+      "대화가 부드러워서 긴장이 덜했어요",
+      "강사님이 제 이야기를 잘 들어 주셨어요"
+    ]
+  };
+
+  function pick(list) {
+    return list[Math.floor(Math.random() * list.length)];
+  }
+
+  function shuffle(list) {
+    var arr = list.slice();
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  function sanitizeText(text) {
+    var out = String(text || "");
+    FORBIDDEN.forEach(function (item) {
+      out = out.replace(item.re, item.to);
+    });
+    INCENTIVE.forEach(function (re) {
+      out = out.replace(re, "");
+    });
+    return out.replace(/\s{2,}/g, " ").replace(/\s+([,.!?])/g, "$1").trim();
+  }
+
+  function stripEnd(text) {
+    return String(text || "").trim().replace(/[.!?]+$/, "");
+  }
+
+  function asSentence(text) {
+    var s = stripEnd(sanitizeText(text));
+    if (!s) return "";
+    return s + ".";
+  }
+
+  function tidyMemo(text) {
+    var memo = sanitizeText(text).replace(/\s+/g, " ").trim();
+    if (!memo) return "";
+    if (!/[.!?요다]$/.test(memo)) memo += pick(["요", "어요", "네요"]);
+    return memo;
+  }
+
+  function selectedChips() {
+    return Array.prototype.map.call(
+      document.querySelectorAll('.chip[aria-pressed="true"]'),
+      function (el) { return el.getAttribute("data-chip"); }
+    );
+  }
+
+  function chipPhrase(key) {
+    return pick(CHIP_LINES[key] || ["수업이 차분하게 진행됐어요"]);
+  }
+
+  function buildContext() {
+    var branch = BRANCH_CONFIG[currentBranchKey] || BRANCH_CONFIG.yaksu;
+    var chips = shuffle(selectedChips());
+    var phrases = chips.map(chipPhrase);
+    return {
+      branch: branch,
+      chips: chips,
+      phrases: phrases,
+      memo: tidyMemo(memoInput.value)
+    };
+  }
+
+  function pointList(ctx) {
+    var list = [];
+    if (ctx.memo) list.push(stripEnd(ctx.memo));
+    ctx.phrases.forEach(function (phrase) { list.push(stripEnd(phrase)); });
+    if (!list.length) list.push("수업이 차분하게 진행됐어요");
+    return list;
+  }
+
+  function cycleItem(list, index) {
+    return list[index % list.length];
+  }
+
+  function channelStyle(channel) {
+    var select = document.querySelector('.style-select[data-style="' + channel + '"]');
+    return select ? select.value : "plain";
+  }
+
+  function generateStyled(channel, ctx, style, variant) {
+    var name = ctx.branch.name;
+    var shortName = ctx.branch.shortName;
+    var points = pointList(ctx);
+    var first = cycleItem(points, variant);
+    var second = points.length > 1 ? cycleItem(points, variant + 1) : "";
+    var third = points.length > 2 ? cycleItem(points, variant + 2) : "";
+    var text = "";
+
+    if (style === "short") {
+      var shortPatterns = {
+        naver: [
+          shortName + "에서 " + first + ".",
+          name + " 수업 후 " + first + ".",
+          first + ". " + shortName + " 방문 후기입니다."
+        ],
+        daangn: [
+          shortName + " " + first + ".",
+          "근처 " + shortName + ", " + first + ".",
+          first + ". 저는 만족했어요."
+        ],
+        kakao: [
+          name + " " + first + ".",
+          shortName + "에서 " + first + ".",
+          first + "."
+        ],
+        google: [
+          name + ": " + first + ".",
+          shortName + " 이용 후 " + first + ".",
+          first + "."
+        ]
+      };
+      text = cycleItem(shortPatterns[channel], variant);
+    } else if (style === "detail") {
+      var detailBits = [asSentence(first)];
+      if (second) detailBits.push(asSentence(second));
+      if (third) detailBits.push(asSentence(third));
+      var detailOpeners = {
+        naver: [
+          name + "에 다녀왔어요.",
+          "오늘은 " + shortName + "에서 수업을 들었어요.",
+          name + " 방문 내용을 조금 적어 볼게요."
+        ],
+        daangn: [
+          "이웃분들께 " + shortName + " 이야기를 조금 남겨요.",
+          shortName + " 수업 흐름을 적어 볼게요.",
+          "요즘 " + shortName + " 다니면서 느낀 점이에요."
+        ],
+        kakao: [
+          name + " 이용 후기를 남겨 봐요.",
+          shortName + "에서 받은 수업을 적어 볼게요.",
+          name + "에 다녀온 내용입니다."
+        ],
+        google: [
+          name + " 이용 후기입니다.",
+          shortName + " 수업 내용을 정리해 봅니다.",
+          name + "에서 받은 안내를 적어 둡니다."
+        ]
+      };
+      text = cycleItem(detailOpeners[channel], variant) + " " + detailBits.join(" ");
+    } else if (style === "friendly") {
+      var friendlyPatterns = {
+        naver: [
+          "오늘 " + shortName + " 다녀왔는데 " + asSentence(first) + " 부담 없이 운동하기 좋더라고요.",
+          shortName + " 다녀왔어요. " + asSentence(first) + " 다음에 또 편하게 들르고 싶네요.",
+          name + " 다녀왔는데, " + asSentence(first) + (second ? " " + asSentence(second) : " 분위기도 편했어요.")
+        ],
+        daangn: [
+          "근처에서 " + shortName + " 가 봤는데 " + asSentence(first) + " 괜찮더라고요.",
+          shortName + " 다녀왔어요. " + asSentence(first) + " 이웃분들께 편하게 남겨 봐요.",
+          "요즘 " + shortName + " 다니는데 " + asSentence(first) + (second ? " 그리고 " + asSentence(second) : " 저는 만족했어요.")
+        ],
+        kakao: [
+          name + " 다녀왔는데 " + asSentence(first) + " 편하게 다니기 좋더라고요.",
+          shortName + " 들렀어요. " + asSentence(first) + " 다음에 또 가고 싶네요.",
+          name + "에서 " + asSentence(first) + (second ? " " + asSentence(second) : " 친절하게 알려 주셨어요.")
+        ],
+        google: [
+          name + " 다녀왔는데 " + asSentence(first) + " 전체적으로 편안했어요.",
+          shortName + " 이용해 보니 " + asSentence(first) + " 다시 찾고 싶은 곳이었어요.",
+          name + "에서 " + asSentence(first) + (second ? " " + asSentence(second) : " 수업 흐름이 차분했어요.")
+        ]
+      };
+      text = cycleItem(friendlyPatterns[channel], variant);
+    } else {
+      var plainPatterns = {
+        naver: [
+          name + "에 다녀왔어요. " + asSentence(first),
+          shortName + "에서 수업을 들었어요. " + asSentence(first),
+          name + " 방문 후기입니다. " + asSentence(first)
+        ],
+        daangn: [
+          shortName + " 다녀왔어요. " + asSentence(first),
+          shortName + " 수업 듣고 짧게 남겨요. " + asSentence(first),
+          "근처 " + shortName + "에 가 봤어요. " + asSentence(first)
+        ],
+        kakao: [
+          name + " 다녀왔어요. " + asSentence(first),
+          shortName + "에서 " + first + ".",
+          name + " 이용했습니다. " + asSentence(first)
+        ],
+        google: [
+          name + "에서 " + first + ".",
+          name + " 이용 후기입니다. " + asSentence(first),
+          shortName + " 수업 후 " + first + "."
+        ]
+      };
+      text = cycleItem(plainPatterns[channel], variant);
+    }
+
+    return sanitizeText(text.replace(/\.\s*\./g, ". "));
+  }
+
+  function ensureContext() {
+    var ctx = buildContext();
+    if (!ctx.chips.length && !ctx.memo) {
+      helperStatus.textContent = "칩을 고르거나 짧은 메모를 적어 주세요.";
+      return null;
+    }
+    return ctx;
+  }
+
+  function updateChannel(channel, cycle) {
+    var ctx = ensureContext();
+    if (!ctx) return false;
+    if (cycle) variantIndex[channel] += 1;
+    var style = channelStyle(channel);
+    var next = generateStyled(channel, ctx, style, variantIndex[channel]);
+    var tries = 0;
+    while (cycle && next === lastDrafts[channel] && tries < 6) {
+      variantIndex[channel] += 1;
+      next = generateStyled(channel, ctx, style, variantIndex[channel]);
+      tries += 1;
+    }
+    DRAFT_ELS[channel].value = next;
+    lastDrafts[channel] = next;
+    helperStatus.textContent = "마음에 들면 복사해서 붙여넣어 주세요. 문장은 바로 고쳐도 됩니다.";
+    return true;
+  }
+
+  function generateAll() {
+    var ctx = ensureContext();
+    if (!ctx) return false;
+    CHANNELS.forEach(function (channel) {
+      variantIndex[channel] += 1;
+      var next = generateStyled(channel, ctx, channelStyle(channel), variantIndex[channel]);
+      DRAFT_ELS[channel].value = next;
+      lastDrafts[channel] = next;
+    });
+    helperStatus.textContent = "마음에 들면 복사해서 붙여넣어 주세요. 문장은 바로 고쳐도 됩니다.";
+    resetAccordion();
+    document.getElementById("channelCards").scrollIntoView({ behavior: "smooth", block: "start" });
+    return true;
+  }
+
+  function setChannelOpen(channel, open) {
+    var card = document.querySelector('.channel[data-channel="' + channel + '"]');
+    var toggle = document.querySelector('[data-toggle="' + channel + '"]');
+    if (!card || !toggle) return;
+    card.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function resetAccordion() {
+    CHANNELS.forEach(function (channel) {
+      setChannelOpen(channel, channel === "naver");
+    });
+  }
+
+  function setChannelChecked(channel, checked) {
+    checkedChannels[channel] = !!checked;
+    var btn = document.querySelector('[data-check="' + channel + '"]');
+    if (btn) {
+      btn.classList.toggle("is-checked", !!checked);
+      btn.setAttribute("aria-pressed", checked ? "true" : "false");
+    }
+    updateProgress();
+  }
+
+  function updateProgress() {
+    var count = CHANNELS.filter(function (channel) { return checkedChannels[channel]; }).length;
+    progressBadge.textContent = count + "/4 완료";
+    if (count === 4) {
+      progressBanner.classList.add("is-complete");
+      progressText.textContent = "4개 채널 모두 완료해 주셨어요! 방문 시 또는 카카오톡으로 알려주시면 소정의 상품을 드립니다.";
+    } else {
+      progressBanner.classList.remove("is-complete");
+      progressText.textContent = "4개 채널 모두 참여(체크)해 주시면 소정의 상품을 드립니다";
+    }
+  }
+
+  function resetChecks() {
+    CHANNELS.forEach(function (channel) {
+      setChannelChecked(channel, false);
+    });
+  }
+
+  function showToast(message) {
+    toastEl.textContent = message;
+    toastEl.classList.add("is-on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove("is-on");
+    }, 2600);
+  }
+
+  function copyText(text) {
+    var value = sanitizeText(text);
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(value).then(function () { return true; }).catch(function () {
+        return fallbackCopy(value);
+      });
+    }
+    return Promise.resolve(fallbackCopy(value));
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function draftValue(channel) {
+    if (channel === "naver") return draftNaver.value;
+    if (channel === "daangn") return draftDaangn.value;
+    if (channel === "kakao") return draftKakao.value;
+    return draftGoogle.value;
+  }
+
+  function channelUrl(channel) {
+    var branch = BRANCH_CONFIG[currentBranchKey];
+    return branch ? branch[channel] : "";
+  }
+
+  function getBranchKey() {
+    var params = new URLSearchParams(window.location.search);
+    var key = (params.get("branch") || "").trim().toLowerCase();
+    return BRANCH_CONFIG[key] ? key : "";
+  }
+
+  function setQuery(branchKey) {
+    var url = new URL(window.location.href);
+    if (branchKey) url.searchParams.set("branch", branchKey);
+    else url.searchParams.delete("branch");
+    window.history.replaceState({}, "", url.pathname + url.search + url.hash);
+  }
+
+  function showSelector() {
+    currentBranchKey = "";
+    selectorView.hidden = false;
+    reviewView.hidden = true;
+    document.title = "리얼무브먼트 후기 작성하기";
+  }
+
+  function showBranch(branchKey) {
+    var branch = BRANCH_CONFIG[branchKey];
+    if (!branch) {
+      showSelector();
+      return;
+    }
+    currentBranchKey = branchKey;
+    branchTitle.textContent = branch.shortName;
+    kakaoTalkLink.href = branch.kakaoTalk;
+    kakaoTalkLink.textContent = branch.kakaoTalkLabel;
+    selectorView.hidden = true;
+    reviewView.hidden = false;
+    document.title = branch.name + " 후기 작성하기";
+    resetAccordion();
+    resetChecks();
+  }
+
+  function render() {
+    var key = getBranchKey();
+    if (key) showBranch(key);
+    else showSelector();
+  }
+
+  function appendMemo(text) {
+    var incoming = sanitizeText(text);
+    if (!incoming) return;
+    var current = memoInput.value.trim();
+    memoInput.value = current ? current + " " + incoming : incoming;
+  }
+
+  function setListening(on) {
+    listening = on;
+    voiceBtn.classList.toggle("is-listening", on);
+    voiceBtnLabel.textContent = on ? "듣는 중…" : "음성으로 말하기";
+    voiceBtn.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+
+  function setupVoice() {
+    var SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      voiceBtn.hidden = true;
+      return;
+    }
+    voiceBtn.hidden = false;
+    recognition = new SpeechRecognition();
+    recognition.lang = "ko-KR";
+    recognition.interimResults = false;
+    recognition.continuous = false;
+    recognition.onresult = function (event) {
+      var said = "";
+      for (var i = event.resultIndex; i < event.results.length; i++) {
+        if (event.results[i].isFinal) said += event.results[i][0].transcript;
+      }
+      appendMemo(said);
+    };
+    recognition.onerror = function () {
+      setListening(false);
+      helperStatus.textContent = "음성을 알아듣지 못했어요. 다시 눌러 보시거나 직접 적어 주세요.";
+    };
+    recognition.onend = function () { setListening(false); };
+    voiceBtn.addEventListener("click", function () {
+      if (listening) {
+        recognition.stop();
+        setListening(false);
+        return;
+      }
+      try {
+        recognition.start();
+        setListening(true);
+        helperStatus.textContent = "듣고 있어요. 편하게 말씀해 주세요.";
+      } catch (e) {
+        setListening(false);
+      }
+    });
+  }
+
+  document.querySelectorAll(".branch-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var key = btn.getAttribute("data-branch");
+      setQuery(key);
+      showBranch(key);
+    });
+  });
+
+  switchBranch.addEventListener("click", function () {
+    setQuery("");
+    showSelector();
+  });
+
+  document.querySelectorAll(".chip").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      var on = chip.getAttribute("aria-pressed") === "true";
+      chip.setAttribute("aria-pressed", on ? "false" : "true");
+    });
+  });
+
+  generateBtn.addEventListener("click", function () { generateAll(); });
+
+  document.querySelectorAll("[data-rephrase]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      updateChannel(btn.getAttribute("data-rephrase"), true);
+    });
+  });
+
+  document.querySelectorAll("[data-style]").forEach(function (select) {
+    select.addEventListener("change", function () {
+      updateChannel(select.getAttribute("data-style"), true);
+    });
+  });
+
+  document.querySelectorAll("[data-copy-open]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var channel = btn.getAttribute("data-copy-open");
+      var url = channelUrl(channel);
+      var text = draftValue(channel);
+      if (!text) {
+        helperStatus.textContent = "먼저 후기 문장 다듬기를 눌러 주세요.";
+        return;
+      }
+      copyText(text).then(function () {
+        showToast("복사되었어요! 열린 화면에 붙여넣기만 해주세요");
+        setChannelChecked(channel, true);
+        if (url) window.open(url, "_blank", "noopener,noreferrer");
+      });
+    });
+  });
+
+  ["draftNaver", "draftDaangn", "draftKakao", "draftGoogle"].forEach(function (id) {
+    document.getElementById(id).addEventListener("blur", function (event) {
+      event.target.value = sanitizeText(event.target.value);
+    });
+  });
+
+  document.querySelectorAll("[data-toggle]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var channel = btn.getAttribute("data-toggle");
+      var open = btn.getAttribute("aria-expanded") === "true";
+      setChannelOpen(channel, !open);
+    });
+  });
+
+  document.querySelectorAll("[data-check]").forEach(function (btn) {
+    btn.addEventListener("click", function (event) {
+      event.stopPropagation();
+      var channel = btn.getAttribute("data-check");
+      setChannelChecked(channel, !checkedChannels[channel]);
+    });
+  });
+
+  window.addEventListener("popstate", render);
+  setupVoice();
+  resetAccordion();
+  resetChecks();
+  render();
+})();
+</script>
+</body>
+</html>
