@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#cad6db">
 <title>리얼페이스 셀프케어 클래스 — 리얼무브먼트 인천점</title>
-<meta name="description" content="리얼무브먼트 인천점에서만 여는 80분 1:1 예약제 클래스예요. 바른 자세를 바탕으로 얼굴 균형과 좌우 비대칭을 스스로 돌보는 방법을, 거울 앞에서 내 손으로 배워요.">
+<meta name="description" content="리얼무브먼트 인천점에서 여는 80분 1:1 예약제 클래스예요. 바른 자세를 바탕으로 얼굴 균형과 좌우 비대칭을 스스로 돌보는 방법을, 거울 앞에서 내 손으로 배워요.">
 <link rel="canonical" href="https://breezefeel.github.io/drpark/realface.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
@@ -24,6 +24,7 @@
   --light: #4b5563;
   --border: #f3e4d4;
   --brand: #e1671f;
+  --brand-ink: #c2410c;
   --brand-deep: #9a3412;
   --brand-soft: #fff7ed;
   --brand-border: #fed7aa;
@@ -77,7 +78,7 @@ body.has-sticky .wrap {
 }
 .eyebrow {
   margin-top: 16px;
-  color: var(--brand);
+  color: var(--brand-ink);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -118,13 +119,13 @@ h1 {
   border-radius: 16px;
   overflow: hidden;
   background: #efe6d8;
-  aspect-ratio: 2 / 3;
+  aspect-ratio: 4 / 5;
 }
 .hero-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center 18%;
 }
 
 .cta {
@@ -165,7 +166,7 @@ h1 {
 .section-label {
   font-size: 13px;
   font-weight: 700;
-  color: var(--brand);
+  color: var(--brand-ink);
   letter-spacing: -0.01em;
   margin-bottom: 8px;
 }
@@ -181,7 +182,27 @@ h2 {
   font-size: 15px;
   line-height: 1.7;
 }
+.card .section-label {
+  margin-top: 0;
+  margin-bottom: 8px;
+  color: var(--brand-ink);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.55;
+}
 .quote {
+  margin-top: 14px;
+  padding: 14px 14px 13px;
+  border-radius: 14px;
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-border);
+  color: var(--brand-deep);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.card .quote {
   margin-top: 14px;
   padding: 14px 14px 13px;
   border-radius: 14px;
@@ -214,7 +235,7 @@ h2 {
 .learn-item span {
   display: block;
   margin-top: 4px;
-  color: var(--dim);
+  color: var(--light);
   font-size: 13px;
   line-height: 1.45;
 }
@@ -237,7 +258,7 @@ h2 {
 .step-time {
   font-size: 13px;
   font-weight: 800;
-  color: var(--brand-deep);
+  color: var(--brand-ink);
   letter-spacing: -0.02em;
   padding-top: 2px;
 }
@@ -268,19 +289,20 @@ h2 {
 .eval-item em {
   display: block;
   font-style: normal;
-  color: var(--brand);
+  color: var(--brand-ink);
   font-size: 12px;
   font-weight: 800;
 }
 .eval-item strong {
   display: block;
   margin-top: 2px;
-  font-size: 16px;
+  font-size: 15px;
+  line-height: 1.35;
 }
 .eval-item span {
   display: block;
   margin-top: 4px;
-  color: var(--dim);
+  color: var(--light);
   font-size: 13px;
   line-height: 1.45;
 }
@@ -298,8 +320,8 @@ h2 {
   height: 100%;
   object-fit: cover;
 }
-.assess-photo { width: 100%; aspect-ratio: 4 / 5; }
-.assess-photo img { object-position: center 18%; }
+.assess-photo { width: 100%; aspect-ratio: 4 / 3; }
+.assess-photo img { object-position: center 40%; }
 .space-photo { margin-top: 14px; aspect-ratio: 16 / 9; }
 figcaption {
   display: none;
@@ -334,19 +356,18 @@ figcaption {
 }
 .cred-list {
   margin: 14px 0 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 8px;
-}
-.cred-list li {
-  padding: 10px 12px;
-  border-radius: 12px;
+  padding: 12px 14px 12px 28px;
+  border-radius: 14px;
   background: var(--page);
   border: 1px solid var(--border);
+  list-style: disc;
+}
+.cred-list li {
+  padding: 3px 0;
   color: var(--text);
   font-size: 14px;
   font-weight: 600;
+  line-height: 1.5;
 }
 
 .info-list {
@@ -362,7 +383,7 @@ figcaption {
 }
 .info-list strong {
   font-size: 13px;
-  color: var(--brand-deep);
+  color: var(--brand-ink);
 }
 .info-list span {
   color: var(--light);
@@ -411,7 +432,7 @@ figcaption {
   .hero-copy { min-width: 0; }
   .hero-photo {
     margin-top: 0;
-    aspect-ratio: 2 / 3;
+    aspect-ratio: 4 / 5;
     max-height: 520px;
   }
   h1 { font-size: 34px; }
@@ -420,8 +441,8 @@ figcaption {
   .learn-grid,
   .eval-grid { grid-template-columns: repeat(4, 1fr); }
   .steps { grid-template-columns: 1fr 1fr; }
-  .assess-photo { aspect-ratio: 16 / 10; }
-  .assess-photo img { object-position: center 12%; }
+  .assess-photo { aspect-ratio: 4 / 3; }
+  .assess-photo img { object-position: center 40%; }
   .director { grid-template-columns: 132px 1fr; }
   .director img { width: 132px; height: 156px; }
   .sticky-inner { width: min(100%, 880px); }
@@ -442,7 +463,7 @@ figcaption {
         </div>
         <p class="eyebrow">리얼무브먼트 인천점</p>
         <h1 id="page-title">리얼페이스<br>셀프케어 클래스</h1>
-        <p class="lead">바른 자세를 바탕으로, 얼굴 균형과 좌우 비대칭을 내 손으로 돌보는 방법을 배워요. 80분, 1:1 예약제예요.</p>
+        <p class="lead">바른 자세를 바탕으로, 얼굴 균형과 좌우 비대칭을 내 손으로 돌보는 방법을 배워요.</p>
         <div class="meta" aria-label="수업 정보">
           <span>80분</span>
           <span>1:1 예약제</span>
@@ -453,40 +474,40 @@ figcaption {
       <figure class="hero-photo">
         <picture>
           <source srcset="realface/guasha_real.webp" type="image/webp">
-          <img src="realface/guasha_real.jpg" alt="괄사로 얼굴을 돌보는 모습" width="900" height="1350">
+          <img src="realface/guasha_real.jpg" alt="괄사로 얼굴을 돌보는 모습" width="900" height="1125">
         </picture>
       </figure>
     </section>
 
     <section class="card" aria-labelledby="learn-title">
       <p class="section-label">무엇을 배우나요</p>
-      <h2 id="learn-title">내 손으로 얼굴을 돌보는 법을 배워요</h2>
+      <h2 id="learn-title">자세부터 표정까지 함께 배워요</h2>
       <p>얼굴만 따로 보지 않아요. 서 있는 자세, 고개 쓰는 습관부터 같이 보고, 그다음에 얼굴을 어떻게 돌보고 표정을 어떻게 쓰는지 알려 드려요.</p>
       <div class="learn-grid">
         <div class="learn-item">
           <strong>괄사 사용법</strong>
-          <span>어디에, 어떤 방향으로 쓰는지</span>
+          <span>대는 위치와 방향을 익혀요.</span>
         </div>
         <div class="learn-item">
-          <strong>표정</strong>
-          <span>힘 주는 버릇을 거울로 확인</span>
+          <strong>표정 살피기</strong>
+          <span>힘주는 버릇을 거울로 확인해요.</span>
         </div>
         <div class="learn-item">
-          <strong>습관</strong>
-          <span>하루 중 자주 나오는 자세</span>
+          <strong>자세 습관</strong>
+          <span>평소 자주 하는 자세를 돌아봐요.</span>
         </div>
         <div class="learn-item">
           <strong>스마일 트레이닝</strong>
-          <span>웃을 때 얼굴이 어떻게 움직이는지</span>
+          <span>웃을 때 얼굴 움직임을 살펴봐요.</span>
         </div>
       </div>
       <p class="quote">거울 앞에서 내 손으로 직접 배워요.</p>
     </section>
 
     <section class="card" aria-labelledby="flow-title">
-      <p class="section-label">80분은 이렇게 가요</p>
+      <p class="section-label">수업 구성</p>
       <h2 id="flow-title">레슨 55분, 그리고 따뜻한 온열돔 25분</h2>
-      <p>움직임 레슨에 페이스 셀프 케어, 습관 코칭, 스마일 트레이닝을 더해요. 끝나면 바로 나가지 않고, 온열돔에서 몸을 따뜻하게 쉬어 가요.</p>
+      <p>레슨에서 배운 걸 몸에 익히고, 따뜻하게 쉬면서 마무리해요.</p>
       <div class="steps">
         <div class="step">
           <div class="step-time">55분</div>
@@ -508,33 +529,33 @@ figcaption {
     <section class="card" aria-labelledby="first-title">
       <p class="section-label">처음 오시면</p>
       <h2 id="first-title">몸 상태부터 같이 봐요</h2>
-      <p>처음 오시면 지금 몸 상태를 네 가지로 함께 확인하고 레슨을 시작해요.</p>
+      <p>지금 몸 상태를 네 가지로 함께 확인한 뒤 레슨을 시작해요.</p>
       <figure class="assess-photo">
         <picture>
           <source srcset="realface/cover-incheon-posture.webp" type="image/webp">
-          <img src="realface/cover-incheon-posture.jpg" alt="리얼무브먼트 인천점에서 박준규 원장이 회원과 1:1로 자세를 살펴보는 모습" width="900" height="1358">
+          <img src="realface/cover-incheon-posture.jpg" alt="리얼무브먼트 인천점에서 박준규 원장이 회원과 1:1로 자세를 살펴보는 모습" width="900" height="675">
         </picture>
       </figure>
       <div class="eval-grid">
         <div class="eval-item">
           <em>01</em>
-          <strong>문진</strong>
+          <strong>문진 · 이야기 듣기</strong>
           <span>평소 불편한 점, 생활 습관을 여쭤봐요.</span>
         </div>
         <div class="eval-item">
           <em>02</em>
-          <strong>시진</strong>
-          <span>서 있는 모습과 얼굴 쪽 균형을 눈으로 봐요.</span>
+          <strong>시진 · 눈으로 보기</strong>
+          <span>서 있는 모습과 얼굴 균형을 눈으로 봐요.</span>
         </div>
         <div class="eval-item">
           <em>03</em>
-          <strong>움직임</strong>
+          <strong>움직임 · 함께 움직여 보기</strong>
           <span>고개, 어깨처럼 평소 쓰는 동작을 같이 해 봐요.</span>
         </div>
         <div class="eval-item">
           <em>04</em>
-          <strong>촉진</strong>
-          <span>손으로 긴장된 곳을 짚어 가며 확인해요.</span>
+          <strong>촉진 · 손으로 확인하기</strong>
+          <span>손으로 긴장된 곳을 가볍게 확인해요.</span>
         </div>
       </div>
     </section>
@@ -555,9 +576,10 @@ figcaption {
         <li>미국 카이로프랙틱 닥터(D.C.)</li>
         <li>대한민국 물리치료사</li>
         <li>국제얼굴교정학회 회장</li>
-        <li>근골격계를 약 20년 봐 왔어요</li>
+        <li>경기대·선문대 대학원 외래교수</li>
+        <li>근골격계 건강 약 20년 연구</li>
       </ul>
-      <p>얼굴만 따로 움직이는 경우는 드물어요. 목이 어떻게 서 있는지, 어깨가 한쪽으로 말리는지부터 보고, 집에서 혼자 해도 되는 방법을 남겨 드리는 쪽으로 수업을 짜요.</p>
+      <p>목과 어깨의 자세를 먼저 보고, 집에서도 혼자 이어 갈 수 있는 방법을 알려 드려요.</p>
     </section>
 
     <section class="card" aria-labelledby="visit-title">
@@ -573,6 +595,10 @@ figcaption {
         <li>
           <strong>장소</strong>
           <span>힐스테이트자이 계양 1층 커뮤니티 (도서관 옆)<br>인천광역시 계양구 봉오대로651번길 9</span>
+        </li>
+        <li>
+          <strong>주차</strong>
+          <span>힐스테이트자이 계양 단지 주차장을 이용해요. 입차 전에 차량번호를 알려 주세요. 내비게이션은 「힐스테이트자이 계양」 동문으로 검색해 주세요.</span>
         </li>
         <li>
           <strong>운영 시간</strong>
