@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#cad6db">
 <title>리얼페이스 셀프케어 클래스 — 리얼무브먼트 인천점</title>
-<meta name="description" content="리얼무브먼트 인천점에서만 여는 80분 1:1 예약제 클래스입니다. 바른 자세를 바탕으로 얼굴 균형과 좌우 비대칭을 스스로 돌보는 방법을, 거울 앞에서 내 손으로 배웁니다.">
+<meta name="description" content="리얼무브먼트 인천점에서만 여는 80분 1:1 예약제 클래스예요. 바른 자세를 바탕으로 얼굴 균형과 좌우 비대칭을 스스로 돌보는 방법을, 거울 앞에서 내 손으로 배워요.">
 <link rel="canonical" href="https://breezefeel.github.io/drpark/realface.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="리얼페이스 셀프케어 클래스 — 리얼무브먼트 인천점">
-<meta property="og:description" content="80분, 1:1 예약제. 괄사 사용법, 표정, 습관, 스마일 트레이닝을 거울 앞에서 내 손으로 배웁니다.">
+<meta property="og:description" content="80분, 1:1 예약제. 괄사 사용법, 표정, 습관, 스마일 트레이닝을 거울 앞에서 내 손으로 배워요.">
 <meta property="og:url" content="https://breezefeel.github.io/drpark/realface.html">
 <meta property="og:image" content="https://breezefeel.github.io/drpark/realface/og-cover.jpg">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css">
@@ -51,7 +51,10 @@ a { color: inherit; }
 .wrap {
   width: min(100%, 600px);
   margin: 0 auto;
-  padding: 18px 16px calc(var(--cta-h) + 28px + env(safe-area-inset-bottom));
+  padding: 18px 16px 28px;
+}
+body.has-sticky .wrap {
+  padding-bottom: calc(var(--cta-h) + 28px + env(safe-area-inset-bottom));
 }
 
 .hero {
@@ -71,21 +74,6 @@ a { color: inherit; }
 .brand-row img {
   width: 92px;
   height: auto;
-}
-.brand-chip {
-  margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--brand-soft);
-  border: 1px solid var(--brand-border);
-  color: var(--brand-deep);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
 }
 .eyebrow {
   margin-top: 16px;
@@ -129,8 +117,8 @@ h1 {
   margin-top: 16px;
   border-radius: 16px;
   overflow: hidden;
-  background: #dbe3ea;
-  aspect-ratio: 4 / 5;
+  background: #efe6d8;
+  aspect-ratio: 15 / 16;
 }
 .hero-photo img {
   width: 100%;
@@ -297,6 +285,7 @@ h2 {
 }
 
 .photo-pair,
+.assess-photo,
 .space-photo {
   margin-top: 14px;
   border-radius: 16px;
@@ -304,13 +293,16 @@ h2 {
   background: #dbe3ea;
 }
 .photo-pair img,
+.assess-photo img,
 .space-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-.photo-pair { width: 100%; aspect-ratio: 4 / 5; }
-.photo-pair img { object-position: center 18%; }
+.photo-pair,
+.assess-photo { width: 100%; aspect-ratio: 4 / 5; }
+.photo-pair img,
+.assess-photo img { object-position: center 18%; }
 .space-photo { margin-top: 14px; aspect-ratio: 16 / 9; }
 figcaption {
   display: none;
@@ -400,6 +392,7 @@ figcaption {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
+.sticky[hidden] { display: none; }
 .sticky-inner {
   width: min(100%, 600px);
   margin: 0 auto;
@@ -421,7 +414,7 @@ figcaption {
   .hero-copy { min-width: 0; }
   .hero-photo {
     margin-top: 0;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 15 / 16;
     max-height: 520px;
   }
   h1 { font-size: 34px; }
@@ -430,8 +423,10 @@ figcaption {
   .learn-grid,
   .eval-grid { grid-template-columns: repeat(4, 1fr); }
   .steps { grid-template-columns: 1fr 1fr; }
-  .photo-pair { aspect-ratio: 16 / 10; }
-  .photo-pair img { object-position: center 12%; }
+  .photo-pair,
+  .assess-photo { aspect-ratio: 16 / 10; }
+  .photo-pair img,
+  .assess-photo img { object-position: center 12%; }
   .director { grid-template-columns: 132px 1fr; }
   .director img { width: 132px; height: 156px; }
   .sticky-inner { width: min(100%, 880px); }
@@ -449,30 +444,29 @@ figcaption {
       <div class="hero-copy">
         <div class="brand-row">
           <img src="realface/rm-logo.png" alt="Real Movement" width="92" height="57">
-          <span class="brand-chip">인천점에서만</span>
         </div>
         <p class="eyebrow">리얼무브먼트 인천점</p>
         <h1 id="page-title">리얼페이스<br>셀프케어 클래스</h1>
-        <p class="lead">바른 자세를 바탕으로, 얼굴 균형과 좌우 비대칭을 내 손으로 돌보는 방법을 배웁니다. 80분, 1:1 예약제입니다.</p>
+        <p class="lead">바른 자세를 바탕으로, 얼굴 균형과 좌우 비대칭을 내 손으로 돌보는 방법을 배워요. 80분, 1:1 예약제예요.</p>
         <div class="meta" aria-label="수업 정보">
           <span>80분</span>
           <span>1:1 예약제</span>
           <span>작전역 2분</span>
         </div>
-        <a class="cta" href="https://m.place.naver.com/place/2044467520/ticket">인천점 예약하기</a>
+        <a class="cta" id="heroCta" href="https://m.place.naver.com/place/2044467520/ticket">인천점 예약하기</a>
       </div>
       <figure class="hero-photo">
         <picture>
-          <source srcset="realface/cover-incheon-posture.webp" type="image/webp">
-          <img src="realface/cover-incheon-posture.jpg" alt="리얼무브먼트 인천점에서 박준규 원장이 회원과 1:1로 자세를 살펴보는 모습" width="900" height="1358">
+          <source srcset="realface/guasha.webp" type="image/webp">
+          <img src="realface/guasha.jpg" alt="괄사로 얼굴을 돌보는 모습" width="900" height="960">
         </picture>
       </figure>
     </section>
 
     <section class="card" aria-labelledby="learn-title">
       <p class="section-label">무엇을 배우나요</p>
-      <h2 id="learn-title">옆에서 대신 해 드리는 시간이 아닙니다</h2>
-      <p>얼굴만 따로 보지 않습니다. 서 있는 자세, 고개 쓰는 습관부터 같이 보고, 그다음에 얼굴을 어떻게 만지고 표정을 어떻게 쓰는지 알려 드려요.</p>
+      <h2 id="learn-title">옆에서 대신 해 드리는 시간이 아니에요</h2>
+      <p>얼굴만 따로 보지 않아요. 서 있는 자세, 고개 쓰는 습관부터 같이 보고, 그다음에 얼굴을 어떻게 돌보고 표정을 어떻게 쓰는지 알려 드려요.</p>
       <div class="learn-grid">
         <div class="learn-item">
           <strong>괄사 사용법</strong>
@@ -491,26 +485,26 @@ figcaption {
           <span>웃을 때 얼굴이 어떻게 움직이는지</span>
         </div>
       </div>
-      <p class="quote">거울 앞에서 내 손으로 직접 배웁니다.</p>
+      <p class="quote">거울 앞에서 내 손으로 직접 배워요.</p>
     </section>
 
     <section class="card" aria-labelledby="flow-title">
-      <p class="section-label">80분은 이렇게 갑니다</p>
+      <p class="section-label">80분은 이렇게 가요</p>
       <h2 id="flow-title">레슨 55분, 그리고 따뜻한 온열돔 25분</h2>
-      <p>움직임 레슨에 페이스 셀프 케어, 습관 코칭, 스마일 트레이닝을 더합니다. 끝나면 바로 나가지 않고, 온열돔에서 몸을 따뜻하게 쉬어 갑니다.</p>
+      <p>움직임 레슨에 페이스 셀프 케어, 습관 코칭, 스마일 트레이닝을 더해요. 끝나면 바로 나가지 않고, 온열돔에서 몸을 따뜻하게 쉬어 가요.</p>
       <div class="steps">
         <div class="step">
           <div class="step-time">55분</div>
           <div>
             <strong>1:1 레슨</strong>
-            <span>자세와 움직임을 먼저 보고, 괄사·표정·습관·스마일 트레이닝을 거울 앞에서 따라 합니다.</span>
+            <span>자세와 움직임을 먼저 보고, 괄사·표정·습관·스마일 트레이닝을 거울 앞에서 따라 해요.</span>
           </div>
         </div>
         <div class="step">
           <div class="step-time">25분</div>
           <div>
             <strong>따뜻한 온열돔</strong>
-            <span>레슨이 끝난 뒤 몸을 따뜻하게 두며 쉬는 시간입니다.</span>
+            <span>레슨이 끝난 뒤 몸을 따뜻하게 두며 쉬는 시간이에요.</span>
           </div>
         </div>
       </div>
@@ -524,34 +518,40 @@ figcaption {
 
     <section class="card" aria-labelledby="first-title">
       <p class="section-label">처음 오시면</p>
-      <h2 id="first-title">몸 상태부터 같이 봅니다</h2>
-      <p>첫 방문은 바로 손부터 대지 않습니다. 지금 몸이 어떤지 네 가지로 확인한 다음에 레슨을 시작합니다.</p>
+      <h2 id="first-title">몸 상태부터 같이 봐요</h2>
+      <p>첫 방문은 바로 손부터 대지 않아요. 지금 몸이 어떤지 네 가지로 확인한 다음에 레슨을 시작해요.</p>
+      <figure class="assess-photo">
+        <picture>
+          <source srcset="realface/cover-incheon-posture.webp" type="image/webp">
+          <img src="realface/cover-incheon-posture.jpg" alt="리얼무브먼트 인천점에서 박준규 원장이 회원과 1:1로 자세를 살펴보는 모습" width="900" height="1358">
+        </picture>
+      </figure>
       <div class="eval-grid">
         <div class="eval-item">
           <em>01</em>
           <strong>문진</strong>
-          <span>평소 불편한 점, 생활 습관을 여쭤봅니다.</span>
+          <span>평소 불편한 점, 생활 습관을 여쭤봐요.</span>
         </div>
         <div class="eval-item">
           <em>02</em>
           <strong>시진</strong>
-          <span>서 있는 모습과 얼굴 쪽 균형을 눈으로 봅니다.</span>
+          <span>서 있는 모습과 얼굴 쪽 균형을 눈으로 봐요.</span>
         </div>
         <div class="eval-item">
           <em>03</em>
           <strong>움직임</strong>
-          <span>고개, 어깨처럼 평소 쓰는 동작을 같이 해 봅니다.</span>
+          <span>고개, 어깨처럼 평소 쓰는 동작을 같이 해 봐요.</span>
         </div>
         <div class="eval-item">
           <em>04</em>
           <strong>촉진</strong>
-          <span>손으로 긴장된 곳을 짚어 가며 확인합니다.</span>
+          <span>손으로 긴장된 곳을 짚어 가며 확인해요.</span>
         </div>
       </div>
     </section>
 
     <section class="card" aria-labelledby="director-title">
-      <p class="section-label">수업하는 사람</p>
+      <p class="section-label">원장 소개</p>
       <h2 id="director-title">박준규 원장</h2>
       <div class="director">
         <picture>
@@ -567,9 +567,9 @@ figcaption {
         <li>미국 카이로프랙틱 닥터(D.C.)</li>
         <li>대한민국 물리치료사</li>
         <li>국제얼굴교정학회 회장</li>
-        <li>근골격계를 약 20년 봐 왔습니다</li>
+        <li>근골격계를 약 20년 봐 왔어요</li>
       </ul>
-      <p>얼굴만 따로 움직이는 경우는 드뭅니다. 목이 어떻게 서 있는지, 어깨가 한쪽으로 말리는지부터 보고, 집에서 혼자 해도 되는 방법을 남겨 드리는 쪽으로 수업을 짭니다.</p>
+      <p>얼굴만 따로 움직이는 경우는 드물어요. 목이 어떻게 서 있는지, 어깨가 한쪽으로 말리는지부터 보고, 집에서 혼자 해도 되는 방법을 남겨 드리는 쪽으로 수업을 짜요.</p>
     </section>
 
     <section class="card" aria-labelledby="visit-title">
@@ -592,17 +592,35 @@ figcaption {
         </li>
         <li>
           <strong>수업</strong>
-          <span>리얼페이스 셀프케어 클래스는 리얼무브먼트 인천점에서만 진행합니다. 1:1 예약제입니다.</span>
+          <span>리얼페이스 셀프케어 클래스는 리얼무브먼트 인천점에서만 진행해요. 1:1 예약제예요.</span>
         </li>
       </ul>
-      <p class="note">이 클래스는 스스로 하는 셀프케어를 배우는 교육 시간입니다. 예약은 아래 버튼으로 인천점 네이버 예약에서 하시면 됩니다.</p>
     </section>
   </main>
 
-  <div class="sticky">
+  <div class="sticky" id="stickyCta" hidden>
     <div class="sticky-inner">
       <a class="cta" href="https://m.place.naver.com/place/2044467520/ticket">인천점 예약하기</a>
     </div>
   </div>
+  <script>
+  (function () {
+    var heroCta = document.getElementById("heroCta");
+    var sticky = document.getElementById("stickyCta");
+    if (!heroCta || !sticky) return;
+    function setSticky(show) {
+      sticky.hidden = !show;
+      document.body.classList.toggle("has-sticky", show);
+    }
+    if (!("IntersectionObserver" in window)) {
+      setSticky(true);
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      setSticky(!entries[0].isIntersecting);
+    }, { threshold: 0 });
+    observer.observe(heroCta);
+  })();
+  </script>
 </body>
 </html>
