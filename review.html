@@ -419,31 +419,134 @@ h1 {
   max-height: 1800px;
   opacity: 1;
 }
-.social-card {
-  margin-top: 12px;
-  border: 1px solid #f3d7b0;
-  border-radius: 16px;
-  background: #fffaf3;
-  padding: 14px 12px 12px;
-  box-shadow: var(--shadow-sm);
+.channel--social.is-open .channel-body {
+  max-height: 5600px;
 }
-.social-card .channel-head { margin-bottom: 10px; }
+.channel--social {
+  margin-top: 12px;
+  border-color: #f3d7b0;
+  background: #fffaf3;
+}
 .channel-icon--social {
   background: linear-gradient(135deg, #f58529, #dd2a7b 55%, #8134af);
 }
-.social-card h3 {
+.channel--social h3 {
   font-size: 15px;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: #7a3b12;
 }
-.social-card p {
+.social-benefit {
   color: var(--light);
   font-size: 14px;
   line-height: 1.55;
   word-break: keep-all;
-  margin-bottom: 12px;
+  margin: 0 0 12px;
 }
+.social-platforms {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.social-platform {
+  appearance: none;
+  min-height: 44px;
+  border: 1.5px solid #f3d7b0;
+  background: #fff;
+  color: #7a3b12;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+}
+.social-platform[aria-pressed="true"] {
+  background: #fff4e5;
+  border-color: #e8a15a;
+  color: #7a3b12;
+}
+.social-benefit-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 10px;
+  color: var(--light);
+  font-size: 13px;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+.social-benefit-toggle input {
+  margin-top: 3px;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--brand);
+}
+.social-optional {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.social-optional label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--light);
+  font-size: 13px;
+  font-weight: 700;
+}
+.social-optional input {
+  width: 100%;
+  min-height: 44px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  font: inherit;
+  font-size: 14px;
+  background: #fff;
+}
+.social-optional input:focus {
+  outline: none;
+  border-color: var(--brand);
+}
+.social-draft-label {
+  display: block;
+  margin: 10px 0 6px;
+  color: var(--light);
+  font-size: 13px;
+  font-weight: 700;
+}
+.channel--social input[type="text"] {
+  width: 100%;
+  min-height: 44px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  font: inherit;
+  font-size: 14px;
+  background: #fff;
+}
+.channel--social input[type="text"]:focus,
+.channel--social textarea:focus {
+  outline: none;
+  border-color: var(--brand);
+}
+.social-copy-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.social-note {
+  margin: 8px 0 0;
+  color: var(--dim);
+  font-size: 12px;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+.channel--social .btn-kakao { margin-top: 12px; }
 .btn-kakao {
   display: flex;
   align-items: center;
@@ -860,19 +963,69 @@ h1 {
         </article>
       </div>
 
-      <article class="social-card" id="socialCard">
+      <article class="channel channel--social" id="socialCard" data-channel="social">
         <div class="channel-head">
-          <span class="channel-icon channel-icon--social" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <rect x="4" y="4" width="16" height="16" rx="5" stroke="#fff" stroke-width="1.8"/>
-              <circle cx="12" cy="12" r="3.4" stroke="#fff" stroke-width="1.8"/>
-              <circle cx="16.4" cy="7.6" r="1" fill="#fff"/>
-            </svg>
-          </span>
-          <h3>블로그 · 인스타그램 리뷰 안내</h3>
+          <button type="button" class="channel-toggle" data-toggle="social" aria-expanded="false" aria-controls="body-social">
+            <span class="channel-icon channel-icon--social" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="4" y="4" width="16" height="16" rx="5" stroke="#fff" stroke-width="1.8"/>
+                <circle cx="12" cy="12" r="3.4" stroke="#fff" stroke-width="1.8"/>
+                <circle cx="16.4" cy="7.6" r="1" fill="#fff"/>
+              </svg>
+            </span>
+            <h3>블로그 · 인스타그램 리뷰 안내</h3>
+            <svg class="channel-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
         </div>
-        <p>블로그나 인스타그램에 예쁜 사진과 정성스러운 후기를 남겨주실 수 있는 분께는 1회 이용권을 추가로 드립니다.</p>
-        <a class="btn-kakao" id="kakaoTalkLink" href="https://pf.kakao.com/_nVSxdn" target="_blank" rel="noopener noreferrer">약수점 카카오톡으로 문의·공유하기</a>
+        <div class="channel-body" id="body-social">
+          <p class="social-benefit">블로그나 인스타그램에 예쁜 사진과 정성스러운 후기를 남겨주실 수 있는 분께는 1회 이용권을 추가로 드립니다.</p>
+          <div class="social-platforms" role="group" aria-label="올릴 곳 선택">
+            <button type="button" class="social-platform" data-social-platform="blog" aria-pressed="true">블로그</button>
+            <button type="button" class="social-platform" data-social-platform="instagram" aria-pressed="false">인스타그램</button>
+          </div>
+          <label class="social-benefit-toggle">
+            <input type="checkbox" id="socialBenefitToggle" checked>
+            <span>1회 이용권을 제공받아 작성한 후기라면 혜택 표시를 넣습니다. 해당 없으면 꺼 주세요.</span>
+          </label>
+          <div class="social-optional">
+            <label for="socialVisitReason">방문하게 된 이유 (선택)
+              <input type="text" id="socialVisitReason" maxlength="80" placeholder="메모에 없을 때만 직접 적어 주세요">
+            </label>
+            <label for="socialExtraLine">덧붙이는 한 줄 (선택)
+              <input type="text" id="socialExtraLine" maxlength="80" placeholder="더 남기고 싶은 말이 있으면 적어 주세요">
+            </label>
+          </div>
+          <div class="channel-tip" id="socialPhotoTip"></div>
+          <div class="channel-tools">
+            <button type="button" class="btn-rephrase" id="socialGenerateBtn">초안 만들기</button>
+            <select class="style-select" id="socialStyleSelect" aria-label="블로그·인스타그램 문장 스타일">
+              <option value="diary">일기처럼</option>
+              <option value="order">순서대로</option>
+              <option value="photo">사진 중심 짧게</option>
+            </select>
+          </div>
+          <div id="socialBlogFields">
+            <label class="social-draft-label" for="draftBlogTitle">블로그 제목</label>
+            <input type="text" id="draftBlogTitle" aria-label="블로그 제목 초안" placeholder="문장을 만들면 여기에 채워져요">
+            <label class="social-draft-label" for="draftBlogBody">블로그 본문</label>
+            <textarea id="draftBlogBody" rows="8" aria-label="블로그 본문 초안" placeholder="문장을 만들면 여기에 채워져요"></textarea>
+            <div class="channel-actions">
+              <div class="social-copy-row">
+                <button type="button" class="btn-copy" id="copyBlogTitleBtn">제목 복사</button>
+                <button type="button" class="btn-copy" id="copyBlogBodyBtn">본문 복사</button>
+              </div>
+            </div>
+          </div>
+          <div id="socialInstagramFields" hidden>
+            <label class="social-draft-label" for="draftInstagram">인스타그램 캡션</label>
+            <textarea id="draftInstagram" rows="8" aria-label="인스타그램 캡션 초안" placeholder="문장을 만들면 여기에 채워져요"></textarea>
+            <div class="channel-actions">
+              <button type="button" class="btn-copy" id="copyInstagramBtn">캡션 복사</button>
+            </div>
+            <p class="social-note">인스타그램에 붙인 뒤 줄 간격이 붙어 보이면 빈 줄을 다시 띄워 주세요.</p>
+          </div>
+          <a class="btn-kakao" id="kakaoTalkLink" href="https://pf.kakao.com/_nVSxdn" target="_blank" rel="noopener noreferrer">약수점 카카오톡으로 문의·공유하기</a>
+        </div>
       </article>
     </section>
 
@@ -886,6 +1039,7 @@ var BRANCH_CONFIG = {
     name: "리얼무브먼트 약수점",
     shortName: "약수점",
     area: "약수",
+    areaTag: "약수역운동",
     naver: "https://m.place.naver.com/place/2018185163/review/visitor",
     naverBooking: "https://booking.naver.com/booking/13/bizes/1704376/items/8355082",
     daangn: "https://www.daangn.com/kr/local-profile/%EB%A6%AC%EC%96%BC%EB%AC%B4%EB%B8%8C%EB%A8%BC%ED%8A%B8-%EC%95%BD%EC%88%98%EC%A0%90-mun1jrp9hjt4/",
@@ -898,6 +1052,7 @@ var BRANCH_CONFIG = {
     name: "리얼무브먼트 인천점",
     shortName: "인천점",
     area: "계양",
+    areaTag: "작전역운동",
     naver: "https://m.place.naver.com/place/2044467520/review/visitor",
     naverBooking: "https://booking.naver.com/booking/13/bizes/1668922/items/8355092",
     daangn: "https://www.daangn.com/kr/local-profile/9v37eoudnjkh/",
@@ -920,6 +1075,18 @@ var BRANCH_CONFIG = {
   var draftDaangn = document.getElementById("draftDaangn");
   var draftKakao = document.getElementById("draftKakao");
   var draftGoogle = document.getElementById("draftGoogle");
+  var draftBlogTitle = document.getElementById("draftBlogTitle");
+  var draftBlogBody = document.getElementById("draftBlogBody");
+  var draftInstagram = document.getElementById("draftInstagram");
+  var socialStyleSelect = document.getElementById("socialStyleSelect");
+  var socialBenefitToggle = document.getElementById("socialBenefitToggle");
+  var socialVisitReason = document.getElementById("socialVisitReason");
+  var socialExtraLine = document.getElementById("socialExtraLine");
+  var socialPhotoTip = document.getElementById("socialPhotoTip");
+  var socialBlogFields = document.getElementById("socialBlogFields");
+  var socialInstagramFields = document.getElementById("socialInstagramFields");
+  var socialGenerateBtn = document.getElementById("socialGenerateBtn");
+  var socialPlatform = "blog";
   var voiceBtn = document.getElementById("voiceBtn");
   var voiceBtnLabel = document.getElementById("voiceBtnLabel");
   var toastEl = document.getElementById("toast");
@@ -949,6 +1116,16 @@ var BRANCH_CONFIG = {
   };
   var CHIP_KEYS = ["assess", "explain", "feel", "custom", "mood", "talk"];
   var STYLE_KEYS = ["plain", "detail", "friendly", "short"];
+  var SOCIAL_STYLE_KEYS = ["diary", "order", "photo"];
+  var BENEFIT_LINE = "리얼무브먼트에서 1회 이용권을 제공받아 작성한 후기입니다.";
+  var CHIP_TAG_TEXT = {
+    assess: "1:1 평가가 꼼꼼해요",
+    explain: "설명이 쉬웠어요",
+    feel: "몸이 편해졌어요",
+    custom: "맞춤으로 진행해요",
+    mood: "분위기가 편해요",
+    talk: "소통이 친절해요"
+  };
   var restoringState = false;
 
   var FORBIDDEN = [
@@ -1231,6 +1408,337 @@ var BRANCH_CONFIG = {
     );
   }
 
+  function sanitizeSocialText(text) {
+    var out = String(text || "");
+    FORBIDDEN.forEach(function (item) {
+      out = out.replace(item.re, item.to);
+    });
+    INCENTIVE.forEach(function (re) {
+      out = out.replace(re, "");
+    });
+    return out.replace(/[^\S\n]{2,}/g, " ").replace(/[^\S\n]+([,.!?])/g, "$1").replace(/\n{3,}/g, "\n\n").trim();
+  }
+
+  function originalMemoText() {
+    return sanitizeText(memoInput.value);
+  }
+
+  function selectedTagTexts(chips) {
+    return (chips || []).map(function (chip) { return CHIP_TAG_TEXT[chip]; }).filter(Boolean);
+  }
+
+  function ensureSocialPeriod(text) {
+    var s = String(text || "").trim();
+    if (!s) return "";
+    return /[.!?]$/.test(s) ? s : s + ".";
+  }
+
+  function splitMemoSentences(memo) {
+    var text = String(memo || "").trim();
+    if (!text) return [];
+    var sentences = [];
+    text.split(/\n+/).forEach(function (chunk) {
+      chunk.split(/(?<=[.!?])\s+/).forEach(function (part) {
+        var s = part.trim();
+        if (s) sentences.push(s);
+      });
+    });
+    return sentences;
+  }
+
+  function expandMemoConnectors(text) {
+    return String(text || "")
+      .replace(/\s*,\s*/g, ". ")
+      .replace(/하는데\s+/g, "했어요. ")
+      .replace(/갔는데\s+/g, "갔어요. ")
+      .replace(/왔는데\s+/g, "왔어요. ")
+      .replace(/는데\s+/g, "어요. ")
+      .replace(/했고\s+/g, "했어요. ")
+      .replace(/됐고\s+/g, "됐어요. ")
+      .replace(/였고\s+/g, "였어요. ")
+      .replace(/웠고\s+/g, "웠어요. ")
+      .replace(/았고\s+/g, "았어요. ")
+      .replace(/었고\s+/g, "었어요. ")
+      .replace(/졌고\s+/g, "졌어요. ");
+  }
+
+  function splitMemoClauses(memo) {
+    var sentences = splitMemoSentences(memo);
+    if (sentences.length >= 2) return sentences;
+    var text = sentences[0] || "";
+    if (!text) return [];
+    var expanded = splitMemoSentences(expandMemoConnectors(text));
+    return expanded.length ? expanded : sentences;
+  }
+
+  function paragraphizeSentences(sentences) {
+    var paras = [];
+    for (var i = 0; i < sentences.length; i += 2) {
+      paras.push(sentences.slice(i, i + 2).map(ensureSocialPeriod).join(" "));
+    }
+    return paras.filter(Boolean);
+  }
+
+  function classifyMemoClause(text) {
+    var s = String(text || "");
+    var visit = /(때문에|해서\s*갔|방문하게|찾아왔|찾아가|궁금해서|추천|처음|뻐근해서|불편해서)/;
+    var after = /(끝나고|끝난|수업\s*후|하고\s*나니|하고\s*나서|후에|편해|가벼|개운|풀렸|느낌)/;
+    var assess = /(평가|설명|1\s*:\s*1|자세|움직임|이해|쉬웠)/;
+    var klass = /(수업|운동|스트레칭|진행|맞춤|분위기|강사|소통|공간)/;
+    if (after.test(s)) return "after";
+    if (assess.test(s)) return "assess";
+    if (visit.test(s)) return "visit";
+    if (klass.test(s)) return "class";
+    return "memory";
+  }
+
+  function socialHashtags(style, branch) {
+    var areaTag = (branch && branch.areaTag) || "약수역운동";
+    if (style === "order") return ["#리얼무브먼트", "#" + areaTag, "#1대1수업"];
+    if (style === "photo") return ["#리얼무브먼트", "#" + areaTag];
+    return ["#리얼무브먼트", "#" + areaTag, "#운동기록"];
+  }
+
+  function currentSocialStyle() {
+    var value = socialStyleSelect ? socialStyleSelect.value : "diary";
+    return SOCIAL_STYLE_KEYS.indexOf(value) !== -1 ? value : "diary";
+  }
+
+  function socialBenefitOn() {
+    return !socialBenefitToggle || socialBenefitToggle.checked;
+  }
+
+  function optionalFieldValue(el) {
+    return sanitizeText(el && el.value ? el.value : "");
+  }
+
+  function joinSocialBlocks(blocks) {
+    return blocks.filter(function (block) { return String(block || "").trim(); }).join("\n\n");
+  }
+
+  function tagLines(tags) {
+    return tags.map(function (tag) { return ensureSocialPeriod(tag); }).join("\n");
+  }
+
+  function buildDiaryBlog(ctx) {
+    var memo = originalMemoText();
+    var tags = selectedTagTexts(ctx.chips);
+    var extra = optionalFieldValue(socialExtraLine);
+    var blocks = [];
+    if (socialBenefitOn()) blocks.push(BENEFIT_LINE);
+    if (memo) {
+      blocks.push("수업 기록");
+      blocks.push(paragraphizeSentences(splitMemoSentences(memo)).join("\n\n") || ensureSocialPeriod(memo));
+    }
+    if (tags.length) {
+      blocks.push("기억에 남은 점");
+      blocks.push(tagLines(tags));
+    }
+    if (extra) {
+      blocks.push("덧붙이는 한 줄");
+      blocks.push(ensureSocialPeriod(extra));
+    }
+    return joinSocialBlocks(blocks);
+  }
+
+  function groupedOrderContent(ctx) {
+    var groups = { visit: [], assess: [], class: [], after: [], memory: [] };
+    var visitOptional = optionalFieldValue(socialVisitReason);
+    if (visitOptional) groups.visit.push(ensureSocialPeriod(visitOptional));
+    splitMemoClauses(originalMemoText()).forEach(function (clause) {
+      var key = classifyMemoClause(clause);
+      groups[key].push(ensureSocialPeriod(clause));
+    });
+    ctx.chips.forEach(function (chip) {
+      var tag = CHIP_TAG_TEXT[chip];
+      if (!tag) return;
+      if (chip === "assess" || chip === "explain") groups.assess.push(ensureSocialPeriod(tag));
+      else if (chip === "feel") groups.after.push(ensureSocialPeriod(tag));
+      else groups.class.push(ensureSocialPeriod(tag));
+    });
+    return groups;
+  }
+
+  function buildOrderBlog(ctx) {
+    var groups = groupedOrderContent(ctx);
+    var blocks = [];
+    if (socialBenefitOn()) blocks.push(BENEFIT_LINE);
+    if (groups.visit.length) {
+      blocks.push("방문하게 된 이유");
+      blocks.push(groups.visit.join("\n"));
+    }
+    if (groups.assess.length) {
+      blocks.push("1:1 평가와 설명");
+      blocks.push(groups.assess.join("\n"));
+    }
+    if (groups.class.length) {
+      blocks.push("수업 시간");
+      blocks.push(groups.class.join("\n"));
+    }
+    if (groups.after.length) {
+      blocks.push("수업 뒤 느낀 점");
+      blocks.push(groups.after.join("\n"));
+    }
+    if (groups.memory.length) {
+      blocks.push("기억에 남은 점");
+      blocks.push(groups.memory.join("\n"));
+    }
+    var extra = optionalFieldValue(socialExtraLine);
+    if (extra) {
+      blocks.push("덧붙이는 한 줄");
+      blocks.push(ensureSocialPeriod(extra));
+    }
+    return joinSocialBlocks(blocks);
+  }
+
+  function buildPhotoBlog(ctx) {
+    var clauses = splitMemoClauses(originalMemoText());
+    var tags = selectedTagTexts(ctx.chips);
+    var blocks = [];
+    if (socialBenefitOn()) blocks.push(BENEFIT_LINE);
+    clauses.forEach(function (clause, index) {
+      blocks.push("사진 " + (index + 1) + "\n" + ensureSocialPeriod(clause));
+    });
+    if (tags.length) blocks.push(tagLines(tags));
+    var extra = optionalFieldValue(socialExtraLine);
+    if (extra) blocks.push(ensureSocialPeriod(extra));
+    return joinSocialBlocks(blocks);
+  }
+
+  function blogTitleForStyle(style, branch) {
+    var place = (branch && branch.shortName) || "약수점";
+    if (style === "order") return place + " 1:1 수업, 방문 순서대로 남긴 후기";
+    if (style === "photo") return "사진으로 남기는 " + place + " 수업 기록";
+    return place + " 다녀온 날 기록";
+  }
+
+  function buildDiaryInstagram(ctx) {
+    var memo = originalMemoText();
+    var tags = selectedTagTexts(ctx.chips);
+    var extra = optionalFieldValue(socialExtraLine);
+    var place = ctx.branch.shortName;
+    var blocks = [];
+    if (socialBenefitOn()) blocks.push(BENEFIT_LINE);
+    blocks.push("📝 오늘의 기록 · " + place);
+    if (memo) blocks.push(paragraphizeSentences(splitMemoSentences(memo)).join("\n\n") || memo);
+    if (tags.length) blocks.push(tags.join("\n"));
+    if (extra) blocks.push(extra);
+    blocks.push(socialHashtags("diary", ctx.branch).join(" "));
+    return joinSocialBlocks(blocks);
+  }
+
+  function buildOrderInstagram(ctx) {
+    var groups = groupedOrderContent(ctx);
+    var lines = [];
+    var step = 1;
+    function addStep(label, items) {
+      if (!items.length) return;
+      lines.push(step + ". " + label + " — " + items.join(" "));
+      step += 1;
+    }
+    addStep("방문", groups.visit);
+    addStep("평가와 설명", groups.assess);
+    addStep("수업", groups.class);
+    addStep("수업 뒤", groups.after);
+    addStep("기억에 남은 점", groups.memory);
+    var blocks = [];
+    if (socialBenefitOn()) blocks.push(BENEFIT_LINE);
+    blocks.push(ctx.branch.shortName + " 수업, 순서대로 적어 봤어요");
+    if (originalMemoText()) blocks.push(originalMemoText());
+    if (lines.length) blocks.push(lines.join("\n\n"));
+    var extra = optionalFieldValue(socialExtraLine);
+    if (extra) blocks.push(extra);
+    blocks.push(socialHashtags("order", ctx.branch).join(" "));
+    return joinSocialBlocks(blocks);
+  }
+
+  function buildPhotoInstagram(ctx) {
+    var memo = originalMemoText();
+    var tags = selectedTagTexts(ctx.chips);
+    var blocks = [];
+    if (socialBenefitOn()) blocks.push(BENEFIT_LINE);
+    blocks.push(ctx.branch.shortName + " 수업 기록, 사진 몇 장");
+    if (memo) blocks.push(memo);
+    if (tags.length) {
+      blocks.push(tags.map(function (tag) { return "· " + tag; }).join("\n"));
+    }
+    var extra = optionalFieldValue(socialExtraLine);
+    if (extra) blocks.push(extra);
+    blocks.push(socialHashtags("photo", ctx.branch).join(" "));
+    return joinSocialBlocks(blocks);
+  }
+
+  function socialDraftHasPlaceholder(text) {
+    return /\[[^\]]*\]/.test(String(text || ""));
+  }
+
+  function renderSocialPhotoTip() {
+    if (!socialPhotoTip) return;
+    var style = currentSocialStyle();
+    var platform = socialPlatform;
+    var lines = [];
+    if (style === "diary") {
+      lines = platform === "instagram"
+        ? ["자연스러운 사진 3~6장을 올려 주세요.", "첫 장은 공간이나 수업처럼 그날 분위기가 보이는 사진이 좋아요."]
+        : ["사진 사이사이에 메모 문장을 나누어 두면 일기처럼 읽혀요.", "사진마다 짧은 설명 한 줄을 붙여 주세요."];
+    } else if (style === "order") {
+      lines = ["입구·공간, 평가·설명, 수업, 마무리 순서로 사진을 두면 흐름이 보여요.", "사진이 없는 순서는 글만 남겨도 됩니다."];
+    } else {
+      lines = platform === "instagram"
+        ? ["사진은 3~10장이 좋아요.", "첫 장은 가장 마음에 드는 사진을 골라 주세요."]
+        : ["사진마다 메모 한 문장을 붙여 주세요.", "글보다 사진이 중심이 되게 짧게 남겨 주세요."];
+    }
+    lines.push("다른 회원이나 강사 얼굴이 보이면 가리거나 빼 주세요.");
+    socialPhotoTip.innerHTML = "<p class=\"channel-tip-lead\">사진 올릴 때 참고해 주세요</p><ol class=\"channel-tip-list\">" +
+      lines.map(function (line) { return "<li>" + line + "</li>"; }).join("") +
+      "</ol>";
+  }
+
+  function setSocialPlatform(platform) {
+    socialPlatform = platform === "instagram" ? "instagram" : "blog";
+    document.querySelectorAll("[data-social-platform]").forEach(function (btn) {
+      var on = btn.getAttribute("data-social-platform") === socialPlatform;
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (socialBlogFields) socialBlogFields.hidden = socialPlatform !== "blog";
+    if (socialInstagramFields) socialInstagramFields.hidden = socialPlatform !== "instagram";
+    renderSocialPhotoTip();
+    window.requestAnimationFrame(fitSocialDrafts);
+  }
+
+  function fitSocialDrafts() {
+    fitDraft(draftBlogBody);
+    fitDraft(draftInstagram);
+  }
+
+  function applySocialDrafts(title, body, caption) {
+    if (draftBlogTitle) draftBlogTitle.value = title;
+    if (draftBlogBody) draftBlogBody.value = body;
+    if (draftInstagram) draftInstagram.value = caption;
+    fitSocialDrafts();
+  }
+
+  function generateSocialDrafts() {
+    var ctx = ensureContext();
+    if (!ctx) return false;
+    var style = currentSocialStyle();
+    var title = blogTitleForStyle(style, ctx.branch);
+    var body = style === "order" ? buildOrderBlog(ctx) : style === "photo" ? buildPhotoBlog(ctx) : buildDiaryBlog(ctx);
+    var caption = style === "order" ? buildOrderInstagram(ctx) : style === "photo" ? buildPhotoInstagram(ctx) : buildDiaryInstagram(ctx);
+    title = sanitizeSocialText(title);
+    body = sanitizeSocialText(body);
+    caption = sanitizeSocialText(caption);
+    if (socialDraftHasPlaceholder(title) || socialDraftHasPlaceholder(body) || socialDraftHasPlaceholder(caption)) {
+      title = title.replace(/\[[^\]]*\]/g, "").trim();
+      body = body.replace(/\[[^\]]*\]/g, "").trim();
+      caption = caption.replace(/\[[^\]]*\]/g, "").trim();
+    }
+    applySocialDrafts(title, body, caption);
+    helperStatus.textContent = "마음에 들면 복사해서 붙여넣어 주세요. 문장은 바로 고쳐도 됩니다.";
+    saveCurrentState();
+    return true;
+  }
+
   function storageKey(branchKey) {
     return STORAGE_KEYS[branchKey] || "";
   }
@@ -1278,7 +1786,17 @@ var BRANCH_CONFIG = {
       memo: memoInput.value,
       drafts: drafts,
       styles: styles,
-      checked: checked
+      checked: checked,
+      social: {
+        platform: socialPlatform,
+        style: currentSocialStyle(),
+        includeBenefit: socialBenefitOn(),
+        visitReason: socialVisitReason ? socialVisitReason.value : "",
+        extraLine: socialExtraLine ? socialExtraLine.value : "",
+        blogTitle: draftBlogTitle ? draftBlogTitle.value : "",
+        blogBody: draftBlogBody ? draftBlogBody.value : "",
+        instagram: draftInstagram ? draftInstagram.value : ""
+      }
     };
   }
 
@@ -1306,6 +1824,12 @@ var BRANCH_CONFIG = {
       setChannelChecked(channel, false);
     });
     helperStatus.textContent = "";
+    if (socialStyleSelect) socialStyleSelect.value = "diary";
+    if (socialBenefitToggle) socialBenefitToggle.checked = true;
+    if (socialVisitReason) socialVisitReason.value = "";
+    if (socialExtraLine) socialExtraLine.value = "";
+    applySocialDrafts("", "", "");
+    setSocialPlatform("blog");
     resetAccordion();
     restoringState = false;
   }
@@ -1330,6 +1854,19 @@ var BRANCH_CONFIG = {
       if (select) select.value = style;
       setChannelChecked(channel, !!checked[channel]);
     });
+    var social = state.social && typeof state.social === "object" ? state.social : {};
+    if (socialStyleSelect) {
+      socialStyleSelect.value = SOCIAL_STYLE_KEYS.indexOf(social.style) !== -1 ? social.style : "diary";
+    }
+    if (socialBenefitToggle) socialBenefitToggle.checked = social.includeBenefit !== false;
+    if (socialVisitReason) socialVisitReason.value = typeof social.visitReason === "string" ? social.visitReason : "";
+    if (socialExtraLine) socialExtraLine.value = typeof social.extraLine === "string" ? social.extraLine : "";
+    applySocialDrafts(
+      typeof social.blogTitle === "string" ? social.blogTitle : "",
+      typeof social.blogBody === "string" ? social.blogBody : "",
+      typeof social.instagram === "string" ? social.instagram : ""
+    );
+    setSocialPlatform(social.platform === "instagram" ? "instagram" : "blog");
     helperStatus.textContent = "";
     resetAccordion();
     restoringState = false;
@@ -1732,6 +2269,7 @@ var BRANCH_CONFIG = {
       setDraft(channel, next);
       lastDrafts[channel] = next;
     });
+    generateSocialDrafts();
     helperStatus.textContent = "마음에 들면 복사해서 붙여넣어 주세요. 문장은 바로 고쳐도 됩니다.";
     resetAccordion();
     saveCurrentState();
@@ -1751,6 +2289,7 @@ var BRANCH_CONFIG = {
     CHANNELS.forEach(function (channel) {
       setChannelOpen(channel, channel === "naver");
     });
+    setChannelOpen("social", false);
   }
 
   function setChannelChecked(channel, checked) {
@@ -1792,6 +2331,17 @@ var BRANCH_CONFIG = {
 
   function copyText(text) {
     var value = sanitizeText(text);
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(value).then(function () { return true; }).catch(function () {
+        return fallbackCopy(value);
+      });
+    }
+    return Promise.resolve(fallbackCopy(value));
+  }
+
+  function copySocialText(text) {
+    var value = sanitizeSocialText(text);
+    if (!value) return Promise.resolve(false);
     if (navigator.clipboard && window.isSecureContext) {
       return navigator.clipboard.writeText(value).then(function () { return true; }).catch(function () {
         return fallbackCopy(value);
@@ -1970,6 +2520,87 @@ var BRANCH_CONFIG = {
 
   generateBtn.addEventListener("click", function () { generateAll(); });
 
+  if (socialGenerateBtn) {
+    socialGenerateBtn.addEventListener("click", function () {
+      generateSocialDrafts();
+    });
+  }
+
+  document.querySelectorAll("[data-social-platform]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setSocialPlatform(btn.getAttribute("data-social-platform"));
+      saveCurrentState();
+    });
+  });
+
+  if (socialStyleSelect) {
+    socialStyleSelect.addEventListener("change", function () {
+      renderSocialPhotoTip();
+      if (originalMemoText() || selectedChips().length) generateSocialDrafts();
+      else saveCurrentState();
+    });
+  }
+
+  if (socialBenefitToggle) {
+    socialBenefitToggle.addEventListener("change", function () {
+      if (draftBlogTitle.value || draftBlogBody.value || draftInstagram.value) generateSocialDrafts();
+      else saveCurrentState();
+    });
+  }
+
+  [socialVisitReason, socialExtraLine].forEach(function (el) {
+    if (!el) return;
+    el.addEventListener("input", function () { saveCurrentState(); });
+    el.addEventListener("blur", function () {
+      el.value = sanitizeText(el.value);
+      if (draftBlogTitle.value || draftBlogBody.value || draftInstagram.value) generateSocialDrafts();
+      else saveCurrentState();
+    });
+  });
+
+  function copySocialField(el, emptyMessage) {
+    var text = el ? el.value : "";
+    if (!String(text || "").trim()) {
+      helperStatus.textContent = emptyMessage;
+      return;
+    }
+    copySocialText(text).then(function () {
+      showToast("복사되었어요! 붙여넣기만 해주세요");
+    });
+  }
+
+  var copyBlogTitleBtn = document.getElementById("copyBlogTitleBtn");
+  var copyBlogBodyBtn = document.getElementById("copyBlogBodyBtn");
+  var copyInstagramBtn = document.getElementById("copyInstagramBtn");
+  if (copyBlogTitleBtn) {
+    copyBlogTitleBtn.addEventListener("click", function () {
+      copySocialField(draftBlogTitle, "먼저 초안 만들기를 눌러 주세요.");
+    });
+  }
+  if (copyBlogBodyBtn) {
+    copyBlogBodyBtn.addEventListener("click", function () {
+      copySocialField(draftBlogBody, "먼저 초안 만들기를 눌러 주세요.");
+    });
+  }
+  if (copyInstagramBtn) {
+    copyInstagramBtn.addEventListener("click", function () {
+      copySocialField(draftInstagram, "먼저 초안 만들기를 눌러 주세요.");
+    });
+  }
+
+  [draftBlogTitle, draftBlogBody, draftInstagram].forEach(function (draftEl) {
+    if (!draftEl) return;
+    draftEl.addEventListener("input", function () {
+      if (draftEl.tagName === "TEXTAREA") fitDraft(draftEl);
+      saveCurrentState();
+    });
+    draftEl.addEventListener("blur", function () {
+      draftEl.value = sanitizeSocialText(draftEl.value);
+      if (draftEl.tagName === "TEXTAREA") fitDraft(draftEl);
+      saveCurrentState();
+    });
+  });
+
   document.querySelectorAll("[data-rephrase]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       updateChannel(btn.getAttribute("data-rephrase"), true);
@@ -2018,6 +2649,14 @@ var BRANCH_CONFIG = {
       var channel = btn.getAttribute("data-toggle");
       var open = btn.getAttribute("aria-expanded") === "true";
       setChannelOpen(channel, !open);
+      if (channel === "social" && !open) {
+        renderSocialPhotoTip();
+        if (!(draftBlogTitle.value || draftBlogBody.value || draftInstagram.value) && (originalMemoText() || selectedChips().length)) {
+          generateSocialDrafts();
+        } else {
+          window.requestAnimationFrame(fitSocialDrafts);
+        }
+      }
     });
   });
 
@@ -2033,6 +2672,8 @@ var BRANCH_CONFIG = {
   window.addEventListener("popstate", render);
   window.addEventListener("pagehide", saveCurrentState);
   setupVoice();
+  setSocialPlatform("blog");
+  renderSocialPhotoTip();
   resetAccordion();
   resetChecks();
   render();
