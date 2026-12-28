@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#cad6db">
+<title>리얼페이스 셀프케어 클래스 — 리얼무브먼트 인천점</title>
+<meta name="description" content="리얼무브먼트 인천점에서 여는 80분 1:1 예약제 클래스예요. 바른 자세를 바탕으로 얼굴 균형과 좌우 비대칭을 스스로 돌보는 방법을, 거울 앞에서 내 손으로 배워요.">
+<link rel="canonical" href="https://breezefeel.github.io/drpark/realface.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="리얼페이스 셀프케어 클래스 — 리얼무브먼트 인천점">
+<meta property="og:description" content="80분, 1:1 예약제. 괄사 사용법, 표정, 습관, 스마일 트레이닝을 거울 앞에서 내 손으로 배워요.">
+<meta property="og:url" content="https://breezefeel.github.io/drpark/realface.html">
+<meta property="og:image" content="https://breezefeel.github.io/drpark/realface/og-cover.jpg">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css">
+<style>
+:root {
+  --bg: #cad6db;
+  --page: #fff7ed;
+  --card: #ffffff;
+  --text: #111827;
+  --dim: #6b7484;
+  --light: #4b5563;
+  --border: #f3e4d4;
+  --brand: #e1671f;
+  --brand-ink: #c2410c;
+  --brand-deep: #9a3412;
+  --brand-soft: #fff7ed;
+  --brand-border: #fed7aa;
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 18px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.10);
+  --radius: 18px;
+  --cta-h: 76px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+html, body { min-height: 100%; }
+body {
+  font-family: 'Pretendard', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  font-size: 16px;
+  line-height: 1.55;
+  word-break: keep-all;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+
+.wrap {
+  width: min(100%, 600px);
+  margin: 0 auto;
+  padding: 18px 16px 28px;
+}
+body.has-sticky .wrap {
+  padding-bottom: calc(var(--cta-h) + 28px + env(safe-area-inset-bottom));
+}
+
+.hero {
+  background: rgba(255,255,255,0.78);
+  border: 1px solid rgba(255,255,255,0.8);
+  border-radius: 22px;
+  box-shadow: var(--shadow-lg);
+  padding: 18px 16px 16px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-row img {
+  width: 92px;
+  height: auto;
+}
+.eyebrow {
+  margin-top: 16px;
+  color: var(--brand-ink);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+h1 {
+  margin-top: 6px;
+  font-size: 28px;
+  line-height: 1.28;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+.lead {
+  margin-top: 10px;
+  color: var(--light);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.meta span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--border);
+  color: var(--brand-deep);
+  font-size: 13px;
+  font-weight: 700;
+}
+.hero-photo {
+  margin-top: 16px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #efe6d8;
+  aspect-ratio: 4 / 5;
+}
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--brand);
+  color: #111827;
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  box-shadow: 0 6px 16px rgba(225, 103, 31, 0.28);
+}
+.cta:hover,
+.cta:focus-visible {
+  background: #c2410c;
+  color: #fff;
+}
+.cta:focus-visible {
+  outline: 3px solid #fdba74;
+  outline-offset: 2px;
+}
+
+.card {
+  margin-top: 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow-md);
+  padding: 18px 16px 16px;
+}
+.section-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--brand-ink);
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+h2 {
+  font-size: 22px;
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+.card p {
+  margin-top: 10px;
+  color: var(--light);
+  font-size: 15px;
+  line-height: 1.7;
+}
+.card .section-label {
+  margin-top: 0;
+  margin-bottom: 8px;
+  color: var(--brand-ink);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.55;
+}
+.quote {
+  margin-top: 14px;
+  padding: 14px 14px 13px;
+  border-radius: 14px;
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-border);
+  color: var(--brand-deep);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.card .quote {
+  margin-top: 14px;
+  padding: 14px 14px 13px;
+  border-radius: 14px;
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-border);
+  color: var(--brand-deep);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.learn-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 14px;
+}
+.learn-item {
+  min-height: 72px;
+  padding: 12px 12px 11px;
+  border-radius: 14px;
+  background: var(--page);
+  border: 1px solid var(--border);
+}
+.learn-item strong {
+  display: block;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+.learn-item span {
+  display: block;
+  margin-top: 4px;
+  color: var(--light);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.steps {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+.step {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 10px;
+  align-items: start;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--page);
+  border: 1px solid var(--border);
+}
+.step-time {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--brand-ink);
+  letter-spacing: -0.02em;
+  padding-top: 2px;
+}
+.step strong {
+  display: block;
+  font-size: 15px;
+}
+.step span {
+  display: block;
+  margin-top: 3px;
+  color: var(--light);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.eval-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 14px;
+}
+.eval-item {
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--page);
+  border: 1px solid var(--border);
+}
+.eval-item em {
+  display: block;
+  font-style: normal;
+  color: var(--brand-ink);
+  font-size: 12px;
+  font-weight: 800;
+}
+.eval-item strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.eval-item span {
+  display: block;
+  margin-top: 4px;
+  color: var(--light);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.assess-photo,
+.space-photo {
+  margin-top: 14px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #dbe3ea;
+}
+.assess-photo img,
+.space-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.assess-photo { width: 100%; aspect-ratio: 4 / 3; }
+.assess-photo img { object-position: center 40%; }
+.space-photo { margin-top: 14px; aspect-ratio: 16 / 9; }
+figcaption {
+  display: none;
+}
+
+.director {
+  display: grid;
+  grid-template-columns: 108px 1fr;
+  gap: 14px;
+  align-items: center;
+  margin-top: 14px;
+}
+.director img {
+  width: 108px;
+  height: 128px;
+  border-radius: 16px;
+  object-fit: cover;
+  object-position: center 12%;
+  background: #dbe3ea;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+}
+.director-name {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.director-role {
+  margin-top: 2px;
+  color: var(--dim);
+  font-size: 13px;
+  font-weight: 600;
+}
+.cred-list {
+  margin: 14px 0 0;
+  padding: 12px 14px 12px 28px;
+  border-radius: 14px;
+  background: var(--page);
+  border: 1px solid var(--border);
+  list-style: disc;
+}
+.cred-list li {
+  padding: 3px 0;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.info-list {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+.info-list li {
+  display: grid;
+  gap: 2px;
+}
+.info-list strong {
+  font-size: 13px;
+  color: var(--brand-ink);
+}
+.info-list span {
+  color: var(--light);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.note {
+  margin-top: 12px;
+  color: var(--dim);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.sticky {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(244,247,252,0.94);
+  border-top: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.sticky[hidden] { display: none; }
+.sticky-inner {
+  width: min(100%, 600px);
+  margin: 0 auto;
+}
+.sticky .cta { margin-top: 0; }
+
+@media (min-width: 768px) {
+  .wrap {
+    width: min(100%, 880px);
+    padding-top: 28px;
+  }
+  .hero {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 22px;
+    padding: 24px;
+    align-items: center;
+  }
+  .hero-copy { min-width: 0; }
+  .hero-photo {
+    margin-top: 0;
+    aspect-ratio: 4 / 5;
+    max-height: 520px;
+  }
+  h1 { font-size: 34px; }
+  .card { padding: 24px 22px 22px; }
+  h2 { font-size: 24px; }
+  .learn-grid,
+  .eval-grid { grid-template-columns: repeat(4, 1fr); }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .assess-photo { aspect-ratio: 4 / 3; }
+  .assess-photo img { object-position: center 40%; }
+  .director { grid-template-columns: 132px 1fr; }
+  .director img { width: 132px; height: 156px; }
+  .sticky-inner { width: min(100%, 880px); }
+}
+
+@media (max-width: 390px) {
+  h1 { font-size: 26px; }
+  .brand-row img { width: 84px; }
+}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <div class="brand-row">
+          <img src="realface/rm-logo.png" alt="Real Movement" width="92" height="57">
+        </div>
+        <p class="eyebrow">리얼무브먼트 인천점</p>
+        <h1 id="page-title">리얼페이스<br>셀프케어 클래스</h1>
+        <p class="lead">바른 자세를 바탕으로, 얼굴 균형과 좌우 비대칭을 내 손으로 돌보는 방법을 배워요.</p>
+        <div class="meta" aria-label="수업 정보">
+          <span>80분</span>
+          <span>1:1 예약제</span>
+          <span>작전역 2분</span>
+        </div>
+        <a class="cta" id="heroCta" href="https://m.place.naver.com/place/2044467520/ticket">인천점 예약하기</a>
+      </div>
+      <figure class="hero-photo">
+        <picture>
+          <source srcset="realface/selfcare-hero.webp" type="image/webp">
+          <img src="realface/selfcare-hero.jpg" alt="두 손으로 얼굴을 직접 돌보는 모습" width="900" height="1125">
+        </picture>
+      </figure>
+    </section>
+
+    <section class="card" aria-labelledby="learn-title">
+      <p class="section-label">무엇을 배우나요</p>
+      <h2 id="learn-title">자세부터 표정까지 함께 배워요</h2>
+      <p>얼굴만 따로 보지 않아요. 서 있는 자세, 고개 쓰는 습관부터 같이 보고, 그다음에 얼굴을 어떻게 돌보고 표정을 어떻게 쓰는지 알려 드려요.</p>
+      <div class="learn-grid">
+        <div class="learn-item">
+          <strong>괄사 사용법</strong>
+          <span>대는 위치와 방향을 익혀요.</span>
+        </div>
+        <div class="learn-item">
+          <strong>표정 살피기</strong>
+          <span>힘주는 버릇을 거울로 확인해요.</span>
+        </div>
+        <div class="learn-item">
+          <strong>자세 습관</strong>
+          <span>평소 자주 하는 자세를 돌아봐요.</span>
+        </div>
+        <div class="learn-item">
+          <strong>스마일 트레이닝</strong>
+          <span>웃을 때 얼굴 움직임을 살펴봐요.</span>
+        </div>
+      </div>
+      <p class="quote">거울 앞에서 내 손으로 직접 배워요.</p>
+    </section>
+
+    <section class="card" aria-labelledby="flow-title">
+      <p class="section-label">수업 구성</p>
+      <h2 id="flow-title">레슨 55분, 그리고 따뜻한 온열돔 25분</h2>
+      <p>레슨에서 배운 걸 몸에 익히고, 따뜻하게 쉬면서 마무리해요.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-time">55분</div>
+          <div>
+            <strong>1:1 레슨</strong>
+            <span>자세와 움직임을 먼저 보고, 괄사·표정·습관·스마일 트레이닝을 거울 앞에서 따라 해요.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-time">25분</div>
+          <div>
+            <strong>따뜻한 온열돔</strong>
+            <span>레슨이 끝난 뒤 몸을 따뜻하게 두며 쉬는 시간이에요.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="first-title">
+      <p class="section-label">처음 오시면</p>
+      <h2 id="first-title">몸 상태부터 같이 봐요</h2>
+      <p>지금 몸 상태를 네 가지로 함께 확인한 뒤 레슨을 시작해요.</p>
+      <figure class="assess-photo">
+        <picture>
+          <source srcset="realface/cover-incheon-posture.webp" type="image/webp">
+          <img src="realface/cover-incheon-posture.jpg" alt="리얼무브먼트 인천점에서 박준규 원장이 회원과 1:1로 자세를 살펴보는 모습" width="900" height="675">
+        </picture>
+      </figure>
+      <div class="eval-grid">
+        <div class="eval-item">
+          <em>01</em>
+          <strong>문진 · 이야기 듣기</strong>
+          <span>평소 불편한 점, 생활 습관을 여쭤봐요.</span>
+        </div>
+        <div class="eval-item">
+          <em>02</em>
+          <strong>시진 · 눈으로 보기</strong>
+          <span>서 있는 모습과 얼굴 균형을 눈으로 봐요.</span>
+        </div>
+        <div class="eval-item">
+          <em>03</em>
+          <strong>움직임 · 함께 움직여 보기</strong>
+          <span>고개, 어깨처럼 평소 쓰는 동작을 같이 해 봐요.</span>
+        </div>
+        <div class="eval-item">
+          <em>04</em>
+          <strong>촉진 · 손으로 확인하기</strong>
+          <span>손으로 긴장된 곳을 가볍게 확인해요.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="director-title">
+      <p class="section-label">원장 소개</p>
+      <div class="director">
+        <picture>
+          <source srcset="realface/director-park.webp" type="image/webp">
+          <img src="realface/director-park.jpg" alt="박준규 원장" width="260" height="309">
+        </picture>
+        <div>
+          <h2 class="director-name" id="director-title">박준규 원장</h2>
+          <div class="director-role">리얼무브먼트</div>
+        </div>
+      </div>
+      <ul class="cred-list">
+        <li>미국 카이로프랙틱 닥터(D.C.)</li>
+        <li>대한민국 물리치료사</li>
+        <li>국제얼굴교정학회 회장</li>
+        <li>경기대·선문대 대학원 외래교수</li>
+        <li>근골격계 건강 약 20년 연구</li>
+      </ul>
+      <p>목과 어깨의 자세를 먼저 보고, 집에서도 혼자 이어 갈 수 있는 방법을 알려 드려요.</p>
+    </section>
+
+    <section class="card" aria-labelledby="visit-title">
+      <p class="section-label">오시는 길</p>
+      <h2 id="visit-title">작전역에서 걸어서 2분</h2>
+      <figure class="space-photo">
+        <picture>
+          <source srcset="realface/space-incheon-wide.webp" type="image/webp">
+          <img src="realface/space-incheon-wide.jpg" alt="리얼무브먼트 인천점 운동 공간" width="1400" height="716">
+        </picture>
+      </figure>
+      <ul class="info-list">
+        <li>
+          <strong>장소</strong>
+          <span>힐스테이트자이 계양 1층 커뮤니티 (도서관 옆)<br>인천광역시 계양구 봉오대로651번길 9</span>
+        </li>
+        <li>
+          <strong>주차</strong>
+          <span>힐스테이트자이 계양 단지 주차장을 이용해요. 입차 전에 차량번호를 알려 주세요. 내비게이션은 「힐스테이트자이 계양」 동문으로 검색해 주세요.</span>
+        </li>
+        <li>
+          <strong>운영 시간</strong>
+          <span>평일 09:00–21:00<br>토요일 09:00–16:00<br>일요일 및 법정공휴일 휴무</span>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <div class="sticky" id="stickyCta" hidden>
+    <div class="sticky-inner">
+      <a class="cta" href="https://m.place.naver.com/place/2044467520/ticket">인천점 예약하기</a>
+    </div>
+  </div>
+  <script>
+  (function () {
+    var heroCta = document.getElementById("heroCta");
+    var sticky = document.getElementById("stickyCta");
+    if (!heroCta || !sticky) return;
+    function setSticky(show) {
+      sticky.hidden = !show;
+      document.body.classList.toggle("has-sticky", show);
+    }
+    if (!("IntersectionObserver" in window)) {
+      setSticky(true);
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      setSticky(!entries[0].isIntersecting);
+    }, { threshold: 0 });
+    observer.observe(heroCta);
+  })();
+  </script>
+</body>
+</html>
